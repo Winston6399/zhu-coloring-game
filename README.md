@@ -1,10 +1,12 @@
 # Palette monotonicity in the vertex colouring game
 
-**187 vertices, 1,416 edges.** Alice wins with six colours and Bob wins with seven. The graph has chromatic number three and game chromatic number six. The reduction from 229 vertices uses satellites shared by pairs of six-cycles. The new proof and the earlier proof can be verified independently.
+**179 vertices, 1,363 edges.** Alice wins with six colours and Bob wins with seven. The graph has chromatic number three and game chromatic number six. The reduction from 229 vertices uses two interchangeable satellites in each group of three six-cycles. The new proof and the earlier proof can be verified independently.
+
+[179-vertex result](179/README.md) · [Paper](179/witness.pdf) · [中文报告](179/REPORT.zh-CN.md) · [Lean theorem](179/Lean/Main.lean) · [Verification log](179/verification.txt)
 
 [187-vertex result](187/README.md) · [Paper](187/witness.pdf) · [中文报告](187/REPORT.zh-CN.md) · [Lean theorem](187/Lean/Main.lean) · [Verification log](187/verification.txt)
 
-Run `python 187/verify.py` with Lean 4.24.0 to check the 187-vertex result. The files at the repository root document the previous 229-vertex result. The [obstruction theorem](obstructions/README.md) treats a separate family of unsuccessful five-colour reductions.
+Run `python 179/verify.py` with Lean 4.24.0 for the 179-vertex proof or `python 187/verify.py` for the earlier version. The files at the repository root document the previous 229-vertex result. The [obstruction theorem](obstructions/README.md) treats a separate family of unsuccessful five-colour reductions.
 
 ## Earlier 229-vertex reversal
 
