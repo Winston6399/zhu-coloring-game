@@ -1,0 +1,61 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Lean\Control.lean
+Checking Lean\Graph.lean
+Checking Lean\Cycle.lean
+Checking Lean\Game.lean
+Checking Lean\Geometry.lean
+Checking Lean\Space.lean
+Checking Lean\Order.lean
+Checking Lean\Bounds.lean
+Checking Lean\Fan.lean
+Checking Lean\Model.lean
+Checking Lean\Legal.lean
+Checking Lean\Sim.lean
+Checking Lean\Trap.lean
+Checking Lean\Descent.lean
+Checking Lean\Masks.lean
+Checking Lean\Dead.lean
+Checking Lean\Six.lean
+Checking Lean\Playable.lean
+Checking Lean\RingSafe.lean
+Checking Lean\Tempo.lean
+Checking Lean\Supply.lean
+Checking Lean\Capacity.lean
+Checking Lean\Two.lean
+Checking Lean\OpenModel.lean
+Checking Lean\Arrival.lean
+Checking Lean\Alice.lean
+'Zhu.Six.six' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\End.lean
+Checking Lean\Tree.lean
+Checking Lean\Reserve.lean
+Checking Lean\Bob3.lean
+'Zhu.Control.control3' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob4.lean
+'Zhu.Control.control4' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob5.lean
+'Zhu.Control.control5' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob7.lean
+'Zhu.Control.control7' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob.lean
+'Zhu.Control.losses' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Main.lean
+'Zhu.reversal' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.witness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Lean checked 35 modules, including Zhu.witness.
+Checking graph.py
+123 1048
+Checking cycle_check.py
+Both ring endings confirmed CacheInfo(hits=384, misses=363, maxsize=None, currsize=363)
+Opposite-pair geometry confirmed
+Verified satellite availability 9164
+Verified choices and projected replies 19530
+Checking check.py 3
+exact3.txt {'bob': 10900, 'rows': 1569, 'early': 1003, 'block': 119, 'simple': 1854}
+Checking check.py 4
+exact4.txt {'bob': 119254, 'rows': 15145, 'early': 4831, 'block': 682, 'simple': 21296}
+Checking check.py 5
+exact5.txt {'bob': 389533, 'rows': 42404, 'early': 4874, 'block': 761, 'simple': 65433}
+Checking check.py 7
+exact7.txt {'bob': 886506, 'rows': 72014, 'simple': 125749, 'block': 626, 'bridge': 16063, ('hits', 0): 9004, ('hits', 1): 7059, 'early': 3}
+All requested checks passed.

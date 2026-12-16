@@ -1,6 +1,8 @@
 # Palette monotonicity in the vertex colouring game
 
-**137 vertices, 1,286 edges.** Alice wins with six colours and Bob wins with seven. The graph has chromatic number three and game chromatic number six. The reduction from 229 vertices uses one satellite for each pair of groups, each group having two six-cycles. The new proof and the earlier proof can be verified independently.
+**123 vertices, 1,048 edges.** On this connected graph Alice wins with six colours and Bob wins with seven. Its chromatic number is three and game chromatic number is six. The construction replaces the 21 pairwise satellites of the preceding version by seven satellites, each serving the four groups outside a line of the Fano plane. The formal proof covers all palettes from one to seven.
+
+[123-vertex result](123/README.md) · [Paper](123/witness.pdf) · [中文报告](123/REPORT.zh-CN.md) · [Lean theorem](123/Lean/Main.lean) · [Verification log](123/verification.txt)
 
 [137-vertex result](137/README.md) · [Paper](137/witness.pdf) · [中文报告](137/REPORT.zh-CN.md) · [Lean theorem](137/Lean/Main.lean) · [Verification log](137/verification.txt)
 
@@ -12,7 +14,7 @@ The five-colour obstruction now covers arbitrary sizes of U, A and B and all cho
 
 [187-vertex result](187/README.md) · [Paper](187/witness.pdf) · [中文报告](187/REPORT.zh-CN.md) · [Lean theorem](187/Lean/Main.lean) · [Verification log](187/verification.txt)
 
-Run `python 137/verify.py` with Lean 4.24.0 for the 137-vertex proof. Earlier versions have their own verification scripts. The files at the repository root document the previous 229-vertex result. The [obstruction theorem](obstructions/README.md) treats a separate family of unsuccessful five-colour reductions.
+Run `python 123/verify.py` with Lean 4.24.0 for the 123-vertex proof. Earlier versions have their own verification scripts. The files at the repository root document the previous 229-vertex result. The [obstruction theorem](obstructions/README.md) treats a separate family of unsuccessful five-colour reductions.
 
 ## Earlier 229-vertex reversal
 
