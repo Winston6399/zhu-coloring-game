@@ -1,4 +1,12 @@
-# A 229-vertex reversal in the vertex colouring game
+# Palette monotonicity in the vertex colouring game
+
+**187 vertices, 1,416 edges.** Alice wins with six colours and Bob wins with seven. The graph has chromatic number three and game chromatic number six. The reduction from 229 vertices uses satellites shared by pairs of six-cycles. The new proof and the earlier proof can be verified independently.
+
+[187-vertex result](187/README.md) · [Paper](187/witness.pdf) · [中文报告](187/REPORT.zh-CN.md) · [Lean theorem](187/Lean/Main.lean) · [Verification log](187/verification.txt)
+
+Run `python 187/verify.py` with Lean 4.24.0 to check the 187-vertex result. The files at the repository root document the previous 229-vertex result. The [obstruction theorem](obstructions/README.md) treats a separate family of unsuccessful five-colour reductions.
+
+## Earlier 229-vertex reversal
 
 **Alice wins with six colours. Bob wins with seven.** The same connected simple graph has 1,619 edges, chromatic number 3 and game chromatic number 6. Every game starts with a blank board and Alice to move. Players colour one vertex per turn, with a common palette and no passes.
 
@@ -54,4 +62,4 @@ Replace 5 by 3 or 4 for the other small palettes. The shipped certificates are t
 
 ## A structural obstruction
 
-A five-colour reduction leads to a family on which Bob wins with both five and six colours. The [research note](obstructions/README.md) and [Chinese report](obstructions/REPORT.zh-CN.md) give the general theorem, a 99-vertex instance and a separate Lean verification procedure. The reversal in this repository still uses 229 vertices.
+A five-colour reduction leads to a family on which Bob wins with both five and six colours. The [research note](obstructions/README.md) and [Chinese report](obstructions/REPORT.zh-CN.md) give the general theorem, a 99-vertex instance and a separate Lean verification procedure. The 99-vertex graph is an instance of the obstruction.

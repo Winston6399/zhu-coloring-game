@@ -1,0 +1,58 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Lean\Control.lean
+Checking Lean\Graph.lean
+Checking Lean\Cycle.lean
+Checking Lean\Game.lean
+Checking Lean\Geometry.lean
+Checking Lean\Space.lean
+Checking Lean\Order.lean
+Checking Lean\Bounds.lean
+Checking Lean\Model.lean
+Checking Lean\Legal.lean
+Checking Lean\Sim.lean
+Checking Lean\Trap.lean
+Checking Lean\Descent.lean
+Checking Lean\Masks.lean
+Checking Lean\Dead.lean
+Checking Lean\Six.lean
+Checking Lean\Playable.lean
+Checking Lean\RingSafe.lean
+Checking Lean\Tempo.lean
+Checking Lean\Supply.lean
+Checking Lean\Capacity.lean
+Checking Lean\Two.lean
+Checking Lean\OpenModel.lean
+Checking Lean\Arrival.lean
+Checking Lean\Alice.lean
+'Zhu.Six.six' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\End.lean
+Checking Lean\Tree.lean
+Checking Lean\Reserve.lean
+Checking Lean\Bob3.lean
+'Zhu.Control.control3' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob4.lean
+'Zhu.Control.control4' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob5.lean
+'Zhu.Control.control5' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob7.lean
+'Zhu.Control.control7' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob.lean
+'Zhu.Control.losses' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Main.lean
+'Zhu.reversal' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.witness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Lean checked 34 modules, including Zhu.witness.
+Checking graph.py
+187 1416
+Checking cycle_check.py
+Both ring endings confirmed CacheInfo(hits=384, misses=363, maxsize=None, currsize=363)
+Opposite-pair geometry confirmed
+Checking check.py 3
+exact3.txt {'bob': 5070, 'rows': 855, 'early': 416, 'block': 39, 'simple': 330, ('scope', 2, 1): 330}
+Checking check.py 4
+exact4.txt {'bob': 38069, 'rows': 5231, 'early': 1527, 'block': 170, 'simple': 3273, ('scope', 2, 1): 2001, ('scope', 3, 1): 535, ('scope', 3, 0): 737}
+Checking check.py 5
+exact5.txt {'bob': 115542, 'rows': 13445, 'early': 1725, 'block': 229, 'simple': 15482, ('scope', 2, 1): 5559, ('scope', 3, 1): 3443, ('scope', 3, 0): 4435, ('scope', 4, 0): 2045}
+Checking check.py 7
+exact7.txt {'bob': 290942, 'rows': 25112, 'simple': 30651, ('scope', 3, 0): 6771, ('scope', 3, 1): 4014, ('scope', 4, 0): 19866, 'block': 121, 'triangle': 6836, ('scope', 5, 0): 6836, 'early': 3}
+All requested checks passed.

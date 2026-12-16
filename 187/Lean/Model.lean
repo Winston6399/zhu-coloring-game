@@ -1,0 +1,103 @@
+import Lean.Order
+import Lean.Bounds
+namespace Zhu.Control
+variable {k : Nat} {s : Board k} {z : S}
+
+structure Tags (s : Board k) (f : Fin k → Nat) : Prop where
+  exacts : ∀ d j, j ∈ [1,2,4,8,16] → (has (f d) j = true ↔ occurs s j d)
+  sat : ∀ d, has (f d) 64 → occurs s 32 d
+  allS : room s 1 = 4 → ∀ d, occurs s 32 d → has (f d) 64
+
+structure Model (s : Board k) (z : S) (f : Fin k → Nat) (l : List (Fin k)) : Prop extends Tags s f where
+  cols : l.Nodup
+  cover : ∀ c, c ∈ l
+  cs : z.cs = l.map f
+  u : z.u = room s 1
+  a : z.a = room s 2
+  d : z.d = room s 4
+  h : z.h = room s 8
+  space : Space s z.t z.g
+  ok : Proper s
+def Sim (s : Board k) (z : S) := ∃ f l, Model s z f l
+
+def represents (s : Board k) (x : V) (r : Nat) : Prop :=
+  (r = kind x ∧ r ≠ 64) ∨
+  (r = 0 ∧ (kind x = 64 ∨ (kind x = 32 ∧ room s 1 ≠ 4)))
+
+theorem bits : ∀ r : Fin 65, ∀ j : Fin 17,
+    r.val ∈ [0,1,2,4,8,16,32] → j.val ∈ [1,2,4,8,16] →
+    (has (if r.val = 32 then 64 else r.val) j.val = true ↔ r.val = j.val) := by native_decide
+variable {f : Fin k → Nat} {l : List (Fin k)}
+theorem tag_step (h : Tags s f) (x : V) (c : Fin k) (z0 : s x = none) (r)
+    (hr : represents s x r) : Tags (Zhu.put s x c) (upd f c r) := by
+  have kindx := kind_cases x
+  have rr : r ∈ [0,1,2,4,8,16,32] := by unfold represents at hr; simp; grind
+  have less : r < 65 := by simp at rr; omega
+  have b64 : has (if r = 32 then 64 else r) 64 = true ↔ r = 32 := by
+    have hh : ∀ j : Fin 65, j.val ∈ [0,1,2,4,8,16,32] →
+      (has (if j.val = 32 then 64 else j.val) 64 = true ↔ j.val = 32) := by native_decide
+    exact hh ⟨r,less⟩ rr
+  constructor
+  · intro d j hj
+    have jl : j < 17 := by simp at hj; omega
+    have bit : has (if r = 32 then 64 else r) j = true ↔ r = j := bits ⟨r,less⟩ ⟨j,jl⟩ rr hj
+    have e := h.exacts d j hj
+    rw [occ_put _ _ _ z0]
+    unfold upd
+    split <;> simp only [has_or,Bool.or_eq_true,bit,e] <;> unfold represents at hr <;> simp at hj <;> grind
+  · intro d
+    rw [occ_put _ _ _ z0]
+    have e := h.sat d
+    unfold upd
+    split <;> (try simp only [has_or,Bool.or_eq_true,b64]) <;> unfold represents at hr <;> grind
+  · intro eq d
+    have le : room s 1 ≤ 4 := by
+      have hh : vertices.countP (fun y => decide (kind y = 1)) = 4 := by native_decide
+      rw [← hh]
+      unfold room
+      generalize vertices = vs
+      induction vs with
+      | nil => simp
+      | cons y ys ih =>
+        rw [List.countP_cons,List.countP_cons]
+        by_cases a : kind y = 1 <;> simp [a] <;> (try split) <;> omega
+    have stay : room s 1 = 4 := by have := room_update s x c z0 1; omega
+    have e := h.allS stay d
+    rw [occ_put _ _ _ z0]
+    unfold upd
+    split <;> (try simp only [has_or,Bool.or_eq_true,b64]) <;> unfold represents at hr <;> grind
+
+theorem advance_sim (o : Model s z f l) (b : Bool) (r i : Nat) (hi : i < l.length)
+    (x : V) (hr : represents s x r) (act : Legal s x l[i])
+    (sp : Space (Zhu.put s x l[i]) (play b z (r,i)).t (play b z (r,i)).g) :
+    Sim (Zhu.put s x l[i]) (play b z (r,i)) := by
+  let fn := upd f l[i] r
+  let rel := fun c d => decide (fn c ≤ fn d)
+  let ls := if r = 0 then l else l.mergeSort rel
+  have pm : ls.Perm l := by unfold ls; split; exact List.Perm.refl _; exact List.mergeSort_perm _ _
+  have ru (j : Nat) (m : j ∈ [1,2,4,8]) :
+      room s j - (r == j).toNat = room (Zhu.put s x l[i]) j := by
+    have e : (r == j) = (kind x == j) := by
+      apply Bool.eq_iff_iff.mpr
+      simp only [beq_iff_eq]
+      unfold represents at hr
+      simp at m
+      grind
+    rw [e,← room_update s x l[i] act.1 j]
+    omega
+  refine ⟨fn,ls,tag_step o.toTags x l[i] act.1 r hr,pm.nodup_iff.mpr o.cols,
+    fun c => pm.symm.subset (o.cover c),?_,?_,?_,?_,?_,sp,
+    proper_move o.ok ⟨_,_,act,rfl⟩⟩
+  · simp only [play,o.cs,List.getElem?_eq_getElem (show i < (l.map f).length by simpa using hi),
+      Option.getD_some,List.getElem_map,ls]
+    by_cases a : r = 0
+    · simp [a,fn,upd]
+    · have eq : (l.mergeSort rel).map fn = (l.map fn).mergeSort :=
+        List.map_mergeSort (fun _ _ _ _ => rfl)
+      rw [if_neg a,eq]
+      simp [a,fn,change_map o.cols f r i hi]
+  · simp only [play,o.u]; exact ru 1 (by decide)
+  · simp only [play,o.a]; exact ru 2 (by decide)
+  · simp only [play,o.d]; exact ru 4 (by decide)
+  · simp only [play,o.h]; exact ru 8 (by decide)
+end Zhu.Control
