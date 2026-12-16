@@ -11,3 +11,10 @@ Literature check updated on 16 December 2026, Singapore time.
 The present project investigates a single board, a six-cycle with one satellite per leaf, early exits using colours already present on cores or satellites, and formal verification of the resulting fixed graph. The construction and proof development used OpenAI Codex. The public account hosting this repository is not evidence of the authorship of earlier sources.
 
 Searches covered web, arXiv and GitHub results in English and Chinese, including both spellings of colouring, the names Zhu, Hollom and Davis, the counts 4,325, 2,311 and 229, and terms including `six-cycle`, `C6`, `monotonicity`, `palette`, `smaller` and `图着色博弈`. We did not locate an identical public derivation in the material searched. Recent work may be missing from indexes, and private work cannot be excluded. No priority or minimum-order conclusion follows from this search. No external peer review is claimed.
+
+
+## Follow-up on 17 December 2026
+
+The 107-vertex revision uses nine six-cycles and plays the selected root last. Searches for the new vertex counts and the local game included both spellings of colouring, Zhu, Davis, game-perfect graphs, cycle lists and extra colours. A query on covering designs informed the background reference in the [local covering note](limit/README.md). Earlier network interruptions during the 123-vertex follow-up and incomplete indexing limit the scope of the comparison.
+
+The response at distance three on a two-colour six-cycle is already explicit in S. D. Andres, [Game-perfect graphs](https://doi.org/10.1007/s00186-008-0256-3), 2009, discussion of Figure 2, with a rule allowing Alice to skip her opening move. This attribution applies to earlier versions of this project as well. See also D. Andres and E. Lock, [Characterising and recognising game-perfect graphs](https://doi.org/10.23638/DMTCS-21-1-6), 2019, for the breaker-first convention. The [cycle note](ring/README.md) studies arbitrary supports under removal of whole extra colours. No general priority claim is made.

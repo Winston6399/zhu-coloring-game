@@ -1,0 +1,14 @@
+Single supports 64 paired 46 two-move positions 30
+Two-support sample verified 1081
+Fixed-list nonconverse checked
+Small cases and threat choices up to length 300 verified
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Ring\Base.lean
+Checking Ring\Reply.lean
+Checking Ring\Main.lean
+'Ring.classification' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Ring.reply' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Ring\Cycles.lean
+Checking Ring\General.lean
+'Cycles.all_cycles' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+All five modules verified.

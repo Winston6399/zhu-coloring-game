@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsthm,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Two permanent colours and deletable extra colours\\in the list colouring game on a cycle}
+\author{Research note for independent review}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterise cycles on which Alice, moving second, can complete a
+proper colouring after any set of extra colours is deleted from the lists.
+Two colours must remain everywhere. On the six-cycle the exact condition
+tests each extra colour separately. After the first reply Alice needs
+only the two permanent colours, even if Bob can subsequently pass or
+use arbitrary additional colours.
+\end{abstract}
+
+\section{The game}
+Take a simple cycle $C_n$, $n\ge3$. All vertices start blank. Two base
+colours 1 and 2 are available everywhere. For each extra colour $c$,
+let $S_c$ be the set of vertices offering $c$. Before play, retain an
+arbitrary subfamily of the extra colours. When a colour is discarded
+it is removed at every vertex. Then Bob and Alice alternately colour
+one blank vertex with an offered colour absent from its neighbours.
+Bob moves first. Alice wins exactly if all vertices are coloured.
+Call the lists robust if Alice has a winning strategy for each choice
+of retained colours. The choice is known when play starts.
+
+This is a local question motivated by Zhu's question and the Davis
+construction \cite{D,G}. The global game in those works starts with Alice
+and has a common palette. The two-colour response at distance three on
+$C_6$ already appears in Andres \cite{A}, in a variant allowing Alice
+to skip her first turn. For the breaker-first convention see also
+Andres and Lock \cite{AL}. Our question varies the supports of the
+additional colours and requires a guarantee for all subfamilies.
+
+\begin{theorem}
+The lists are robust exactly in the following cases.
+\begin{enumerate}
+\item $n=4$, without restriction.
+\item $n=6$, and for every $c$ and $i\in S_c$ there is a distinct
+nonneighbour $j$ of $i$ in $S_c$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Delete all extras. Triangles and pentagons have no proper two-colouring.
+For $n\ge7$ label cyclically from 0. Bob plays 1 at 0.
+If Alice plays at a vertex in $\{1,2,3\}$, Bob plays 2 at $n-2$.
+Otherwise he plays 2 at 2. The two sets $\{1,2,3\}$ and
+$\{n-3,n-2,n-1\}$ are disjoint. Bob's move is legal and the intervening
+vertex is blocked. This leaves only $C_4$ and $C_6$.
+
+On $C_4$, Alice plays opposite Bob's first vertex. She repeats his
+colour if it is a base colour and otherwise uses 1. The remaining
+vertices are nonadjacent and share an available base colour.
+
+On $C_6$, suppose the condition fails at $i$ for $c$.
+Retain just $c$. Bob uses it at $i$. Every further move on the remaining
+five-vertex path must use a base colour, since the only other possible
+occurrences of $c$ are at neighbours of $i$. From Alice's first vertex
+on the path there is a vertex at distance two along the path. Bob plays
+the other base colour there and blocks the intervening vertex.
+
+Conversely take any retained subfamily satisfying the condition.
+If Bob starts with a base colour, Alice uses the other base colour
+at the opposite vertex. In the alternating two-colouring extending
+these moves, each remaining vertex has a fixed neighbour already
+carrying the opposite colour. Thus it can never take the wrong base
+colour. Its prescribed colour stays available until it is coloured.
+
+If Bob starts with an extra colour $c$, Alice uses $c$ at a nonadjacent
+partner. At distance three this leaves two disjoint edges, each easily
+finished with the base colours. At distance two there remain a singleton
+and a three-vertex path. If Bob plays at an endpoint of this path, Alice
+colours the middle vertex with an available base colour. If he plays in
+the middle, the remaining vertices are isolated. If he passes or takes
+the singleton, Alice can take the middle. In each case any remaining
+blank has an available base colour. No other extra colour is needed by
+Alice. The same arguments allow arbitrary legal extra colours and passes
+by Bob after her first reply.
+\end{proof}
+
+\section{Consequences and checks}
+For a single extra colour, the failing supports on $C_6$ are precisely
+the six singletons, six edges and six triples of consecutive vertices.
+Thus 46 of the 64 supports pass. The test requires a partner for each
+vertex, without requiring a matching. Robustness is stronger than winning
+for one fixed list assignment. For instance, a singleton extra colour
+can coexist with a further colour available everywhere. Three universal
+colours suffice by degree, while deleting the third exposes the trap.
+
+For use inside a larger graph, both base colours must be protected from
+external play. The partner must be legal at the moment of Alice's reply.
+If a global argument requires Alice to move elsewhere instead, this
+local result alone gives no such guarantee. In particular the theorem
+does not give a five-versus-six reversal.
+
+The Lean 4.24.0 theorem \texttt{Cycles.all\_cycles} quantifies over all
+$n\ge3$ and arbitrary supports indexed by natural numbers. In
+\texttt{Ring.reply} extra colours after the first response are represented
+by a common symbol for finite verification. Bob may use that symbol
+even next to itself, so the abstraction includes all actual replies.
+The lifting proof restricts Alice to base colours. Finite checks use
+\texttt{native\_decide}, trusting the compiler and native execution.
+A separate Python minimax program checks all single supports and all
+1081 unordered pairs with repetition among the 46 admissible supports.
+The argument above is independent of those computations.
+
+\begin{thebibliography}{4}
+\bibitem{A} S. D. Andres, \href{https://doi.org/10.1007/s00186-008-0256-3}{Game-perfect graphs},
+\emph{Math. Methods Oper. Res.} 69 (2009), see the discussion of Fig.~2.
+\bibitem{AL} D. Andres and E. Lock,
+\href{https://doi.org/10.23638/DMTCS-21-1-6}{Characterising and recognising game-perfect graphs},
+\emph{Discrete Math. Theor. Comput. Sci.} 21(1) (2019).
+\bibitem{D} Cinna Davis, OpenAI Codex and contributors,
+\href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/}{Arbitrarily long losing intervals in the vertex coloring game},
+12 December 2026.
+\bibitem{G} This project,
+\href{https://github.com/Winston6399/zhu-coloring-game/tree/77f2f5c4fbdb8a36de613e7fdb681164dd405343/107}{A last root move and a 107-vertex reversal in the vertex colouring game},
+16 December 2026, with earlier sources.
+\end{thebibliography}
+\end{document}
