@@ -1,0 +1,53 @@
+# A 229-vertex reversal in the vertex colouring game
+
+**Alice wins with six colours. Bob wins with seven.** The same connected simple graph has 1,619 edges, chromatic number 3 and game chromatic number 6. Every game starts with a blank board and Alice to move. Players colour one vertex per turn, with a common palette and no passes.
+
+[Paper (PDF)](witness.pdf) · [LaTeX](witness.tex) · [中文研究报告](REPORT.zh-CN.md) · [Lean theorem](Lean/Main.lean) · [Edge list](229.edges) · [Sources](SOURCES.md)
+
+| Palette size | Winner | Main proof dependency |
+| --- | --- | --- |
+| 1, 2 | Bob | Triangle on 7, 15 and 16 |
+| 3, 4, 5 | Bob | Control certificates, tree descent and cycle endgame |
+| 6 | Alice | Opening, protected colours, slot counts and parity |
+| 7 | Bob | Control certificate, tree descent and cycle endgame |
+
+This is a research draft with a Lean 4 formalisation. No claim of minimality, worldwide priority or external peer review is made. The answer to Zhu's question comes from the earlier [Davis project](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/). Its [audit](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/) reports 4,325 vertices at six versus seven. That construction also has ordinary chromatic number six and treats arbitrary finite intervals. This repository treats the smaller fixed graph.
+
+## Reproduce the result
+
+Use Python 3.10 or newer and Lean 4.24.0. Lean's standard library suffices. With elan, the included `lean-toolchain` selects the version. Alternatively, point the `LEAN` environment variable at the executable. From the repository root run
+
+```sh
+python verify.py
+```
+
+The script builds all dependencies of [Main.lean](Lean/Main.lean) in a new temporary directory with warnings treated as errors. It also runs the independent Python checks. Use `--only lean` or `--only python` to run one part. The checks require no network access once the tools are installed. See [verification output](verification.txt).
+
+- [Graph.lean](Lean/Graph.lean) defines adjacency on `Fin 229` and proves equality with the supplied zero-based edge list. Read [Game.lean](Lean/Game.lean) for legal moves, the initial position and Alice's objective. The Boolean turn parameter in `Wins` is true at Bob's turn.
+- [Alice.lean](Lean/Alice.lean) proves `Zhu.Six.six`. [Two.lean](Lean/Two.lean) handles the two-protected-colour case. [Tempo.lean](Lean/Tempo.lean) gives the parity argument.
+- [Control.lean](Lean/Control.lean) checks the finite policy. [Sim.lean](Lean/Sim.lean) relates its states to genuine moves. [Reserve.lean](Lean/Reserve.lean), [Tree.lean](Lean/Tree.lean), [End.lean](Lean/End.lean) and [Trap.lean](Lean/Trap.lean) implement the passage to a losing leaf. [Bob.lean](Lean/Bob.lean) proves the global losses.
+- [Main.lean](Lean/Main.lean) proves `Zhu.reversal` and `Zhu.witness`. The latter gives positive Bob strategies via finite determinacy with a blocked-vertex stopping rule.
+
+**Trust boundary.** The proof uses `native_decide` for finite computations. The reported dependencies are `propext`, `Classical.choice`, `Quot.sound`, `Lean.ofReduceBool` and `Lean.trustCompiler`. This includes trust in the Lean compiler and native evaluation. No external solver output is assumed true. The Python programs cross-check the graph, local play and Bob's policies. The global proof uses Lean.
+
+## Data and discovery
+
+The four text files are policies. Rows contain six counters, one sorted mask per colour, a move type, and a zero-based index into the sorted list. See Section 5 of the paper for the coding and the independent acceptance test.
+
+| Colours | Data | Decision rows |
+| --- | --- | ---: |
+| 3 | [exact3.txt](exact3.txt) | 434 |
+| 4 | [exact4.txt](exact4.txt) | 4,144 |
+| 5 | [exact5.txt](exact5.txt) | 13,366 |
+| 7 | [c7-0.txt](c7-0.txt) | 29,560 |
+
+[graph229.py](graph229.py) reconstructs the graph and compares two generators. [check229.py](check229.py) checks each policy using sets of named colours. [cycle_check.py](cycle_check.py) checks local cycle positions. The C++ search programs are optional. Example discovery commands for a separate scratch directory follow. A search failure has no mathematical force.
+
+```sh
+g++ -O3 -std=c++17 cap.cpp -o cap
+./cap 7 2 trial7.txt 0
+g++ -O3 -std=c++17 -DCOLORS=5 exact.cpp -o exact5
+./exact5 7 1 trial5.txt 12
+```
+
+Replace 5 by 3 or 4 for the other small palettes. The shipped certificates are the inputs to the formal proof. [SHA256SUMS](SHA256SUMS) records the release files.
