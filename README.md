@@ -51,3 +51,7 @@ g++ -O3 -std=c++17 -DCOLORS=5 exact.cpp -o exact5
 ```
 
 Replace 5 by 3 or 4 for the other small palettes. The shipped certificates are the inputs to the formal proof. [SHA256SUMS](SHA256SUMS) records the release files.
+
+## A structural obstruction
+
+A five-colour reduction leads to a family on which Bob wins with both five and six colours. The [research note](obstructions/README.md) and [Chinese report](obstructions/REPORT.zh-CN.md) give the general theorem, a 99-vertex instance and a separate Lean verification procedure. The reversal in this repository still uses 229 vertices.

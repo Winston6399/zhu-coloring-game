@@ -1,0 +1,25 @@
+99 vertices, 530 edges, exact edge-list match
+lean5.txt {'bob': 279818, 'rows': 19518, 'descent': 54912, 'block': 282, 'early': 1455}
+lean6.txt {'bob': 431381, 'rows': 25172, 'descent': 81804, 'block': 272, 'early': 736}
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking NinetyNine\Control.lean
+Checking NinetyNine\Bob5.lean
+'Small.Control.control5' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking NinetyNine\Bob6.lean
+'Small.Control.control6' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking NinetyNine\Formal.lean
+'Small.Control.losses' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Small.obstruction' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking NinetyNine\General.lean
+'Grove.Control.losses' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Grove.obstruction' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Grove.tested' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+All obstruction checks passed.
