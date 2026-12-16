@@ -4,6 +4,10 @@
 
 [107-vertex result](107/README.md) · [Paper](107/witness.pdf) · [中文报告](107/REPORT.zh-CN.md) · [Lean theorem](107/Lean/Main.lean) · [Verification log](107/verification.txt)
 
+[Local covering bounds](limit/README.md) · [Two-page proof](limit/cover.pdf) · [中文说明](limit/REPORT.zh-CN.md) · [Lean theorem](limit/Limit/Main.lean)
+
+Under the two stated covering requirements, 16 pair satellites and 14 broad satellites are optimal. This is a bound for a fixed strategy design. The minimum order of a reversal remains unknown here.
+
 [Paired-region obstruction at five colours](pairs/README.md) · [中文报告](pairs/REPORT.zh-CN.md) · [Lean theorem](pairs/Pair/Main.lean) · [Verification](pairs/verification.txt)
 
 Changing the sizes of U, A and B or their induced graph cannot yield a five-colour Alice win in this family. The proof applies even with just two reserves and no broad satellites. Run `python pairs/verify.py`.

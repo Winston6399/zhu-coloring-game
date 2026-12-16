@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Two sharp covering bounds for a nine-unit\\vertex colouring game construction}
+\author{Research note for independent review}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a short counting proof of a mixed covering bound arising in the
+107-vertex construction for Zhu's question. Two separate requirements
+on satellites give minima of 16 and 14. The second bound allows omission
+sets of arbitrary size and multiplicity. These bounds concern a prescribed
+local strategy interface. They give no lower bound on the order of a
+general counterexample.
+\end{abstract}
+\section{The requirements}
+Let $X$ have nine elements. In the construction \cite{graph} each element
+indexes one cycle and its root. A satellite serving a cycle sees positions
+1 to 5 on it. An omission set specifies the indices a satellite does not
+serve. A previously played colour on a cycle with index $d$ may prevent a
+satellite serving $d$ from using that colour. We consider two separate lists.
+
+\begin{enumerate}
+\item A list $P$ of pairs must contain a pair in every triple of indices.
+\item A list $B$ of subsets of $X$ must satisfy both conditions below
+for every $d\in X$. Entries are counted with multiplicity.
+\begin{itemize}
+\item For every $F\subseteq X\setminus\{d\}$ of size four, some entry $O$
+contains $d$ and is disjoint from $F$.
+\item For every $F\subseteq X\setminus\{d\}$ of size five, at least two
+entries $O$ contain $d$ and satisfy $|O\cap F|\le 1$.
+\end{itemize}
+\end{enumerate}
+
+The first list lets Bob use two fresh units among three. The second list
+can leave four fresh units covered even if a previously occupied broad
+satellite must be discarded in the five-unit case. These are uniform
+requirements over sets of indices. No claim is made that every such test
+arises in optimal play. For background on intersection conditions with
+fixed block size see \cite{general}. Here the sizes vary, the point $d$
+is distinguished and two different tests apply simultaneously.
+
+\begin{theorem}
+The minimum sizes of $P$ and $B$ are 16 and 14 respectively.
+\end{theorem}
+\begin{proof}
+The graph of missing pairs has no triangle. By Mantel's bound it has at
+most 20 edges. Indeed, choose a vertex of maximum degree $r$. Its neighbours
+are independent, so the sum of degrees outside its neighbourhood counts
+each edge at least once. That sum is at most $r(9-r)\le20$. Hence at least
+$36-20=16$ pairs are required. Two disjoint cliques of sizes four and five
+achieve equality.
+
+For the second claim, fix $d$. For each entry $O$ containing $d$, let
+$a=|O|$. Let $i_a,j_a$ be the numbers of four- and five-set tests it
+passes at $d$. With impossible binomial coefficients set to zero,
+\[
+ i_a=\binom{9-a}{4},\qquad
+ j_a=\binom{9-a}{5}+(a-1)\binom{9-a}{4}.
+\]
+Give this incidence a weight $w_a$ as in the table. An incidence with
+$a=1$ has weight 560. For $2\le a\le5$ the weight is $105+5i_a$.
+Larger entries receive zero. Entries missing $d$ give no weight to $d$.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$a$ & $i_a$ & $j_a$ & $w_a$ & $a w_a$\\
+\midrule
+1 &70&56&560&560\\
+2 &35&56&280&560\\
+3 &15&36&180&540\\
+4 &5&16&130&520\\
+5 &1&4&110&550\\
+6--9 &0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry distributes at most 560 in total, also when empty. We show
+that every point receives at least 840.
+
+If there is a singleton $\{d\}$, use $w_a\ge5j_a$ with a bonus of 280
+for that singleton. Every five-set test needs two entries, so the total
+at $d$ is at least $5\cdot2\cdot56+280=840$.
+
+Otherwise at least five incidences with $2\le a\le5$ are necessary.
+If there were at most four, choose one point other than $d$ from each
+of these entries. Extend the set of chosen points to a four-set avoiding
+$d$. No entry can pass its test, a contradiction. Moreover the 70 four-set
+tests require $\sum i_a\ge70$ at $d$. Consequently its total is at least
+$5\cdot105+5\cdot70=875$.
+Summing over all points gives $560|B|\ge9\cdot840$, hence $|B|\ge14$.
+
+Take the nine singletons and five pairs covering all nine points, for
+example $01,23,45,67,78$. The singleton at $d$ passes all tests at $d$,
+and a pair containing $d$ supplies a second choice in every five-set test.
+\end{proof}
+
+\section{Scope and verification}
+With 11 controls, nine units of order seven, three reserves and distinct
+vertices for the two lists, the bound gives $11+63+3+16+14=107$.
+The numbers of controls, units and reserves are fixed hypotheses.
+Changing the endgame, sharing roles or requiring coverage only for reachable
+positions can evade this argument.
+
+The theorem \texttt{Limit.optimal} in Lean 4.24.0 checks the two lower
+bounds for lists of arbitrary length and exhibits the two lists above.
+For Mantel's bound the formal proof sums $d_u+d_v\le9$ over edges in the
+triangle-free graph and uses $d^2+20\ge9d$ for integer degrees.
+Finite tables use \texttt{native\_decide} with trust in the Lean compiler
+and native evaluator. The mathematical proof above needs no computer.
+\begin{thebibliography}{2}
+\bibitem{graph} This project,
+\href{https://github.com/Winston6399/zhu-coloring-game/tree/77f2f5c4fbdb8a36de613e7fdb681164dd405343/107}{A last root move and a 107-vertex reversal in the vertex colouring game},
+16 December 2026, including references to Zhu and the Davis project.
+\bibitem{general} F. Montecalvo, \href{https://doi.org/10.1002/jcd.21401}{Asymptotic Bounds for General Covering Designs},
+\emph{Journal of Combinatorial Designs} 23(1), 18--44, doi:10.1002/jcd.21401.
+\end{thebibliography}
+\end{document}
