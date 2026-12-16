@@ -1,0 +1,25 @@
+pair.txt {'bob': 27042, 'rows': 1794, 'descent': 2020, ('t', 6): 273, ('t', 5): 419, ('t', 4): 468, 'one': 157, ('t', 3): 394, ('t', 2): 338, ('t', 1): 128, 'block': 36}
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Pair\Base.lean
+Checking Pair\Space.lean
+Checking Pair\Control.lean
+'Pair.Control.control5' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Pair\Model.lean
+Checking Pair\Sim.lean
+Checking Pair\Trap.lean
+Checking Pair\End.lean
+Checking Pair\Dead.lean
+Checking Pair\Main.lean
+'Pair.obstruction' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+General theorem verified in 9 modules.
+Checking Lean\Graph.lean
+Checking Lean\Cycle.lean
+Checking Lean\Game.lean
+Checking Lean\Geometry.lean
+Checking Pair\Instance.lean
+'Pair.tested' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+All checks passed in 14 modules including the instance.

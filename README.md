@@ -4,6 +4,10 @@
 
 [107-vertex result](107/README.md) · [Paper](107/witness.pdf) · [中文报告](107/REPORT.zh-CN.md) · [Lean theorem](107/Lean/Main.lean) · [Verification log](107/verification.txt)
 
+[Paired-region obstruction at five colours](pairs/README.md) · [中文报告](pairs/REPORT.zh-CN.md) · [Lean theorem](pairs/Pair/Main.lean) · [Verification](pairs/verification.txt)
+
+Changing the sizes of U, A and B or their induced graph cannot yield a five-colour Alice win in this family. The proof applies even with just two reserves and no broad satellites. Run `python pairs/verify.py`.
+
 [123-vertex result](123/README.md) · [Paper](123/witness.pdf) · [中文报告](123/REPORT.zh-CN.md) · [Lean theorem](123/Lean/Main.lean) · [Verification log](123/verification.txt)
 
 [137-vertex result](137/README.md) · [Paper](137/witness.pdf) · [中文报告](137/REPORT.zh-CN.md) · [Lean theorem](137/Lean/Main.lean) · [Verification log](137/verification.txt)
