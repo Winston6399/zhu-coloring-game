@@ -4,6 +4,10 @@
 
 [137-vertex result](137/README.md) · [Paper](137/witness.pdf) · [中文报告](137/REPORT.zh-CN.md) · [Lean theorem](137/Lean/Main.lean) · [Verification log](137/verification.txt)
 
+[Five-colour obstruction](wide/README.md) · [中文说明](wide/REPORT.zh-CN.md) · [Lean theorem](wide/Wide/Main.lean) · [Verification log](wide/verification.txt)
+
+The five-colour obstruction now covers arbitrary sizes of U, A and B and all choices of edges in their union under the stated remaining incidences. Run `python wide/verify.py` for the general proof and its 137-vertex instance.
+
 [179-vertex result](179/README.md) · [Paper](179/witness.pdf) · [中文报告](179/REPORT.zh-CN.md) · [Lean theorem](179/Lean/Main.lean) · [Verification log](179/verification.txt)
 
 [187-vertex result](187/README.md) · [Paper](187/witness.pdf) · [中文报告](187/REPORT.zh-CN.md) · [Lean theorem](187/Lean/Main.lean) · [Verification log](187/verification.txt)

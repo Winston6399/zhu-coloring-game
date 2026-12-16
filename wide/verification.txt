@@ -1,0 +1,29 @@
+wide.txt {'bob': 36605, 'rows': 2452, 'descent': 3295, ('t', 6): 583, ('t', 5): 911, ('t', 4): 882, 'one': 217, ('t', 3): 706, ('t', 2): 213, 'block': 36}
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Wide\Base.lean
+Checking Wide\Space.lean
+Checking Wide\Control.lean
+'Wide.Control.control5' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Wide\Model.lean
+Checking Wide\Sim.lean
+Checking Wide\Trap.lean
+Checking Wide\End.lean
+Checking Wide\Dead.lean
+Checking Wide\Main.lean
+'Wide.obstruction' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+General theorem verified in 9 modules.
+Checking Lean\Graph.lean
+Checking Lean\Cycle.lean
+Checking Lean\Game.lean
+Checking Lean\Trap.lean
+Checking Lean\Geometry.lean
+Checking Lean\Space.lean
+Checking Lean\Bounds.lean
+Checking Lean\Descent.lean
+Checking Wide\Instance.lean
+'Wide.tested' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+All checks passed in 18 modules including the instance.
