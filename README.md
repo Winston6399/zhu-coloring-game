@@ -1,5 +1,9 @@
 # Palette monotonicity in the vertex colouring game
 
+**Five colours versus six on 157 vertices.** Alice wins with five colours and Bob wins with six on a connected 1,250-edge graph of chromatic number three. The result also holds on a 1,025-vertex graph with a different satellite arrangement. Both have game chromatic number in {4,5}. The four-colour outcome remains open here.
+
+[Construction and reproduction](five/README.md) · [Paper](five/reversal.pdf) · [中文报告](five/REPORT.zh-CN.md) · [Lean theorem](five/157/Five/Main.lean) · [Verification log](five/157/verification.txt)
+
 **107 vertices, 1,305 edges.** On this connected graph Alice wins with six colours and Bob wins with seven. Its chromatic number is three and game chromatic number is six. Bob can now colour the root last. Nine cycles and two classes of pair satellites, supported by fourteen broad and three reserve satellites, suffice. The formal proof covers all palettes from one to seven.
 
 [107-vertex result](107/README.md) · [Paper](107/witness.pdf) · [中文报告](107/REPORT.zh-CN.md) · [Lean theorem](107/Lean/Main.lean) · [Verification log](107/verification.txt)

@@ -1,0 +1,56 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Five\Graph.lean
+Checking Five\Cycle.lean
+Checking Five\Game.lean
+Checking Five\Control.lean
+Checking Five\Masks.lean
+Checking Five\Opening.lean
+Checking Five\OpenModel.lean
+Checking Five\Space.lean
+Checking Five\Playable.lean
+Checking Five\Table.lean
+Checking Five\Row.lean
+Checking Five\View.lean
+Checking Five\Guard.lean
+Checking Five\Healthy.lean
+Checking Five\Partner.lean
+Checking Five\Special.lean
+Checking Five\Play.lean
+Checking Five\Arrival.lean
+Checking Five\Entry.lean
+'Zhu.Small.entry' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five\Alice.lean
+'Zhu.Small.five' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five\Model.lean
+Checking Five\Sim.lean
+Checking Five\Dead.lean
+Checking Five\Trap.lean
+Checking Five\End.lean
+Checking Five\Tree.lean
+Checking Five\Exit.lean
+Checking Five\Cert.lean
+'Zhu.Control.control6' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five\Bob.lean
+'Zhu.Control.sixLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five\Basic.lean
+Checking Five\Short.lean
+'Zhu.Control.smallLoss' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Five\Main.lean
+'Zhu.witness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Lean checked 32 modules, including Zhu.witness.
+Checking graph.py
+Order 157 size 1250
+Checking independent.py
+Verified graph incidence, pair supports and exterior partners.
+Cycle checks {'normal': 360, 'idle': 32, 'special': 12, 'full': 12}
+Both last-cycle traps checked with Alice passes.
+Opening and assignment checks CacheInfo(hits=2495, misses=2032, maxsize=None, currsize=2032) CacheInfo(hits=346, misses=113, maxsize=None, currsize=113)
+Checking replay.py 3
+Policy replay 3 {'calls': 6412, 'rows': 716, 'early': 1601, 'block': 233}
+Checking replay.py 6
+Policy replay 6 {'calls': 883200, 'rows': 52159, 'one': 134149, ('t', 6): 56849, ('t', 5): 30137, ('t', 4): 33327, ('t', 3): 9038, 'block': 461, ('t', 2): 4376, 'early': 615, ('t', 1): 352, ('t', 0): 70}
+All requested checks passed.

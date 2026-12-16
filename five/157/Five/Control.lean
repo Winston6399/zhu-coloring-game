@@ -1,0 +1,138 @@
+import Std
+namespace Zhu.Control
+structure S where
+  u : Nat
+  a : Nat
+  e : Nat
+  d : Nat
+  h : Nat
+  t : Nat
+  cs : List Nat
+  deriving Repr, DecidableEq, Hashable, Inhabited
+abbrev Act := Nat × Nat
+def start (k : Nat) : S := ⟨4,1,1,2,1,0,List.replicate k 0⟩
+def has (x m : Nat) : Bool := x &&& m != 0
+def empty (s : S) (m : Nat) := s.cs.all fun x => has x m
+def blocked (s : S) : Bool :=
+  (s.u > 0 && empty s 216) || (s.d > 0 && empty s 33) || (s.h > 0 && empty s 39)
+def finish (s : S) (m : Nat) : Bool :=
+  match s.cs.filter (fun x => !has x m) with
+  | [x] => !has x 24
+  | _ => false
+def code (s : S) (i : Nat) := s.cs[i]?.getD 0
+def keep (s : S) (i : Nat) : Bool :=
+  let w := code s i
+  !has w 31 && (s.d == 0 || has w 32) && (s.a == 0 || has w 64) && (s.e == 0 || has w 128)
+def removable (s : S) (i : Nat) : Bool :=
+  !has (code s i) 1 && (s.u == 0 || has (code s i) 216)
+def checkPlan (s : S) (v x y p q : Nat) : Bool :=
+  let n := s.cs.length
+  (v < n && x < n && y < n && p < n && q < n) &&
+  (s.h == 0 && v != x && v != y && q != x && q != y) &&
+  (keep s v && keep s q && (q == v || s.u == 0 || has (code s q) 192)) &&
+  (removable s p && p != x && p != y && p != v && p != q) &&
+  (List.range n).all (fun i => has (code s i) 24 || i == v || i == x || i == y || i == p || i == q)
+
+def treeExit (s : S) : Bool :=
+  let ids := List.range s.cs.length
+  let pool := ids.filter (keep s)
+  pool.any fun v =>
+    let q := v
+
+    (ids.filter (removable s)).any fun p =>
+      let rest := ids.filter fun i => i != p && i != v && i != q && !has (code s i) 24
+      let fallback := (ids.find? (fun i => i != p && i != v && i != q)).getD 0
+      let x := rest.headD fallback
+      checkPlan s v x (rest[1]?.getD x) p q
+
+def exitOK (s : S) : Bool :=
+  s.t < 7 && ((s.cs.filter (fun x => !has x 24)).length <= 1 ||
+    (s.d > 0 && finish s 33) || (s.h > 0 && finish s 39) || treeExit s)
+
+def ex (r : Nat) : Nat :=
+  match r with
+  | 1 => 216
+  | 2 => 80
+  | 4 => 144
+  | 8 => 33
+  | 16 => 39
+  | 32 => 24
+  | 64 => 3
+  | 128 => 5
+  | _ => 0
+def allow (s : S) (r : Nat) : Bool :=
+  match r with
+  | 1 => s.u > 0
+  | 2 => s.a > 0
+  | 4 => s.e > 0
+  | 8 => s.d > 0
+  | 16 => s.h > 0
+  | _ => true
+def kinds := [1,2,4,8,16,32,64,128]
+def legal (bob : Bool) (s : S) (m : Act) : Bool :=
+  let (r,i) := m
+  let x := code s i
+  i < s.cs.length && allow s r && !has x (ex r) &&
+    (if bob then kinds.contains r && (r != 1 || has x 1) && (r ≤ 16 || s.t < 7) else true)
+def play (_bob : Bool) (s : S) (m : Act) : S :=
+  let (r,i) := m
+  let x := code s i
+  { u := s.u - (r == 1).toNat, a := s.a - (r == 2).toNat, e := s.e - (r == 4).toNat
+    d := s.d - (r == 8).toNat, h := s.h - (r == 16).toNat
+    t := s.t + (r == 0 || r > 16).toNat
+    cs := if r == 0 then s.cs else (s.cs.set i (x ||| r)).mergeSort }
+def choices (s : S) : List Act :=
+  (0,0) :: (kinds.flatMap fun r => (List.range s.cs.length).map fun i => (r,i))
+def replies (s : S) := ((choices s).filter (legal false s)).map (play false s)
+def rank (s : S) := 20 + s.u+s.a+s.e+s.d+s.h - s.t
+abbrev Book := Std.HashMap S Act
+def parseLine (k : Nat) (line : String) : S × Act :=
+  let xs := (line.trim.splitOn " ").map String.toNat!
+  match xs with
+  | u::a::e::d::h::t::rest =>
+    (⟨u,a,e,d,h,t,rest.take k⟩,(rest[k]?.getD 0,rest[k+1]?.getD 0))
+  | _ => (default, (0,0))
+def parse (k : Nat) (txt : String) : List (S × Act) :=
+  (txt.trim.splitOn "\n").map (parseLine k)
+def ready (b : Book) (s : S) := b.contains s || blocked s || exitOK s
+def closed (b : Book) (s : S) : Bool :=
+  match b[s]? with
+  | none => blocked s || exitOK s
+  | some m =>
+    let a := play true s m
+    legal true s m && (blocked a || (a.t < 7 && (replies a).all (fun t => rank t < rank s && ready b t)))
+
+-- The hashed dictionary is used only for lookup. The proof needs a check of
+-- each possible lookup result, including any successor in the dictionary.
+def verify (k : Nat) (txt : String) :=
+  let b := Std.HashMap.ofList (parse k txt)
+  (replies (start k)).all (ready b) && b.toList.all (fun p => closed b p.1)
+
+inductive Forces : S → Prop
+  | immediate {s} : blocked s || exitOK s → Forces s
+  | kill {s m} : legal true s m → blocked (play true s m) = true → Forces s
+  | step {s m} : legal true s m → (play true s m).t < 7 → (∀ t ∈ replies (play true s m), Forces t) → Forces s
+
+theorem sound (k : Nat) (txt : String) (hv : verify k txt = true) :
+    ∀ t ∈ replies (start k), Forces t := by
+  let b := Std.HashMap.ofList (parse k txt)
+  change ((replies (start k)).all (ready b) && b.toList.all (fun p => closed b p.1)) = true at hv
+  rw [Bool.and_eq_true, List.all_eq_true, List.all_eq_true] at hv
+  suffices aux : ∀ n s, rank s < n → ready b s = true → Forces s from
+    fun t ht => aux (rank t+1) t (by omega) (hv.1 t ht)
+  intro n
+  induction n with
+  | zero => intros; omega
+  | succ n ih =>
+    intro s hn hs
+    by_cases h : s ∈ b
+    · have hm : (s,b[s]) ∈ b.toList := Std.HashMap.mem_toList_iff_getElem?_eq_some.mpr (Std.HashMap.getElem?_eq_some_getElem h)
+      have e := hv.2 _ hm
+      simp only [closed, Std.HashMap.getElem?_eq_some_getElem h, Bool.and_eq_true, Bool.or_eq_true,
+        List.all_eq_true] at e
+      rcases e.2 with z|z
+      · exact .kill e.1 z
+      · exact .step e.1 (of_decide_eq_true z.1) fun t ht => ih t (by have zl : rank t < rank s := of_decide_eq_true (z.2 t ht).1; omega) (z.2 t ht).2
+    · apply Forces.immediate
+      simpa [ready,h] using hs
+end Zhu.Control

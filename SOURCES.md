@@ -1,6 +1,6 @@
 # Sources and scope of the comparison
 
-Literature check updated on 16 December 2026, Singapore time.
+Literature check updated on 17 December 2026, Singapore time.
 
 1. Xuding Zhu, [The Game Coloring Number of Planar Graphs](https://doi.org/10.1006/jctb.1998.1878), *Journal of Combinatorial Theory, Series B* 75 (1999), 245–258. The motivating question is Question 1. The title refers to planar graphs, while the monotonicity question concerns the game on general graphs. See also the [author's preprint](https://www.math.nsysu.edu.tw/~zhu/papers/game/planar.pdf#page=11).
 2. Lawrence Hollom, [On monotonicity in Maker–Breaker graph colouring games](https://arxiv.org/abs/2308.03528), *Discrete Applied Mathematics* 347 (2024), 131–138, Questions 1.1 and 1.2. This repository concerns the ordinary vertex game.
@@ -18,3 +18,9 @@ Searches covered web, arXiv and GitHub results in English and Chinese, including
 The 107-vertex revision uses nine six-cycles and plays the selected root last. Searches for the new vertex counts and the local game included both spellings of colouring, Zhu, Davis, game-perfect graphs, cycle lists and extra colours. A query on covering designs informed the background reference in the [local covering note](limit/README.md). Earlier network interruptions during the 123-vertex follow-up and incomplete indexing limit the scope of the comparison.
 
 The response at distance three on a two-colour six-cycle is already explicit in S. D. Andres, [Game-perfect graphs](https://doi.org/10.1007/s00186-008-0256-3), 2009, discussion of Figure 2, with a rule allowing Alice to skip her opening move. This attribution applies to earlier versions of this project as well. See also D. Andres and E. Lock, [Characterising and recognising game-perfect graphs](https://doi.org/10.23638/DMTCS-21-1-6), 2019, for the breaker-first convention. The [cycle note](ring/README.md) studies arbitrary supports under removal of whole extra colours. No general priority claim is made.
+
+## Five colours versus six
+
+The [157-vertex and 1,025-vertex constructions](five/README.md) use separate control vertices for two kinds of satellite. The omitted pairs intersect in one vertex. This changes both the opening invariant and the final plan. The 157-vertex construction shares one type across all unordered pairs of groups and uses a certificate restricted to a single extra colour. The earlier [107-vertex construction](107/README.md) concerned six versus seven.
+
+On 17 December 2026 (Singapore time) we revisited the Davis proof and audit above and searched for Zhu, Hollom, Davis, palette monotonicity, five versus six, and the vertex counts, with both English spellings and Chinese queries. We did not identify an identical five-versus-six construction in the results reviewed. Index coverage, especially for recent work, is incomplete. This is no certification of priority, optimality, or independent peer review. Codex was used for research, implementation, proof development and drafting.
