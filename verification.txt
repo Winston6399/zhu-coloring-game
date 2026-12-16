@@ -1,0 +1,59 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Lean\Control.lean
+Checking Lean\Graph.lean
+Checking Lean\Cycle.lean
+Checking Lean\Game.lean
+Checking Lean\Geometry.lean
+Checking Lean\Space.lean
+Checking Lean\Order.lean
+Checking Lean\Bounds.lean
+Checking Lean\Model.lean
+Checking Lean\Legal.lean
+Checking Lean\Sim.lean
+Checking Lean\Trap.lean
+Checking Lean\Descent.lean
+Checking Lean\Masks.lean
+Checking Lean\Dead.lean
+Checking Lean\Six.lean
+Checking Lean\Playable.lean
+Checking Lean\RingSafe.lean
+Checking Lean\Tempo.lean
+Checking Lean\Supply.lean
+Checking Lean\Capacity.lean
+Checking Lean\Two.lean
+Checking Lean\OpenModel.lean
+Checking Lean\Arrival.lean
+Checking Lean\Alice.lean
+'Zhu.Six.six' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\End.lean
+Checking Lean\Tree.lean
+Checking Lean\Reserve.lean
+Checking Lean\Bob3.lean
+'Zhu.Control.control3' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob4.lean
+'Zhu.Control.control4' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob5.lean
+'Zhu.Control.control5' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob7.lean
+'Zhu.Control.control7' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Bob.lean
+'Zhu.Control.losses' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Lean\Main.lean
+'Zhu.reversal' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.witness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Lean checked 34 modules, including Zhu.witness.
+Checking graph229.py
+checked 235 1635
+229 vertices, 1619 edges, connected, chromatic number 3
+Checking cycle_check.py
+post-satellite wins for every exterior count 0..228 CacheInfo(hits=131034, misses=109903, maxsize=None, currsize=109903)
+legal partial extensions of antipodal pair 484
+Checking check229.py 3
+{'finish': 64, 'monochrome': 274, 'edges': 2791, 'decisions': 434, 'blocked_Bob': 40, 'blocked_Alice': 6, 'exits': 379}
+Checking check229.py 4
+{'finish': 376, 'monochrome': 1146, 'edges': 31017, 'decisions': 4144, 'blocked_Bob': 151, 'blocked_Alice': 31, 'exits': 3876}
+Checking check229.py 5
+{'finish': 707, 'monochrome': 1018, 'edges': 115155, 'decisions': 13366, 'blocked_Bob': 168, 'blocked_Alice': 61, 'exits': 15463}
+Checking check229.py 7
+{'finish': 0, 'monochrome': 0, 'edges': 342376, 'decisions': 29560, 'blocked_Bob': 81, 'blocked_Alice': 28, 'exits': 45161}
+All requested checks passed.

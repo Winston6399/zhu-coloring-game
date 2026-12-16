@@ -1,0 +1,14 @@
+*.olean
+*.olean.*
+*.ilean
+*.trace
+*.out
+*.log
+*.aux
+*.exe
+*.obj
+*.pdb
+__pycache__/
+.lake/
+*.pyc
+*.synctex.gz
