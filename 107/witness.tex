@@ -7,7 +7,7 @@
 \newcommand{\colg}{\chi_{\rm g}}
 \title{A last root move and a 107-vertex reversal\\in the vertex colouring game}
 \author{Research draft for independent review}
-\date{16 December 2026}
+\date{16 December 2026, revised 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -17,6 +17,7 @@ We construct a connected graph of order 107 and size 1305 on which Alice wins wi
 Starting with Alice, the players alternately colour a blank vertex with a colour absent from its neighbourhood. Initially all vertices are blank. Alice wins on completion. A blank vertex with no legal colour wins for Bob, since loss of a colour is irreversible. There are no passes. Write $\colg(G)$ for the least size of a common palette with which Alice can win.
 
 Zhu \cite{Z} asked whether Alice must then win with every larger palette. See also Hollom \cite{H} for the one-step question. The Davis project \cite{D,DA} answers the unrestricted question and gives arbitrarily long finite intervals of losses. For six versus seven its audit \cite{DA} reports 4325 vertices. We build on the list-game ingredients and other contributions recorded in issue 1567, including the example of Antamansid \cite{I,L}. An unpublished construction supplied to this project \cite{local} reduces the number of boards to two and the number of pairs in a leaf to two. In our earlier 229-vertex construction \cite{prev}, each core has a single satellite. The six-cycle admits a response at distance three with two colours and has maximum degree two. Deleting one vertex leaves a five-vertex path with a losing two-colour position for Alice regardless of the player to move.
+Gu \cite{Gu} gives a different family with a Lean formalisation for 101 versus 102 colours. Those figures refer to palette sizes. We make no claim of priority for the disproof or its formalisation.
 \begin{theorem}
 There is a connected simple graph $G$ on 107 vertices with 1305 edges and
 $\chi(G)=3$ and $\colg(G)=6$ for which Bob wins with seven colours.
@@ -191,7 +192,11 @@ The distribution includes the independent Python checker.
 Finite decisions use \texttt{native\_decide}, which adds trust in the Lean compiler
 and native evaluation. The declarations reported by \texttt{\#print axioms}
 are recorded in the repository. The formal statement concerns this graph only.
-\begin{thebibliography}{9}
+
+The supplementary module \texttt{Zhu.Audit} checks the first-block rule on the same graph. On every proper partial colouring, Alice can force completion under that rule if and only if she can force completion under the original recursive predicate. Bob's first-block win is the complement. The resulting theorem \texttt{Zhu.Audit.checked} explicitly refutes both one-step monotonicity and the assertion that all palette sizes above the least winning size are winning.
+
+\begin{thebibliography}{99}
+\bibitem{Gu} A. Gu, \emph{The graph colouring game is not monotone in the number of colours}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25152417}{doi:10.5281/zenodo.25152417}. See also the \href{https://github.com/PalomarArchive/FireflySentinel--wp-open-math-problem-llm-experiment--d9ecccaab5b3/tree/1e2125380378bbc64f20a7c2848604f490f4463f/colouring-game/lean}{archived Lean sources}.
 \bibitem{Z} X. Zhu, The game coloring number of planar graphs, \emph{J. Combin. Theory Ser. B} 75 (1999), 245--258, Question 1. \href{https://doi.org/10.1006/jctb.1998.1878}{doi:10.1006/jctb.1998.1878}.
 \bibitem{H} L. Hollom, On monotonicity in Maker--Breaker graph colouring games, \emph{Discrete Appl. Math.} 347 (2024), 131--138. \href{https://arxiv.org/abs/2308.03528}{arXiv:2308.03528}.
 \bibitem{D} \href{https://itsdavis.com/}{Cinna Davis project}, OpenAI Codex and contributors, \href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/}{Arbitrarily long losing intervals in the vertex coloring game}, 12 December 2026, online proof.

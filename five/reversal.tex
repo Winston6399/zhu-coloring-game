@@ -11,7 +11,7 @@
 \newcommand{\D}{\mathcal D}
 \title{Winning with five colours and losing with six\\in the vertex colouring game}
 \author{Research draft for independent review}
-\date{17 December 2026}
+\date{17 December 2026, revised 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -22,6 +22,7 @@ We give a connected graph on 157 vertices and 1250 edges on which Alice wins the
 Starting from an uncoloured finite simple graph, Alice and Bob alternately assign a colour from a common palette to an uncoloured vertex. Alice starts. Adjacent vertices must have distinct colours and neither player may pass. Alice wins on completion. Bob wins as soon as some uncoloured vertex has no legal colour. Write $\chig(G)$ for the smallest winning palette size for Alice.
 
 Zhu \cite{Z} asked whether a winning palette remains winning as its size increases. See also Hollom \cite{H}. Davis and collaborators \cite{D,DA} gave counterexamples and arbitrarily long intervals of losses. Their audit records 4325 vertices for six versus seven. Our focus is the transition from five to six.
+Gu \cite{Gu} gives a different family with a Lean formalisation for 101 versus 102 colours. Those figures refer to palette sizes. We make no claim of priority for the disproof or its formalisation.
 \begin{theorem}\label{main}
 Each of the graphs $\G$ and $\HH$ defined below is connected and satisfies
 \[
@@ -206,7 +207,12 @@ The independent Python code reconstructs the adjacency, tests exterior partners,
 
 This project used OpenAI Codex in deriving the constructions, writing the code and drafting the text. The checks are internal. No independent peer review is claimed.
 
-\begin{thebibliography}{9}
+
+The supplementary module \texttt{Zhu.Audit} checks the first-block rule on the same graph. On every proper partial colouring, Alice can force completion under that rule if and only if she can force completion under the original recursive predicate. Bob's first-block win is the complement. The resulting theorem \texttt{Zhu.Audit.checked} explicitly refutes both one-step monotonicity and the assertion that all palette sizes above the least winning size are winning.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{Gu} A. Gu, \emph{The graph colouring game is not monotone in the number of colours}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25152417}{doi:10.5281/zenodo.25152417}. See also the \href{https://github.com/PalomarArchive/FireflySentinel--wp-open-math-problem-llm-experiment--d9ecccaab5b3/tree/1e2125380378bbc64f20a7c2848604f490f4463f/colouring-game/lean}{archived Lean sources}.
 \bibitem{Z} X. Zhu, The game coloring number of planar graphs, \emph{J. Combin. Theory Ser. B} 75 (1999), 245--258, Question 1. \href{https://doi.org/10.1006/jctb.1998.1878}{doi:10.1006/jctb.1998.1878}.
 \bibitem{H} L. Hollom, On monotonicity in Maker--Breaker graph colouring games, \emph{Discrete Appl. Math.} 347 (2024), 131--138. \href{https://arxiv.org/abs/2308.03528}{arXiv:2308.03528}.
 \bibitem{D} \href{https://itsdavis.com/}{Cinna Davis project}, OpenAI Codex and contributors, \href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/}{Arbitrarily long losing intervals in the vertex coloring game}, 12 December 2026, online proof.

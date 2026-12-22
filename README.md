@@ -4,6 +4,8 @@
 
 [Construction and reproduction](five/README.md) · [Paper](five/reversal.pdf) · [中文报告](five/REPORT.zh-CN.md) · [Lean theorem](five/157/Five/Main.lean) · [Verification log](five/157/verification.txt)
 
+[First-block rule audit](audit/README.md) · [Lean proof](audit/Rules.lean) · [Updated literature check](SOURCES.md#publication-check-on-22-december-2026)
+
 **107 vertices, 1,305 edges.** On this connected graph Alice wins with six colours and Bob wins with seven. Its chromatic number is three and game chromatic number is six. Bob can now colour the root last. Nine cycles and two classes of pair satellites, supported by fourteen broad and three reserve satellites, suffice. The formal proof covers all palettes from one to seven.
 
 [107-vertex result](107/README.md) · [Paper](107/witness.pdf) · [中文报告](107/REPORT.zh-CN.md) · [Lean theorem](107/Lean/Main.lean) · [Verification log](107/verification.txt)
