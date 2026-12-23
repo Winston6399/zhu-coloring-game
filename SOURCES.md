@@ -1,6 +1,6 @@
 # Sources and scope of the comparison
 
-Literature check updated on 23 December 2026, Singapore time.
+Literature check updated on 24 December 2026, Singapore time.
 
 1. Xuding Zhu, [The Game Coloring Number of Planar Graphs](https://doi.org/10.1006/jctb.1998.1878), *Journal of Combinatorial Theory, Series B* 75 (1999), 245–258. The motivating question is Question 1. The title refers to planar graphs, while the monotonicity question concerns the game on general graphs. See also the [author's preprint](https://www.math.nsysu.edu.tw/~zhu/papers/game/planar.pdf#page=11).
 2. Lawrence Hollom, [On monotonicity in Maker–Breaker graph colouring games](https://arxiv.org/abs/2308.03528), *Discrete Applied Mathematics* 347 (2024), 131–138, Questions 1.1 and 1.2. This repository concerns the ordinary vertex game.
@@ -76,3 +76,9 @@ We checked the [Davis proof](https://itsdavis.com/solved-conjectures/results/zhu
 The [93-vertex construction](93/README.md) adapts the [99-vertex graph](99/README.md), including its six-colour defence, local list analysis and proof infrastructure. The new part is an early choice of a broad satellite whose colour and usable regions remain available for a later attack. The earlier lower bound on choosing a fresh satellite has different hypotheses.
 
 We revisited the [Davis proof](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/) and [audit](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/). Searches in English and Chinese included 93 vertices, Zhu, Davis, Gu, six versus seven, and monotonicity with both spellings of colouring. The few relevant results reviewed did not identify a matching example. We rely on the existing reference record for Gu. This comparison does not establish priority or minimum order.
+
+## A hybrid satellite on 24 December 2026
+
+The [105-vertex graph](105/README.md) uses the [five-colour opening](five/README.md), the [split-colour endgame](split/README.md) and the idea of [preserving an earlier move](93/README.md). The hybrid satellite, the two-plus-two case and a choice between two private-root colours after the final reply are the changes studied in this revision.
+
+We revisited the [Davis proof](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/) and [audit](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/). Searches included both spellings of graph colouring game, Zhu, Gu, Davis, monotonicity, five versus six, 105 vertices and Chinese equivalents. The relevant results reviewed did not show the same construction. The comparison with Gu relies on the December 22 record above. The search cannot settle priority or minimum order.

@@ -1,5 +1,9 @@
 # Palette monotonicity in the vertex colouring game
 
+**Five versus six on 105 vertices.** This connected graph has 802 edges, chromatic number three and game chromatic number five. A single hybrid satellite covers the case of two surviving units in each class. A separate argument lets Bob choose the root colour after Alice replies.
+
+[Construction](105/README.md) · [Paper](105/hybrid.pdf) · [中文报告](105/REPORT.zh-CN.md) · [Lean theorem](105/Five/Audit.lean) · [Verification](105/verification.txt)
+
 **Six versus seven on 93 vertices.** A connected graph with 762 edges, chromatic number three and game chromatic number six. Bob can reuse an early satellite move in the final attack, saving six vertices over the 99-vertex graph.
 
 [Construction](93/README.md) · [Paper](93/witness.pdf) · [中文报告](93/REPORT.zh-CN.md) · [Lean theorem](93/Lean/Main.lean) · [Verification](93/verification.txt)
