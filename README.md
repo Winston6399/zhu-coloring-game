@@ -1,5 +1,9 @@
 # Palette monotonicity in the vertex colouring game
 
+**Both chromatic numbers equal five on 103 vertices.** Identify a vertex of a five-clique with vertex 8 of the 99-vertex graph below. The resulting connected graph has 742 edges. Alice wins with five colours and Bob wins with six. A separate covering theorem gives sharp thresholds of 16 and 22 blocks for two local tests on eight units.
+
+[Construction](103/README.md) · [Paper](103/clique.pdf) · [中文报告](103/REPORT.zh-CN.md) · [Game proof](103/Five/Audit.lean) · [Local bounds](103/Eight22.lean) · [Verification](103/verification.txt)
+
 **Five versus six on 99 vertices.** A connected graph with 732 edges has chromatic number three and game chromatic number five. A second connected graph on 105 vertices and 746 edges has both chromatic numbers equal to five. On both graphs Alice wins with five colours and Bob wins with six. The same control policies work on both graphs, with separate Lean proofs.
 
 [Construction and verification](compact/README.md) · [Paper](compact/palette.pdf) · [中文报告](compact/REPORT.zh-CN.md) · [99 vertices](compact/H99/Five/Audit.lean) · [105 vertices](compact/G105/Five/Audit.lean)
