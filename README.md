@@ -1,10 +1,14 @@
 # Palette monotonicity in the vertex colouring game
 
+**Five versus six on 141 and 145 vertices.** Both connected graphs have game chromatic number five and lose with six colours. Their chromatic numbers are three and five, respectively. Bob narrows his choice from a triple to a pair and then to one of eleven cycles. The paper proves a sharp bound under two restricted construction rules.
+
+[New construction](triples/README.md) · [Paper](triples/triples.pdf) · [中文报告](triples/REPORT.zh-CN.md) · [141-vertex theorem](triples/Five/Audit.lean) · [145-vertex theorem](triples/Join/Main.lean) · [Verification log](triples/verification.txt)
+
 **Below one hundred vertices.** A connected graph on 99 vertices and 984 edges has chromatic number three and game chromatic number six. Alice wins with six colours and Bob wins with seven. We need only one extra colour to survive at the distinguished cycle position. An earlier transition in one branch reduces the required broad satellites from fourteen to eight. Eight is optimal for the two new local covering tests.
 
 [99-vertex result](99/README.md) · [Paper](99/witness.pdf) · [中文报告](99/REPORT.zh-CN.md) · [Lean theorem](99/Lean/Main.lean) · [First-block rule](99/Lean/Audit.lean) · [Covering bound](99/Lean/Cover.lean) · [Verification log](99/verification.txt)
 
-**Equal chromatic and game chromatic numbers at five.** On a connected graph with 161 vertices and 1,260 edges, both parameters equal five, yet Bob wins with six colours. Identifying a vertex of a five-clique with the opening vertex preserves Alice's five-colour strategy. A new certificate handles all six-colour openings, including those inside the clique.
+**Earlier exact-five construction.** On a connected graph with 161 vertices and 1,260 edges, both parameters equal five, yet Bob wins with six colours. Identifying a vertex of a five-clique with the opening vertex preserves Alice's five-colour strategy. A new certificate handles all six-colour openings, including those inside the clique.
 
 [Construction and reproduction](exact/README.md) · [Paper](exact/exact.pdf) · [中文报告](exact/REPORT.zh-CN.md) · [Lean theorem](exact/Join/Main.lean) · [Verification log](exact/verification.txt)
 

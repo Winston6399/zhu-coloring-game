@@ -1,0 +1,111 @@
+24 December 2026. Fresh game builds and independent replay. The last checks cover the separate block count.
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Five.Graph
+Checking Five.Cycle
+Checking Five.Game
+Checking Five.Control
+Checking Five.Masks
+Checking Five.Opening
+Checking Five.OpenModel
+Checking Five.Space
+Checking Five.Playable
+Checking Five.Table
+Checking Five.Row
+Checking Five.View
+Checking Five.Guard
+Checking Five.Healthy
+Checking Five.Partner
+Checking Five.Special
+Checking Five.Play
+Checking Five.Arrival
+Checking Five.Entry
+'Zhu.Small.entry' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Alice
+'Zhu.Small.five' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Model
+Checking Five.Sim
+Checking Five.Dead
+Checking Five.Trap
+Checking Five.End
+Checking Five.Tree
+Checking Five.Exit
+Checking Five.Cert
+'Zhu.Control.control6' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Bob
+'Zhu.Control.sixLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Basic
+Checking Five.Short
+'Zhu.Control.smallLoss' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Five.Main
+'Zhu.witness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Audit
+'Zhu.Audit.standard' depends on axioms: [propext, Quot.sound]
+'Zhu.Audit.complement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.fourLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.exactGame' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Join.Graph
+Checking Join.Cycle
+Checking Join.Game
+Checking Join.Basic
+Checking Join.Control
+Checking Join.Masks
+Checking Join.Space
+Checking Join.Model
+Checking Join.Sim
+Checking Join.Dead
+Checking Join.Trap
+Checking Join.End
+Checking Join.Tree
+Checking Join.Exit
+Checking Join.Cert
+'Join.Control.control6' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Join.Bob
+'Join.Control.sixLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Join.Lift
+'Join.five' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Join.GameWin
+Checking Join.Main
+'Join.Audit.standard' depends on axioms: [propext, Quot.sound]
+'Join.Audit.complement' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Join.exactFive' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checked 52 Lean modules.
+All requested checks passed.
+
+Checking triples graph.py
+141 1223
+145 1233
+Checking triples independent.py
+Projected replies 2772
+Verified graph incidence, triple and pair supports and exterior partners.
+Cycle checks {'normal': 360, 'idle': 32, 'special': 12, 'full': 12}
+Both last-cycle traps checked with Alice passes.
+Opening and assignment checks CacheInfo(hits=2495, misses=2032, maxsize=None, currsize=2032) CacheInfo(hits=346, misses=113, maxsize=None, currsize=113)
+Checking triples check.py
+4 501 proper clique states
+5 1546 proper clique states
+6 4051 proper clique states
+Order 145, size 1233. Connected. Chromatic number 5.
+Checking 157 replay.py 3
+Policy replay 3 {'calls': 6412, 'rows': 716, 'early': 1601, 'block': 233}
+Checking four replay.py
+Policy replay 4 {'calls': 129692, 'rows': 11387, 'block': 1308, 'one': 16867, ('t', 6): 5027, ('t', 5): 4269, ('t', 4): 4256, 'early': 3308, ('t', 3): 2121, ('t', 2): 1017, ('t', 1): 154, ('t', 0): 23}
+Checking 157 replay.py 6
+Policy replay 6 {'calls': 883200, 'rows': 52159, 'one': 134149, ('t', 6): 56849, ('t', 5): 30137, ('t', 4): 33327, ('t', 3): 9038, 'block': 461, ('t', 2): 4376, 'early': 615, ('t', 1): 352, ('t', 0): 70}
+Checking exact replay.py
+Policy replay 6 {'calls': 11272640, 'rows': 564197, 'one': 2323492, ('t', 6): 526219, ('t', 5): 762270, ('t', 4): 594187, ('t', 3): 310256, 'block': 1366, ('t', 2): 108814, 'early': 2012, ('t', 1): 19925, ('t', 0): 1821}
+All requested checks passed.
+
+'Blocks.sharp' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Minimum block costs at thresholds 0 through 7 [0, 25, 38, 55, 76, 93, 110, 131]
