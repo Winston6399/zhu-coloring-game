@@ -1,6 +1,10 @@
 # Palette monotonicity in the vertex colouring game
 
-**Five colours versus six on 157 vertices.** Alice wins with five colours and Bob wins with six on a connected 1,250-edge graph of chromatic number three. The result also holds on a 1,025-vertex graph with a different satellite arrangement. Both have game chromatic number in {4,5}. The four-colour outcome remains open here.
+**Equal chromatic and game chromatic numbers at five.** On a connected graph with 161 vertices and 1,260 edges, both parameters equal five, yet Bob wins with six colours. Identifying a vertex of a five-clique with the opening vertex preserves Alice's five-colour strategy. A new certificate handles all six-colour openings, including those inside the clique.
+
+[Construction and reproduction](exact/README.md) · [Paper](exact/exact.pdf) · [中文报告](exact/REPORT.zh-CN.md) · [Lean theorem](exact/Join/Main.lean) · [Verification log](exact/verification.txt)
+
+**Five colours versus six on 157 vertices.** Alice wins with five colours and Bob wins with six on a connected 1,250-edge graph of chromatic number three. The result also holds on a 1,025-vertex graph with a different satellite arrangement. Both have game chromatic number five. A [shared four-colour certificate](four/README.md) proves Bob wins with four on each graph.
 
 [Construction and reproduction](five/README.md) · [Paper](five/reversal.pdf) · [中文报告](five/REPORT.zh-CN.md) · [Lean theorem](five/157/Five/Main.lean) · [Verification log](five/157/verification.txt)
 

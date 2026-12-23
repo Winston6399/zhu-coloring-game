@@ -11,7 +11,7 @@
 \newcommand{\D}{\mathcal D}
 \title{Winning with five colours and losing with six\\in the vertex colouring game}
 \author{Research draft for independent review}
-\date{17 December 2026, revised 22 December 2026}
+\date{17 December 2026, revised 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -26,11 +26,11 @@ Gu \cite{Gu} gives a different family with a Lean formalisation for 101 versus 1
 \begin{theorem}\label{main}
 Each of the graphs $\G$ and $\HH$ defined below is connected and satisfies
 \[
- \chi(G)=3,\qquad 4\leq\chig(G)\leq5.
+ \chi(G)=3,\qquad \chig(G)=5.
 \]
 On each graph Alice wins with five colours and Bob wins with six.
 \end{theorem}
-We leave four colours undecided. In particular the reversal follows regardless of the outcome with four colours. We make no claim of minimum order or priority.
+The four-colour lower bound uses a single additional certificate on both graphs. We make no claim of minimum order or priority.
 
 The design builds on the project in \cite{D,I,L}, including the list-game work credited to Antamansid, and the earlier reduction in \cite{local}. The six-versus-seven construction in \cite{prev} uses a last move on a private root and satellites shared across cycles. At five colours a single type of satellite that misses only position zero can expose that position to a singleton extra colour. Here we split the omissions between two types and give each type its own control vertex. Our local analysis includes the case of a ring with pre-existing colours. The two-colour response at distance three on a six-cycle is already in Andres \cite{A}.
 
@@ -197,7 +197,7 @@ If Alice plays a base colour at zero, Bob plays the other at position two, block
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-The opening and invariant give Alice the five-colour strategy. The six-colour control certificates lead to an immediate win or to Lemma~\ref{trap}. The three-colour certificates have only immediate exits. Smaller palettes cannot colour a triangle. The connectedness and ordinary colouring were established in Section 2.
+The opening and invariant give Alice the five-colour strategy. The six-colour control certificates lead to an immediate win or to Lemma~\ref{trap}. The four-colour conclusion follows by the same lifting argument with the supplementary certificate described in the final section. The three-colour certificates have only immediate exits. Smaller palettes cannot colour a triangle. The connectedness and ordinary colouring were established in Section 2.
 \end{proof}
 
 \section{Verification and scope}
@@ -209,6 +209,11 @@ This project used OpenAI Codex in deriving the constructions, writing the code a
 
 
 The supplementary module \texttt{Zhu.Audit} checks the first-block rule on the same graph. On every proper partial colouring, Alice can force completion under that rule if and only if she can force completion under the original recursive predicate. Bob's first-block win is the complement. The resulting theorem \texttt{Zhu.Audit.checked} explicitly refutes both one-step monotonicity and the assertion that all palette sizes above the least winning size are winning.
+
+\section{The four-colour lower bound}
+For completeness, a supplementary certificate proves that Alice loses with four colours on each graph. The verifier and the simulation from the six-colour proof are parameterised by the palette size. Use four sorted masks and the same vacancy counts. In the nontrivial exit choose $q=v$. Once $b$ is coloured, at most three colours are absent from $B\cup\{b\}$. If $v$ is absent from the controls and is barred from every still vacant class among $A,E,B$ by occurrences on $S,T,C$, respectively, one may use the colour of $b$ for $p$. It is forbidden on $U$ throughout. Besides $v$ at most two colours remain outside $B\cup\{b\}$, as required. In particular $p$ need not remove a new colour from this set. This distinction from the six-colour count is useful in finding the strategy.
+
+The policy has 11,387 entries. An independent replay with labelled colour sets encounters 129,692 Bob states counting cache hits and verifies the same exits with $t\le6$. Each graph's own Lean checker verifies the file and lifts it to the actual graph. The separate module \texttt{four/Four.lean} proves \texttt{Zhu.Audit.exactGame} in each build. The earlier results for smaller palettes now give the stated equality for the game chromatic number.
 
 \small
 \begin{thebibliography}{99}

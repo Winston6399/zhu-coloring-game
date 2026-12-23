@@ -23,4 +23,4 @@ The first invocation rebuilds the graph, checks both ring endings, tests 1,849 i
 
 The optional [discovery program](discover.cpp) takes one argument, 3, 4, 5 or 7. Compile with a C++17 compiler and compare its standard output line by line with the corresponding exactK.txt. The columns are the four vacancy counts, t, g, w, the sorted masks, the role and the zero-based colour index. Bit 128 marks repeated cycle colours. The search keys include the turn as well as the counters and the masks. The proof and checker do not rely on search correctness.
 
-See the [source record](../SOURCES.md) for the earlier Davis result and related contributions. This is a research draft without a claim of worldwide priority, minimality or peer review. The five-versus-six question remains open in this project.
+See the [source record](../SOURCES.md) for the earlier Davis result and related contributions. This is a research draft without a claim of worldwide priority, minimality or peer review. For the subsequent five-versus-six constructions see the [157-vertex example](../five/README.md) and the [exact-five example](../exact/README.md).

@@ -1,6 +1,6 @@
 # Sources and scope of the comparison
 
-Literature check updated on 22 December 2026, Singapore time.
+Literature check updated on 23 December 2026, Singapore time.
 
 1. Xuding Zhu, [The Game Coloring Number of Planar Graphs](https://doi.org/10.1006/jctb.1998.1878), *Journal of Combinatorial Theory, Series B* 75 (1999), 245–258. The motivating question is Question 1. The title refers to planar graphs, while the monotonicity question concerns the game on general graphs. See also the [author's preprint](https://www.math.nsysu.edu.tw/~zhu/papers/game/planar.pdf#page=11).
 2. Lawrence Hollom, [On monotonicity in Maker–Breaker graph colouring games](https://arxiv.org/abs/2308.03528), *Discrete Applied Mathematics* 347 (2024), 131–138, Questions 1.1 and 1.2. This repository concerns the ordinary vertex game.
@@ -34,3 +34,9 @@ We also revisited the Davis construction and verification record above. Its repo
 The search covered web and arXiv results, GitHub repositories, issues and comments, including the [discussion of the construction](https://github.com/1337isnot1337/solved-conjectures/issues/1567) and [a formal conjecture proposal](https://github.com/google-deepmind/formal-conjectures/issues/10440). Queries combined both spellings of colouring, Zhu, Davis, Gu, monotonicity, game chromatic number, 107, 157, five versus six, and Chinese equivalents. No matching construction of order 107 or 157 was identified in the results reviewed. Indexing and access are incomplete. This does not establish priority or optimality.
 
 See the [formal rule audit](audit/README.md) for the additional immediate-stop proofs.
+
+## Exact five on 23 December 2026
+
+The [161-vertex graph](exact/README.md) identifies the opening vertex of the [157-vertex graph](five/README.md) with a vertex of a five-clique. The use of a distinguished opening and clique attachments has a precedent in the [Davis project](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/). The [audit page](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/) now describes a Lean theorem for all integers 6 ≤ k < L, with both chromatic parameters equal to k and Bob winning with k+1 through L colours. Its stated formal scope excludes the order calculation. We checked the online scope statement without rebuilding that project.
+
+For k = 5 we use one copy and a new six-colour policy. The extra vacancy count, colour masks on the new clique, and restricted copies at U are important to that proof. We checked English and Chinese web results and arXiv- and GitHub-targeted queries for Zhu, the game chromatic number, five versus six, Davis, 157 and 161. We found no matching exact-five construction in the results inspected. Recent or unindexed work could be missing. This is a fixed-graph result without any assertion of priority, minimum order, external review or a longer interval at five.

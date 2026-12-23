@@ -7,7 +7,7 @@ The original completion predicate can continue a play after a blank vertex has l
 * `Zhu.Audit.Immediate` permits a move for either player only if no blank is blocked. Alice starts on the empty board. She must force a full proper colouring. There are no passes.
 * `standard` proves equivalence to the original predicate at every proper partial colouring, for either turn and any palette on the given graph. A winning continuation needs a proper full extension. A blocked blank rules out such an extension.
 * `exclusive` rules out simultaneous wins. Together with the original determinacy theorem this yields `complement`, equating a Bob win with the absence of an immediate-rule Alice win.
-* `Zhu.Audit.checked` applies these facts to the actual graph witness. It refutes both one-step monotonicity and the claim that Alice wins with every palette above the minimum winning size. In the five-colour cases the minimum belongs to {4,5}. The proof does not decide between them. On the 107-vertex graph the minimum is six.
+* `Zhu.Audit.checked` applies these facts to the actual graph witness. It refutes both one-step monotonicity and the claim that Alice wins with every palette above the minimum winning size. In the five-colour cases the minimum belongs to {4,5}. The [subsequent four-colour proof](../four/Four.lean) determines it to be five in both cases. On the 107-vertex graph the minimum is six.
 
 The shared equivalence proof introduces no new native evaluation. The full results still depend on native evaluation and the Lean compiler. This audit imports the existing graph definitions and strategy proofs. It is an additional formal check within the same project, with no claim of external review.
 

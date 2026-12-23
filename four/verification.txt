@@ -1,0 +1,107 @@
+23 December 2026. Each order rebuilt in a fresh directory.
+Policy replay 4 {'calls': 129692, 'rows': 11387, 'block': 1308, 'one': 16867, ('t', 6): 5027, ('t', 5): 4269, ('t', 4): 4256, 'early': 3308, ('t', 3): 2121, ('t', 2): 1017, ('t', 1): 154, ('t', 0): 23}
+Order 157
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Five/Graph.lean
+Checking Five/Cycle.lean
+Checking Five/Game.lean
+Checking Five/Control.lean
+Checking Five/Masks.lean
+Checking Five/Opening.lean
+Checking Five/OpenModel.lean
+Checking Five/Space.lean
+Checking Five/Playable.lean
+Checking Five/Table.lean
+Checking Five/Row.lean
+Checking Five/View.lean
+Checking Five/Guard.lean
+Checking Five/Healthy.lean
+Checking Five/Partner.lean
+Checking Five/Special.lean
+Checking Five/Play.lean
+Checking Five/Arrival.lean
+Checking Five/Entry.lean
+'Zhu.Small.entry' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five/Alice.lean
+'Zhu.Small.five' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five/Model.lean
+Checking Five/Sim.lean
+Checking Five/Dead.lean
+Checking Five/Trap.lean
+Checking Five/End.lean
+Checking Five/Tree.lean
+Checking Five/Exit.lean
+Checking Five/Cert.lean
+'Zhu.Control.control6' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five/Bob.lean
+'Zhu.Control.sixLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five/Basic.lean
+Checking Five/Short.lean
+'Zhu.Control.smallLoss' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Five/Main.lean
+'Zhu.witness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Lean checked 32 modules, including Zhu.witness.
+'Zhu.Audit.standard' depends on axioms: [propext, Quot.sound]
+'Zhu.Audit.complement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.checked' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.fourLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.exactGame' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Order 157 passed.
+
+Policy replay 4 {'calls': 129692, 'rows': 11387, 'block': 1308, 'one': 16867, ('t', 6): 5027, ('t', 5): 4269, ('t', 4): 4256, 'early': 3308, ('t', 3): 2121, ('t', 2): 1017, ('t', 1): 154, ('t', 0): 23}
+Order 1025
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Five/Graph.lean
+Checking Five/Cycle.lean
+Checking Five/Game.lean
+Checking Five/Control.lean
+Checking Five/Masks.lean
+Checking Five/Opening.lean
+Checking Five/OpenModel.lean
+Checking Five/Space.lean
+Checking Five/Playable.lean
+Checking Five/Table.lean
+Checking Five/Row.lean
+Checking Five/View.lean
+Checking Five/Guard.lean
+Checking Five/Healthy.lean
+Checking Five/Partner.lean
+Checking Five/Special.lean
+Checking Five/Play.lean
+Checking Five/Arrival.lean
+Checking Five/Entry.lean
+'Zhu.Small.entry' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five/Alice.lean
+'Zhu.Small.five' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five/Model.lean
+Checking Five/Sim.lean
+Checking Five/Dead.lean
+Checking Five/Trap.lean
+Checking Five/End.lean
+Checking Five/Zone.lean
+Checking Five/Tree.lean
+Checking Five/Exit.lean
+Checking Five/Cert.lean
+'Zhu.Control.control6' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five/Bob.lean
+'Zhu.Control.sixLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five/Basic.lean
+Checking Five/Short.lean
+'Zhu.Control.smallLoss' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Five/Main.lean
+'Zhu.witness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Lean checked 33 modules, including Zhu.witness.
+'Zhu.Audit.standard' depends on axioms: [propext, Quot.sound]
+'Zhu.Audit.complement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.checked' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.fourLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.exactGame' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Order 1025 passed.

@@ -2,7 +2,7 @@
 
 [English paper](reversal.pdf) · [LaTeX](reversal.tex) · [中文报告](REPORT.zh-CN.md) · [Sources](../SOURCES.md)
 
-Alice moves first in the ordinary vertex colouring game. For both connected simple graphs below she has a winning strategy with five colours. Bob wins with six. Both have chromatic number three, and Bob wins for all palettes of size at most three. The four-colour game is unresolved here, so the game chromatic number is either four or five.
+Alice moves first in the ordinary vertex colouring game. For both connected simple graphs below she has a winning strategy with five colours. Bob wins with six. Both have chromatic number three, and Bob wins for all palettes of size at most four. Their game chromatic number is five. The new [four-colour supplement](../four/README.md) and its [Lean theorem](../four/Four.lean) complete the original builds below.
 
 | Order | Edges | Six-colour policy rows | Formal statement | Clean build |
 |---:|---:|---:|---|---|
