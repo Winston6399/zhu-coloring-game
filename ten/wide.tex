@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cg}{\chi_{\mathrm g}}
+\newcommand{\src}[1]{\texttt{Join.#1}}
+\title{Tracking repeated colours in the vertex colouring game\\A five-to-six reversal on 129 vertices}
+\author{Research draft for independent review}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct two connected graphs on which Alice wins the ordinary vertex colouring game with five colours and Bob wins with six. The first has 129 vertices and chromatic number three. The second has 133 vertices and chromatic number five. Both game chromatic numbers are five. A new state variable records whether a colour outside the controls occurs at least twice on cycles. This lets us use satellites that miss just one of ten cycles. We prove that ten additional satellites are necessary and sufficient for a particular covering requirement. We give computer-assisted proofs of the game and covering results in Lean 4.
+\end{abstract}
+
+\section{Statement and context}
+In the ordinary vertex colouring game, Alice and Bob alternate, starting with Alice. A move assigns a colour from a common palette to one uncoloured vertex, avoiding colours on its neighbours. Passing is forbidden. Alice wins when the colouring is complete. Bob wins when some uncoloured vertex has no available colour. Let $\cg$ denote the least palette size with which Alice can force a win.
+
+\begin{theorem}\label{main}
+There are connected simple graphs $H$ and $G$ with
+\[
+\begin{array}{c|rrrr}
+ & |V| & |E| & \chi & \cg\\\hline
+ H & 129 & 1364 & 3 & 5\\
+ G & 133 & 1374 & 5 & 5
+\end{array}
+\]
+on both of which Bob wins with six colours.
+\end{theorem}
+
+This is a small-palette instance of the failure of monotonicity asked about by Zhu~\cite{Z} and Hollom~\cite{H}. The Davis project~\cite{D,DA} gives connected examples with both parameters equal to $k$ and an arbitrarily long losing interval starting at $k+1$, for $k\ge6$. Its proof also uses a distinguished opening and clique attachments. Gu~\cite{Gu} gives a separate family. Our previous examples on 157 and 161 vertices~\cite{core,join} use two types of satellite. Our 141- and 145-vertex graphs~\cite{prev} used all triples and pairs in two classes. The present paper adapts portions of that exposition and the five-colour proof. We change the six-colour strategy and the geometry of the last choice. In particular we give up the requirement of an untouched triple after any six marks. The earlier counting bound imposed that requirement. This work concerns a single transition. We make no claim of priority or unrestricted minimality.
+
+\section{Construction}
+The graph $H$ has independent control sets $U,A,E,B,\{b\}$ of sizes $4,1,1,2,1$. Join $U$ completely to $B\cup\{b\}$ and $b$ to $A\cup E$. Take ten units numbered from 0 through 9. Each has a six-cycle with positions 0 through 5 in cyclic order and a private root adjacent to the entire cycle. Split the units into two classes of five consecutive indices. In each class make one $S$ satellite per triple of units and one $T$ satellite per pair. In addition, for each index $i$ make a wide $S$ serving every unit except $i$. An $S$ is adjacent to positions $1,3,4,5$ in each of its units, and a $T$ to positions $1,2,3,5$ in each of its units. Join every $S$ to $A$, every $T$ to $E$, all satellites and roots to $U$, and all cycle vertices to $B\cup\{b\}$. There are no other edges. Thus
+\[
+ |V(H)|=9+10\cdot7+20+20+10=129,
+\]
+\[
+ |E(H)|=14+10\cdot34+20(17)+20(13)+10(41)=1364.
+\]
+A root and a cycle edge form a triangle.
+
+Choose $z\in U$ (vertex 0 in the files). Add a clique $J$ of four vertices and join all of $J$ to $z$ alone in $H$. Then
+\[
+ |V(G)|=129+4=133,\quad
+ |E(G)|=1364+\binom52=1374.
+\]
+Every vertex has distance at most two from $z$. A three-colouring of $H$ puts $U,A,E$ and even cycle positions in the first class, odd positions in the second and the remaining vertices in the third. Extend it using the four colours different from the colour of $z$ on $J$. The clique on $J\cup\{z\}$ proves the matching lower bound, hence also excludes Alice wins with fewer than five colours.
+
+\section{Alice's five-colour defence}
+The following explains the use of the five-colour strategy from~\cite{core}. In the proof files, the opening and local rules apply directly once the new control incidences, cycle neighbourhoods, partners and parity identity have been checked. Alice plays 0 on $z$. Every remaining member of $U,A,E$ always admits 0. Every root, satellite and vertex of $B$ has neighbourhood contained in $N(b)$, so once $b$ is coloured its colour is available there. Colours used on $U$ are protected against all exterior neighbours of the cycles.
+
+The opening verifier branches on all of Bob's choices subject to control incidences, even allowing some additional moves outside the controls. Alice answers on controls. Within three responses she reaches a position with $b$ coloured and either three protected colours or the following two-colour defence. Three suffice since the cycles have maximum degree two internally. In the two-colour case no protected colour has appeared on a cycle at entry. There are at most two colours absent from the controls. A finite assignment check in \texttt{Five.Opening} ensures that, if necessary, Alice can assign such a colour on $A,E$ or $B$ after a Bob move, keeping every colour used on a cycle assigned before his next turn.
+
+If a nonprotected colour is on a cycle it cannot have been assigned to $B$ or $b$. Its occurrence at position $i$ and its assignment to $A$ or $E$ protect it externally at a position at distance two. Use $i+2$ modulo six except for $A$ at $i=0$ and $E$ at $i=2$, when $i-2$ works. Each exterior neighbour there sees the original position or the assigning control. This check includes all overlapping satellites.
+
+A cycle can be left without protected colours on it until Bob introduces one. The local table supplies a reply making every blank permanently playable, or the cycle is full. In the special case of a single extra colour at $i$ and a base colour at $i+3$, take a protected partner $i+2d$ as above, $d=\pm1$. Alice plays the same base colour at $i-d$. At the partner one neighbour has that base colour and the other sees the extra colour at $i$, so the extra colour remains legal there. The table checks the other blanks. A base-colour attack and its base-colour reply leave the recorded unassigned colours and assignment capacities unchanged, allowing the assignment step to be deferred.
+
+Once all colours are assigned, a free reply is available. After a Bob move the number of blanks is odd. Alice can move outside the cycles if possible. Otherwise some cycle has an odd number of blanks. A stable cycle is safe, and on an unstarted cycle in the sense of having no base colours the table permits a stabilising reply or a repeated extra colour at its partner. The proof includes all 384 local base-colour moves on masks without base colours and 32 odd-blank masks. The Lean predicate \texttt{Zhu.Small.five} concludes the argument on $H$.
+
+\subsection{Transfer to the clique}
+\begin{lemma}
+Suppose Alice can win with $k$ colours on a graph by opening at $z$. Adjoin an even number of new vertices with no old neighbours except possibly $z$. If each new vertex has degree less than $k$ in the resulting graph, the opening still wins.
+\end{lemma}
+\begin{proof}
+After the opening, the new vertices cannot restrict any further move on the old graph. When Bob moves on the old graph Alice uses the given strategy there. When Bob moves on a new vertex, the positive even number of vacant new vertices before his move ensures that another is available. Alice colours such a vertex legally by the degree bound. This restores even parity without changing the projected board or the turn. If the old graph has been completed, all remaining vertices can be filled in any order. A block on the old graph cannot arise during the projection because colours, turns and available moves there agree with a winning play.
+\end{proof}
+On $H$ the five-colour strategy begins by putting colour 0 at $z$. The four new vertices have degree four, so the lemma applies. The formal proof \src{five} invokes the original post-opening strategy directly. This argument gives no automatic transfer for Bob. For example, Alice can play in $J$ and thereby prohibit a colour at an uncoloured $z$ without prohibiting it at the other three members of $U$.
+
+\section{Bob on the control classes}
+We give the reduction checked by the proof files. During the initial phase the state records vacancy counts in $U,A,E,B,\{b\},J$ and a counter $t$ for moves on cycles, roots and satellites. For each colour it records the classes in which the colour has appeared, using the following bits.
+\[
+\begin{array}{c|rrrrrrrrr}
+ \text{class}&U&A&E&B&b&C&S&T&J\\\hline
+ \text{bit}&1&2&4&8&16&32&64&128&512
+\end{array}
+\]
+Here $C$ is the set of cycle vertices. Root moves only increase $t$. For a colour absent from the five control classes we set an additional bit of value 256 once it occurs at least twice on cycles. We clear this bit on assignment to a control. Sorting the masks removes colour names. An arbitrary bijection consistent with the sorted order can be retained through ties.
+
+Alice's abstract moves respect vacancy counts, complete adjacencies between classes and the distinct colours within $J$. They ignore the edges from $J$ to $z$, incidence between cycles and satellites, cycle edges and root restrictions. A root move is always allowed in the abstraction. Consequently every legal move has an image. The bit 256 in the abstract record does not count root moves. The graph uses a separate vertex type for roots.
+
+Bob never plays in $J$ during this phase. His move in $U$ must copy an existing $U$ colour \emph{absent from $J$}. All vertices of $U$ have the same neighbours outside $J$, so this is legal at every vacant $U$ vertex, even if the only vacancy is $z$. Bob's other control moves use the complete adjacencies. For $H$ delete $J$ and its counter. Charge each ordinary triple or pair satellite to the least index of its support. Each unit and the satellites charged to it form one region. The wide satellites together form a separate eleventh region. At most $t$ regions have been touched. For $t<6$ at least five of the ten ordinary regions are untouched. Three belong to one class. Bob can play at their triple, at a pair within it or at position 0 on a fresh cycle. The satellite moves have blank cycle neighbours and position 0 sees no satellites. During this control phase Bob uses these moves only for $t<6$.
+
+For $G$ the file \texttt{join.txt} contains 440,669 decisions. For each reachable Bob state the verifier accepts a terminal condition or checks the stored move and every projected Alice reply. It verifies closure starting with \emph{all} Alice openings. Across a nonterminal pair of moves the integer
+\[
+ 20+\text{number of vacant control and $J$ vertices}-t
+\]
+strictly decreases, including when Alice enters $J$. The lookup table therefore describes a finite strategy. Its correctness does not require the discovery program to be trusted. For $H$ the analogous certificates contain 719, 6042 and 40602 decisions for three, four and six colours, respectively. The four decision files were regenerated for the new exits. No conclusion about one palette is used to infer a loss for another. The triangle excludes the remaining smaller palettes on $H$.
+
+\section{From an exit to a win}
+A vacant control with no available colour is already blocked. Fewer than two colours outside $B\cup\{b\}$ make an adjacent pair on a fresh cycle impossible to complete. If an empty member of $B\cup\{b\}$ has a unique available colour, absent from that union, Bob can take it at position 0 of a fresh cycle to block that control.
+
+\subsection{An edge with only one colour}
+Write $D$ for the colours used on $B\cup\{b\}$. Suppose $U$ is full and there are colours $v,p,x$ with $v$ absent from $U,E$, $p$ absent from $U$ and every colour outside $D$ among $v,p,x$. This test can succeed even if both types of satellite cannot be played in sequence.
+
+With $t\le6$ there are at least four untouched ordinary regions, two in the same class. Bob puts $v$ on their $T$. After the reply at least one of the two units, considered without satellites, is still blank. Bob can put $p$ on its root since $U$ is full. Both ends of the edge $(1,2)$ see that $T$, the root, and all of $B\cup\{b\}$. Hence both ends must have colour $x$ in any full extension. This is impossible. This exit is checked in \texttt{Edge} and \texttt{Exit} for each graph.
+
+\subsection{One exceptional cycle position}
+For the remaining exit, $b$ has been coloured. The verifier supplies colours $v,p,x,y$ with $v,p$ distinct from each other and from $x,y$. All colours outside $D$ belong to $\{v,p,x,y\}$. Colour $v$ is absent from the controls. If $B$ has a vacancy, $v$ has already appeared on $C$. If $E$ has a vacancy, $v$ has already appeared on $T$. Thus $B$ and $E$ cannot later use $v$. We require no corresponding permanent restriction on $A$ before the first satellite move. Colour $p$ is absent from $U$ and either $U$ is full or a common neighbour already has colour $p$. Crucially, if $t=6$, the repeated-colour bit for $v$ must be clear.
+
+\begin{lemma}
+At this exit Bob can put $v$ on an $S$ and then, after any legal reply, put $v$ on a $T$ whose two units are still blank and served by that $S$.
+\end{lemma}
+\begin{proof}
+If at least five ordinary regions are untouched, choose a same-class triple of them. Its $S$ is blank and has no neighbour coloured $v$. Playing $v$ there excludes it from $U$ and $A$. Ignore all $S$ vertices from now on. Alice can affect at most one of the three remaining regions. The other two still have their pair satellite blank because it is charged to one of the two. Their cycles are blank, so the $T$ move is legal.
+
+Otherwise exactly four ordinary regions are untouched, $t=6$, and all six marks fell in distinct ordinary regions. Every wide satellite is blank. If a cycle already contains colour $v$, it is unique by the bit test. Choose the wide satellite missing that unit. If no cycle contains $v$, omit any touched region. The move with $v$ is legal and covers all four untouched units. Ignore all $S$ vertices. After Alice replies at least three of the four regions, including their charged $T$ vertices, remain untouched. Two are in one class. Their $T$ again works.
+\end{proof}
+
+Now discard all satellites. Alice can touch at most one of the two units. Bob plays $p$ on the surviving private root. The proof allows arbitrary earlier moves at other satellites serving this unit.
+
+Positions 1 through 5 on the target cycle now admit only $x,y$, and position 0 may additionally use $v$. If $x=y$ completion is impossible. In every complete extension the pairs $(1,2)$ and $(3,4)$ must both use the two base colours. Every incident satellite sees at least one whole such pair. Neither a satellite nor any other exterior neighbour can take away a necessary base colour along a purported winning strategy for Alice, since that strategy supplies a full extension. Position 0 sees no satellite and retains $v$ externally. This justifies using the local lists despite later exterior moves.
+
+If Alice first uses a base colour on the five-vertex path, Bob uses the other at distance two on that path to block the middle vertex. After a base colour at 0 the same attack uses position 2. After $v$ at 0, Bob starts at position 3 with a base colour, threatening each endpoint of the path with the other colour. The two threats involve disjoint pairs of vertices. If Alice starts outside, Bob puts $v$ at 0 and the path loses with either player to move. In this reasoning, any exterior move destroying all full extensions already contradicts the assumed win for Alice. This proves the six-colour assertion, completing the proof of Theorem~\ref{main}.
+
+\section{A sharp bound for the wide satellites}
+Consider two classes of five units each, retaining the ordinary triples and pairs above. In the tight case four untouched units may split two and two. Suppose a first satellite must cover all four while avoiding one specified unit outside this set. Require this for every such split and every omitted index. Ordinary triples cannot do this. The condition is a sufficient design rule for this proof. We do not claim every such demand occurs in play.
+
+\begin{theorem}
+Under this rule exactly ten additional supports are necessary and sufficient. At equality they must be the ten complements of singletons.
+\end{theorem}
+\begin{proof}
+Fix the omitted index $i$. There are $\binom42\binom52=60$ demands. A support $M$ serves a demand if it contains its four units and misses $i$. If $M$ is the complement of $i$, assign it 105 points for $i$. Otherwise give it zero for $i$ if it serves no demands, and the number served plus 15 if it serves any.
+
+The total for $i$ is at least 105. Indeed, if the complement of $i$ is absent then at least three supports must serve demands for $i$. With only one or two, choose one further omission from each. These one or two indices can be extended to a two-and-two set avoiding $i$. That demand is missed. Therefore the 60 demands and at least three bonuses yield the claim.
+
+To check the opposite bound, suppose $M$ misses $a,b$ indices in the respective classes. For $a+b\ge2$ it serves $c=\binom{5-a}2\binom{5-b}2$ demands per omitted index. Its score is zero if $c=0$, and $(a+b)(c+15)$ otherwise. The maxima for $a+b=2,3,4,5,6$ are $102,99,96,90,96$. Larger omissions give zero. Only a singleton omission attains 105. Summing in both orders proves the bound and the equality statement. The ten indicated supports suffice.
+\end{proof}
+The Lean statements \texttt{WideBound.minimum} and \texttt{WideBound.attainable} prove the lower bound and attainment for arbitrary lists of supports. The equality case is certified by \texttt{WideBound.unique}. An independent check of the finite scores is in \texttt{bound.py}.
+
+\section{Verification and limitations}
+For $H$ the entry points are \texttt{Zhu.witness} and \texttt{Zhu.Audit.exactGame}. For $G$, the proof entry point is \src{exactFive}. It states connectivity, agreement with the edge list, the ordinary chromatic number bounds, both players' results and minimality of the winning palette. The first-block convention is related to the completion predicate on all proper positions. Computable finite statements use Lean 4.24.0 and \texttt{native\_decide}, so the trust base includes the compiler. A separate Python checker reconstructs the graph and another replays the decision file using sets of colours. The latter encounters 9,083,996 Bob positions counting cache hits. These checks are independent of the C++ generator's search logic. The global lifting arguments are in Lean.
+
+The construction uses the earlier two-satellite method~\cite{core}. For additional sources, including the work credited to Antamansid and the privately supplied 2311-vertex material, see the repository's source record. OpenAI Codex assisted with research, formalisation and writing. No third-party review is claimed.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{Z} X. Zhu, The game coloring number of planar graphs, \emph{J. Combin. Theory Ser. B} 75 (1999), 245--258, Question 1. \href{https://doi.org/10.1006/jctb.1998.1878}{DOI}.
+\bibitem{H} L. Hollom, On monotonicity in Maker--Breaker graph colouring games, \emph{Discrete Appl. Math.} 347 (2024), 131--138. \href{https://arxiv.org/abs/2308.03528}{Preprint}.
+\bibitem{D} Cinna Davis project, OpenAI Codex and contributors, \href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/}{Arbitrarily long losing intervals in the vertex coloring game}, 12 December 2026.
+\bibitem{DA} Same project, \href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/}{Source and verification record}, checked 24 December 2026.
+\bibitem{Gu} A. Gu, \href{https://doi.org/10.5281/zenodo.25152417}{The graph colouring game is not monotone in the number of colours}, Zenodo (2026).
+\bibitem{core} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/fa93072957c9ac6ce15570a6d12421ae3b0d0d4c/five}{Winning with five colours and losing with six in the vertex colouring game}, revision fa93072, including the 157-vertex Lean proof and the five-colour opening.
+\bibitem{join} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/b99dd5b581d502d8a5977e4db9989b333028ef88/exact}{A connected graph with equal chromatic and game chromatic numbers five on which Bob wins with six colours}, revision b99dd5b.
+\bibitem{prev} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/888b99504900b9fb9ebbbcec4494d22e03ae197e/triples}{Triples and pairs in the vertex colouring game}, revision 888b995.
+\end{thebibliography}
+\end{document}

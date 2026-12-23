@@ -1,0 +1,119 @@
+24 December 2026. The game modules were built in a fresh directory. The test copy was named wide before packaging under ten/. The independent covering bound was checked separately.
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Join.Control
+Checking Join.Cert
+'Join.Control.control6' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Five.Graph
+Checking Five.Cycle
+Checking Five.Game
+Checking Five.OpenCtl
+Checking Five.Opening
+Checking Five.OpenModel
+Checking Five.Space
+Checking Five.Playable
+Checking Five.Table
+Checking Five.Row
+Checking Five.View
+Checking Five.Guard
+Checking Five.Healthy
+Checking Five.Partner
+Checking Five.Special
+Checking Five.Play
+Checking Five.Arrival
+Checking Five.Entry
+'Zhu.Small.entry' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Alice
+'Zhu.Small.five' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Control
+Checking Five.Masks
+Checking Five.Model
+Checking Five.Sim
+Checking Five.Dead
+Checking Five.Trap
+Checking Five.End
+Checking Five.Tree
+Checking Five.Edge
+Checking Five.Exit
+Checking Five.Cert
+'Zhu.Control.control6' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Bob
+'Zhu.Control.sixLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Basic
+Checking Five.Short
+'Zhu.Control.smallLoss' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Five.Main
+'Zhu.witness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Audit
+'Zhu.Audit.standard' depends on axioms: [propext, Quot.sound]
+'Zhu.Audit.complement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.fourLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.exactGame' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Join.Graph
+Checking Join.Cycle
+Checking Join.Game
+Checking Join.Basic
+Checking Join.Masks
+Checking Join.Space
+Checking Join.Model
+Checking Join.Sim
+Checking Join.Dead
+Checking Join.Trap
+Checking Join.End
+Checking Join.Tree
+Checking Join.Edge
+Checking Join.Exit
+Checking Join.Bob
+'Join.Control.sixLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Join.Lift
+'Join.five' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Join.GameWin
+Checking Join.Main
+'Join.Audit.standard' depends on axioms: [propext, Quot.sound]
+'Join.Audit.complement' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Join.exactFive' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checked 55 Lean modules.
+All requested checks passed.
+
+Checking wide graph.py
+129 1364
+133 1374
+region checks passed
+Checking wide independent.py
+Projected replies 1512
+Verified graph incidence, triple and pair supports and exterior partners.
+Cycle checks {'normal': 360, 'idle': 32, 'special': 12, 'full': 12}
+Both last-cycle traps checked with Alice passes.
+Opening and assignment checks CacheInfo(hits=2495, misses=2032, maxsize=None, currsize=2032) CacheInfo(hits=346, misses=113, maxsize=None, currsize=113)
+Checking wide check.py
+4 501 proper clique states
+5 1546 proper clique states
+6 4051 proper clique states
+Order 133, size 1374. Connected. Chromatic number 5.
+Checking wide replay.py 3
+Policy replay 3 {'calls': 6451, 'rows': 719, 'early': 1621, 'block': 239}
+Checking wide replay.py 4
+Policy replay 4 {'calls': 68654, 'rows': 6042, 'early': 2259, 'block': 814, 'tree': 3876, ('t', 4): 1473, ('t', 3): 922, ('t', 5): 750, 'oneT': 8261, ('t', 2): 470, ('t', 6): 148, ('t', 1): 106, 'unsealedA': 334, ('t', 0): 7}
+Checking wide replay.py 6
+Policy replay 6 {'calls': 717368, 'rows': 40602, 'tree': 122210, ('t', 6): 45801, ('t', 5): 30741, 'oneT': 20966, ('t', 4): 30924, ('t', 3): 9967, 'unsealedA': 15058, 'block': 296, ('t', 2): 4201, ('t', 1): 514, 'early': 367, ('t', 0): 62}
+Checking wide replay.py join
+Policy replay 6 {'calls': 9083996, 'rows': 440669, 'tree': 1958017, ('t', 6): 402763, ('t', 5): 640758, 'oneT': 341755, ('t', 4): 523622, ('t', 3): 276579, 'unsealedA': 185964, 'block': 1005, ('t', 2): 94006, ('t', 1): 18497, 'early': 1707, ('t', 0): 1792}
+All requested checks passed.
+
+Bound
+'WideBound.unique' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'WideBound.minimum' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'WideBound.attainable' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Maximum score by cardinality of omitted set [0, 105, 102, 99, 96, 90, 96, 0, 0, 0, 0]
+The four regenerated policy files agree after normalizing line endings.
