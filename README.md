@@ -1,5 +1,9 @@
 # Palette monotonicity in the vertex colouring game
 
+**Five versus six with both chromatic numbers equal to five.** A connected graph on 111 vertices and 815 edges improves the 125-vertex bound in this repository. A single bridge attaches a five-clique. Alice protects the endpoint while maintaining the two-colour defence on the cycles.
+
+[Construction](111/README.md) · [Paper](111/bridge.pdf) · [中文报告](111/REPORT.zh-CN.md) · [Lean theorem](111/Five/Audit.lean) · [Verification](111/verification.txt)
+
 **Five versus six on 105 vertices.** This connected graph has 802 edges, chromatic number three and game chromatic number five. A single hybrid satellite covers the case of two surviving units in each class. A separate argument lets Bob choose the root colour after Alice replies.
 
 [Construction](105/README.md) · [Paper](105/hybrid.pdf) · [中文报告](105/REPORT.zh-CN.md) · [Lean theorem](105/Five/Audit.lean) · [Verification](105/verification.txt)

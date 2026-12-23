@@ -82,3 +82,9 @@ We revisited the [Davis proof](https://itsdavis.com/solved-conjectures/results/z
 The [105-vertex graph](105/README.md) uses the [five-colour opening](five/README.md), the [split-colour endgame](split/README.md) and the idea of [preserving an earlier move](93/README.md). The hybrid satellite, the two-plus-two case and a choice between two private-root colours after the final reply are the changes studied in this revision.
 
 We revisited the [Davis proof](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/) and [audit](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/). Searches included both spellings of graph colouring game, Zhu, Gu, Davis, monotonicity, five versus six, 105 vertices and Chinese equivalents. The relevant results reviewed did not show the same construction. The comparison with Gu relies on the December 22 record above. The search cannot settle priority or minimum order.
+
+## A bridge to a five-clique on 24 December 2026
+
+The [111-vertex construction](111/README.md) adapts the [105-vertex graph](105/README.md). It reuses the three policy tables. A five-clique, protection of its bridge endpoint and a revised opening allow both chromatic numbers to equal five, as in our [125-vertex example](split/README.md).
+
+We revisited the [Davis proof](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/) and [audit](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/). Further searches included English and Chinese terms for the colouring game and monotonicity, Zhu, Davis, Gu, five versus six and 111 vertices. We found no matching graph in the results reviewed. The comparison with Gu relies on the December 22 record above. This search establishes neither priority nor minimality.

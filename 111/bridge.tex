@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cg}{\chi_{\mathrm g}}
+\title{Attaching a five-clique through a single edge\\in a nonmonotone colouring game}
+\author{Research draft for independent review}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a connected graph on 111 vertices with ordinary and game chromatic numbers both five, on which Bob wins with six colours. A bridge isolates the higher chromatic number from the parts of the graph used in Bob's attack. Alice must still protect the clique endpoint. We give an invariant for this purpose and check both strategies in Lean. The graph has 815 edges.
+\end{abstract}
+
+\section{The result}
+Play the ordinary vertex colouring game with Alice first. Each turn assigns a colour from a common palette to an uncoloured vertex, avoiding colours already on its neighbours. Passing is forbidden. Alice wins upon completion and Bob wins as soon as a blank vertex has no available colour. The game chromatic number $\cg$ is the least palette size at which Alice has a winning strategy.
+\begin{theorem}\label{th}
+There exists a connected simple graph $G$ of order 111 and size 815 such that
+\[
+\chi(G)=\cg(G)=5
+\qquad\text{and Bob wins with six colours.}
+\]
+In particular the minimum possible palette for a proper colouring already suffices for Alice, yet adding one colour gives Bob a win.
+\end{theorem}
+This is a fixed instance of the failure of monotonicity discussed by Zhu and Hollom~\cite{Z,H}. The Davis project~\cite{D,DA} gives arbitrarily long losing intervals with equality of the chromatic parameters for starting palettes of at least six. Gu~\cite{Gu} gives another family. Our previous 125-vertex graph~\cite{old} has both parameters equal to five. The 105-vertex example~\cite{base} uses the same game palettes and has ordinary chromatic number three. The present note explains how to impose equality at a cost of six vertices relative to that example. The proof is computer-assisted. We reuse the earlier endgame lemmas, exposition and policy tables. No priority or optimality claim is intended.
+
+\section{The graph}
+Start with controls $U=\{0,1,2,3\}$, $A=4$, $E=5$, $B=\{6,7\}$ and $b=8$. Write $D_0=B\cup\{b\}$. Join $U$ completely to $D_0$ and both $A,E$ to $b$. Partition nine indices into $X=\{0,1,2,3\}$ and $Y=\{4,5,6,7,8\}$. Unit $i$ consists of a root $42+7i$ and a cycle on the next six vertices in order. The root is adjacent to the entire cycle and to $U$. Every cycle vertex is adjacent to $D_0$. Number positions within each cycle from zero.
+
+Each satellite is adjacent to $U$. The remaining adjacencies are given below. Each ordinary nonempty support is contained in one class, with a separate satellite for every such triple or pair. Positions refer to every cycle in the support.
+\begin{center}
+\begin{tabular}{@{}clcll@{}}
+\toprule
+Type & Vertices & Other controls & Supports & Positions\\
+\midrule
+$S$ & 9--22 & $A$ & triples & $1,3,4,5$\\
+$T$ & 24--40 & $E$ & pairs and one empty set & $1,2,3,5$\\
+$M$ & 41 & $A,E$ & $X$ & $1,2,3,4,5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use lexicographic order within $X$, then within $Y$. Vertex 40 is the empty-support $T$.
+
+Make $L=23$ and $J=\{105,106,107,108\}$ a five-clique. Add a vertex $w=109$ with neighbourhood $D_0\cup\{L\}$, and a vertex $r=110$ with neighbourhood $U$. There are no further edges. In particular $wL$ is the unique edge joining the clique to the remaining vertices. Vertex $r$ supplies the parity used in the five-colour defence.
+
+Relative to the 105-vertex graph we deleted the five edges from the old empty-support $S$ at 23, added ten clique edges and eight edges incident to $w,r$. Thus $|E|=802-5+10+8=815$. All vertices are connected to vertex 0. For a five-colouring, put colour zero on $U,A,E,w$ and all even positions. Use colour two on the odd positions, and one on the other vertices outside the clique. Assign the five distinct colours to the clique with $L$ receiving colour one. The clique gives the matching lower bound.
+
+\section{Why the six-colour policy survives}
+The policy certificate of~\cite{base} consists of 36,005 rows for Bob. Its entries record colour incidences, vacancies and counters. We give the reason the same rows work here. The accompanying code checks their full interpretation afresh.
+
+\begin{lemma}
+All new moves by Alice in the control phase can be represented by previously allowed replies, and the new vertices do not disable the control moves prescribed for Bob.
+\end{lemma}
+\begin{proof}
+In the previous abstraction, a root move costs one unit of the counter $t$ of noncontrol moves and sets no colour flag. The verifier allows this abstract move even if a real root would have to avoid a certain colour. Use this reply for all clique moves and for $r$. A move at $w$ is charged as a cycle move, which records the colour as unavailable on $D_0$. This is sound because $w$ sees every member of $D_0$. Its additional restriction from $L$ only removes replies.
+
+For Bob, a move on $U$ repeats a colour already on $U$. The new neighbour $r$ sees all of $U$, so it cannot obstruct such a repetition. At $B$ and $b$ the flag just described accounts for $w$. At $A$ the old empty-support satellite was removed. Bob needs only nonempty $S$ satellites, and the empty $T$ remains available as before. The new vertices meet no cycle, private root or satellite. In particular they do not obstruct the physical moves at the exits.
+\end{proof}
+
+Here are details of the certification. Sort colours by their incidence masks. The low eight bits represent $U,A,E,B,b$, cycle vertices, $S,T$, respectively. Vertex $M$ sets both satellite bits and a separate bit. The verifier also marks the colour of at most one early $S$ move of Bob. For a state with a prescribed move it checks the move and every projected Alice reply. A reply must lead to a blocked position, a verified exit or another row of smaller rank. The rank is 20 plus the number of empty controls minus $t$. Every possible first move is checked. The finite proof is in \texttt{Control} and \texttt{Cert}, with the graph interpretation in \texttt{Model} and \texttt{Sim}.
+
+For completeness we recall the exit mechanism of~\cite{base}. Charge each nonempty ordinary satellite to the least index in its support. The regions are the units with their charged satellites. Write $h$ for the occupancy of $M$ and $o$ for the indicator that Bob has previously used a $T$. He prefers 40, so $o=1$ implies that 40 has already been played by someone. At most $m=t-h-o$ regions have been touched. The exits have $t\le6$. Hence an intact pair in one class exists. If $m\le4$, there is a triple in one class. If $m\le5$ and no such triple exists, two intact regions lie in each class. This last case permits use of $M$ when its colour has never appeared on a cycle and avoids $U,A,E$.
+
+A move on an intact triple's $S$ leaves a pair for the next $T$ move even after Alice replies. An early $S$ retains this guarantee through any number of intervening control moves and at most one other noncontrol move. After $T$, one private root still has an untouched cycle. For the same-colour attack, $M$ can replace both satellite moves on two units of $X$. In the one-reply cases, two distinct suitable colours for the private root suffice, since Alice can add at most one of them to $U$.
+
+The checks at the exits verify the required colour exclusions and one of the following obstructions.
+\begin{itemize}
+\item A control has no colour, or its last colour can be removed at cycle position zero. An edge can also be left with at most one colour available to its two endpoints together.
+\item In the different-colour attack the two satellites and the private root leave a single possible colour on all three odd positions in every full extension. Bob can use that colour on an even position after Alice's reply. Her reply inside the cycle can interfere with at most two of the three even choices, and every exterior neighbour of the chosen position sees an odd one.
+\item In the same-colour attack the path from position 1 to position 5 has only two base colours. Position zero can additionally use the common satellite colour. Every satellite touching this cycle sees both ends of the edge $1,2$ or the edge $3,4$, hence cannot remove one of the two base colours in any full extension. The finite list game on this cycle is losing for Alice even when her exterior moves are treated as passes.
+\end{itemize}
+The complete checks are in the dependencies of \texttt{Exit}. The contradiction with a full extension is valid since any winning strategy for Alice from a proper position supplies such an extension. The proof of the lifting theorem in \texttt{Bob} therefore gives Bob a winning strategy with six colours.
+
+\section{Protecting the bridge endpoint with five colours}
+Alice starts with colour zero at vertex 0. The extension of Bob's certificate alone would not settle the five-colour game. In particular, the vertex $L$ has degree five and can be blocked if left unattended.
+
+\begin{lemma}\label{gate}
+Suppose $L$ is blank and at least three colours have not appeared on $J$. Then at least two colours are legal at $L$. After one move, either $L$ is coloured or it still admits a colour. A move outside $J$ preserves the original condition whenever $L$ remains blank.
+\end{lemma}
+\begin{proof}
+The only neighbour outside $J$ is $w$. It removes at most one of the three colours. The next move can remove at most one more. A move outside $J$ adds no colour to $J$.
+\end{proof}
+
+The opening verifier tracks the colour at $w$, the colours on $J$, and the occupancy and colour of $L$. At an Alice reply it permits a move on a control or on $L$. Bob's replies are overestimated by ignoring some constraints, including the edges within $J$. The finite check in \texttt{Opening} and \texttt{Entry} yields the following after at most three Alice replies. Vertex $b$ is coloured. On Bob's turn $L$ is occupied or the hypothesis of Lemma~\ref{gate} holds. In the alternative early exit on Alice's turn at least three colours occur on $U$, and $L$ is occupied or admits an immediate move.
+
+Call the colours used on $U$ protected. No exterior neighbour of any cycle can use them. Every blank member of $U,A,E$ still admits zero. For roots and satellites the colour of $b$ is legal, by neighbourhood containment, as it is for members of $B$. Each member of $J$ and each of $w,r$ has degree four. Thus $L$ is the only extra vertex requiring attention.
+
+If three protected colours are present then every cycle blank is safe against its two cycle neighbours. Alice colours $L$ on her next turn if necessary, using Lemma~\ref{gate} when Bob moves first. Thereafter every remaining blank always has a legal colour.
+
+Otherwise there are two protected colours. The opening checks that neither occurs on a cycle yet. The assignment check of~\cite{base} keeps every extra colour appearing on a cycle represented on a control before Bob's turn. It retains the flag at $w$, since this affects the legality of assignments on $B$. It discards the flags at $L,J$ and resets the abstract vacancy at $L$ for this check only. Neither $L$ nor $J$ touches a control. The projected assignment check allows additional replies, while every prescribed assignment on $A,E,B$ is realised, as proved in \texttt{View}.
+
+If Bob now plays in $J$ with $L$ blank, Alice immediately takes $L$. Both moves leave the assignment state and all cycle positions unchanged. This is the \texttt{Guard.ignored} argument in \texttt{Play}. All other replies of the two-colour defence avoid $J$ while $L$ is blank. In particular Alice takes $L$ first when a free reply is needed. Lemma~\ref{gate} therefore remains applicable at the next Bob turn unless $L$ has already been played.
+
+We recall the local part of the defence. An extra colour on a cycle must be held at $A$ or $E$, as $B,b$ see the entire cycle. The occurrence and the holding control protect a partner two steps away against all exterior neighbours. For position $i$ use $i+2$ modulo six, except at $i=0$ for $A$ and $i=2$ for $E$, where $i-2$ works. The local table checks all $4^6$ words on a blank, the two protected colours and a symbol for other colours. A protected-colour attack on a previously quiet cycle admits a stabilising reply unless the cycle is already safe. Such a pair of moves leaves the assignment state unchanged. For a free reply after the exterior blanks have run out, the number of blanks is odd, since the graph has odd order and Bob just played. Thus some cycle has an odd number of blanks, and its local rule supplies a move. The proofs in \texttt{Play} and \texttt{Alice} combine the cases by induction on the number of blanks. This completes the proof of Theorem~\ref{th}.
+
+\section{Verification}
+Run \texttt{python verify.py} with Lean 4.24.0 and Python 3.10 or newer. The verifier builds the proof in a fresh temporary directory. \texttt{Zhu.witness} includes the graph parameters and \texttt{Zhu.Audit.exactGame} checks the least winning palette, including immediate stopping on a blocked vertex. A Python program separately checks the graph, the five-colour opening and the abstract policies. C++ regeneration of the tables is optional. Lean uses \texttt{native\_decide} for finite propositions and trusts its compiler and runtime. This is a computational proof with source code available for review. No external peer review is claimed. OpenAI Codex was used in the research, programming and drafting.
+\begin{thebibliography}{9}
+\bibitem{Z} X. Zhu, The game coloring number of planar graphs, \emph{J. Combin. Theory Ser. B} 75 (1999), 245--258, Question 1. \href{https://doi.org/10.1006/jctb.1998.1878}{DOI}.
+\bibitem{H} L. Hollom, On monotonicity in Maker--Breaker graph colouring games, \emph{Discrete Appl. Math.} 347 (2024), 131--138. \href{https://arxiv.org/abs/2308.03528}{Preprint}.
+\bibitem{D} Cinna Davis project, OpenAI Codex and contributors, \href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/}{Arbitrarily long losing intervals in the vertex coloring game}, 12 December 2026.
+\bibitem{DA} Same project, \href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/}{Source and verification record}, checked 24 December 2026.
+\bibitem{Gu} A. Gu, \href{https://doi.org/10.5281/zenodo.25152417}{The graph colouring game is not monotone in the number of colours}, Zenodo (2026).
+\bibitem{old} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/bbe1534252fab76ba7607a8724cfe2d7dd5715cd/split}{Two satellite colours in the vertex colouring game}, 121 and 125 vertices.
+\bibitem{base} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/bbe1534252fab76ba7607a8724cfe2d7dd5715cd/105}{The hybrid satellite construction}, 105 vertices, revision bbe1534.
+\end{thebibliography}
+\end{document}
