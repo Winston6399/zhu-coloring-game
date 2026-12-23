@@ -1,5 +1,9 @@
 # Palette monotonicity in the vertex colouring game
 
+**Five versus six on 99 vertices.** A connected graph with 732 edges has chromatic number three and game chromatic number five. A second connected graph on 105 vertices and 746 edges has both chromatic numbers equal to five. On both graphs Alice wins with five colours and Bob wins with six. The same control policies work on both graphs, with separate Lean proofs.
+
+[Construction and verification](compact/README.md) · [Paper](compact/palette.pdf) · [中文报告](compact/REPORT.zh-CN.md) · [99 vertices](compact/H99/Five/Audit.lean) · [105 vertices](compact/G105/Five/Audit.lean)
+
 **A direct bridge on 109 vertices.** Joining the five-clique to a control saves two vertices. The resulting connected graph has 808 edges and both chromatic numbers equal to five. Alice wins with five colours and Bob wins with six. The new six-colour policy distinguishes a prohibition on one control from a prohibition on all three.
 
 [Construction](109/README.md) · [Paper](109/control.pdf) · [中文报告](109/REPORT.zh-CN.md) · [Lean theorem](109/Five/Audit.lean) · [Verification](109/verification.txt)

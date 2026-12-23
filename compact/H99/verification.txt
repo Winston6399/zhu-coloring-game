@@ -1,0 +1,88 @@
+24 Dec 2026, Singapore
+
+$ python verify.py --only lean
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Five.Enough
+Checking Five.Graph
+Checking Five.Control
+Checking Five.Cycle
+Checking Five.Cert
+Checking Five.Game
+Checking Five.OpenCtl
+Checking Five.Opening
+Checking Five.OpenModel
+Checking Five.Space
+Checking Five.Playable
+Checking Five.Table
+Checking Five.Row
+Checking Five.View
+Checking Five.Guard
+Checking Five.Healthy
+Checking Five.Partner
+Checking Five.Special
+Checking Five.Play
+Checking Five.Arrival
+Checking Five.Entry
+'Zhu.Control.control3' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Control.control4' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Control.control6' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Small.entry' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Alice
+'Zhu.Small.five' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Masks
+Checking Five.Trap
+Checking Five.End
+Checking Five.Tree
+Checking Five.Backed
+Checking Five.Hybrid
+Checking Five.Stock
+Checking Five.Locate
+Checking Five.Economy
+Checking Five.Corner
+Checking Five.Ink
+Checking Five.Adaptive
+Checking Five.Model
+Checking Five.Edge
+Checking Five.Odd
+'Zhu.oddLock' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Split
+Checking Five.Sim
+Checking Five.Dead
+Checking Five.Init
+Checking Five.Exit
+Checking Five.Bob
+'Zhu.Control.sixLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Basic
+Checking Five.Short
+'Zhu.Control.smallLoss' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Five.Main
+'Zhu.witness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Audit
+'Zhu.Audit.standard' depends on axioms: [propext, Quot.sound]
+'Zhu.Audit.complement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.fourLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.exactGame' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checked 47 Lean modules.
+All requested checks passed.
+
+$ python verify.py --only python
+99 vertices, 732 edges. Neighbourhoods, triangle, colouring and local geometry verified.
+Five-colour opening verified from role neighbourhoods. 3108 states.
+19683 support configurations checked.
+99 732
+Single, double and triple bounds verified.
+897 4153 {'rows': 897, 'trivial': 635, 'blocked': 286, 'edge': 1936, 'force': 149, 'regular': 445, 'hybrid': 91}
+Single, double and triple bounds verified.
+10124 49426 {'rows': 10124, 'trivial': 2934, 'blocked': 1673, 'regular': 5774, 'hybrid': 1665, 'edge': 25417, 'force': 3512}
+Single, double and triple bounds verified.
+38382 262657 {'rows': 38382, 'regular': 67981, 'edge': 31404, 'prior': 29392, 'hybrid': 11156, 'split': 76009, 'triple': 651, 'force': 6635, 'blocked': 1271, 'double': 557, 'split-prior': 490, 'corner': 1}
+All requested checks passed.
+
+$ python regenerate.py
+q3 897 policy rows match
+q4 10124 policy rows match
+q6 38382 policy rows match
