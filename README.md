@@ -1,5 +1,9 @@
 # Palette monotonicity in the vertex colouring game
 
+**Five versus six on 121 and 125 vertices.** Both connected graphs have game chromatic number five. The 125-vertex graph also has chromatic number five. Bob can leave two colours available until Alice replies to his first satellite move. He then forces all three odd positions of a six-cycle to need the same colour. A reserve vertex keeps a fifth ordinary region available for the two-satellite attacks.
+
+[Construction](split/README.md) · [Paper](split/split.pdf) · [中文报告](split/REPORT.zh-CN.md) · [121-vertex result](split/Five/Audit.lean) · [125-vertex theorem](split/Join/Main.lean) · [Verification](split/verification.txt)
+
 **Five versus six on 129 and 133 vertices.** Both connected graphs have game chromatic number five. On the 133-vertex graph the ordinary chromatic number is also five. Tracking repeated colours releases Bob from needing three untouched units in the same class. A separate theorem proves minimum size and uniqueness for a specified covering problem on ten units.
 
 [Ten-cycle construction](ten/README.md) · [Paper](ten/wide.pdf) · [中文报告](ten/REPORT.zh-CN.md) · [129-vertex theorem](ten/Five/Audit.lean) · [133-vertex theorem](ten/Join/Main.lean) · [Covering theorem](ten/Bound.lean) · [Verification log](ten/verification.txt)

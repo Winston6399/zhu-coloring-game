@@ -1,0 +1,114 @@
+24 Dec 2026, Singapore
+
+$ python verify.py --only lean
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Join.Control
+Checking Five.Graph
+Checking Five.Cycle
+Checking Join.Cert
+Checking Five.Game
+Checking Five.OpenCtl
+Checking Five.Opening
+Checking Five.OpenModel
+Checking Five.Space
+Checking Five.Playable
+Checking Five.Table
+Checking Five.Row
+Checking Five.View
+Checking Five.Guard
+Checking Five.Healthy
+Checking Five.Partner
+Checking Five.Special
+Checking Five.Play
+Checking Five.Arrival
+Checking Five.Entry
+'Zhu.Small.entry' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Alice
+'Zhu.Small.five' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Control
+Checking Five.Masks
+Checking Five.Model
+Checking Five.Sim
+Checking Five.Dead
+Checking Five.Trap
+Checking Five.End
+Checking Five.Tree
+Checking Five.Edge
+Checking Five.Odd
+'Zhu.oddLock' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Split
+Checking Five.Exit
+Checking Five.Cert
+'Zhu.Control.control6' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Bob
+'Zhu.Control.sixLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Basic
+Checking Five.Short
+'Zhu.Control.smallLoss' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Five.Main
+'Zhu.witness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Five.Audit
+'Zhu.Audit.standard' depends on axioms: [propext, Quot.sound]
+'Zhu.Audit.complement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.fourLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Zhu.Audit.exactGame' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Join.Control.control6' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Join.Graph
+Checking Join.Cycle
+Checking Join.Game
+Checking Join.Basic
+Checking Join.Masks
+Checking Join.Space
+Checking Join.Model
+Checking Join.Sim
+Checking Join.Dead
+Checking Join.Trap
+Checking Join.End
+Checking Join.Tree
+Checking Join.Edge
+Checking Join.Odd
+'Join.oddLock' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Join.Split
+Checking Join.Exit
+Checking Join.Bob
+'Join.Control.sixLoss' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Join.Lift
+'Join.five' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Join.GameWin
+Checking Join.Main
+'Join.Audit.standard' depends on axioms: [propext, Quot.sound]
+'Join.Audit.complement' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Join.exactFive' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checked 59 Lean modules.
+All requested checks passed.
+
+$ python verify.py --only python
+checked 121 964
+checked 125 974
+tested 750 two-satellite endings modulo colours
+121 964
+125 974
+All 1024 regions verified
+s3 policy rows 415 reached 1712 by exit {'rows': 415, 'trivial': 376, 'blocked': 139, 'edge': 642, 'force': 110, 'same': 169}
+s4 policy rows 4823 reached 18008 by exit {'rows': 4823, 'trivial': 1264, 'blocked': 801, 'same': 3018, 'edge': 7551, 'force': 1352}
+pol policy rows 35013 reached 175154 by exit {'rows': 35013, 'same': 74240, 'edge': 16104, 'split': 49718, 'blocked': 236, 'force': 79}
+join policy rows 254552 reached 1748180 by exit {'rows': 254552, 'same': 878434, 'edge': 163880, 'split': 450394, 'blocked': 950, 'force': 920}
+All requested checks passed.
+
+$ python regenerate.py
+s3 415 policy rows match
+s4 4823 policy rows match
+pol 35013 policy rows match
+join 254552 policy rows match
