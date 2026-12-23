@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\colg}{\chi_{\rm g}}
+\title{Reusing a satellite in the vertex colouring game\\A 93-vertex reversal}
+\author{Research draft for independent review}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a connected graph with 93 vertices and 762 edges on which Alice wins with six colours and Bob wins with seven or with any positive number below six. The key step is to use a vertex twice in the argument but colour it only once. An early move constrains the control game and retains a certified set of cycles for the final attack. This removes six vertices and 222 edges from our previous example. Lean checks the global strategies and Python independently replays the control certificates.
+\end{abstract}
+\section{Setting and provenance}
+Starting with Alice, the players alternately colour a blank vertex with a colour absent from its neighbourhood. Initially all vertices are blank. Alice wins on completion. A blank vertex with no legal colour wins for Bob, since loss of a colour is irreversible. There are no passes. Write $\colg(G)$ for the least size of a common palette with which Alice can win.
+
+Zhu \cite{Z} asked whether Alice must then win with every larger palette. See also Hollom \cite{H} for the one-step question. The Davis project \cite{D,DA} answers the unrestricted question and gives arbitrarily long finite intervals of losses. For six versus seven its audit \cite{DA} reports 4325 vertices. We build on the list-game ingredients and other contributions recorded in issue 1567, including the example of Antamansid \cite{I,L}. An unpublished construction supplied to this project \cite{local} reduces the number of boards to two and the number of pairs in a leaf to two. In our earlier 229-vertex construction \cite{prev}, each core has a single satellite. The six-cycle admits a response at distance three with two colours and has maximum degree two. Deleting one vertex leaves a five-vertex path with a losing two-colour position for Alice regardless of the player to move.
+Gu \cite{Gu} gives a different family with a Lean formalisation for 101 versus 102 colours. Those figures refer to palette sizes. We make no claim of priority for the disproof or its formalisation.
+\begin{theorem}
+There is a connected simple graph $G$ on 93 vertices with 762 edges and
+$\chi(G)=3$ and $\colg(G)=6$ for which Bob wins with seven colours.
+\end{theorem}
+The result is computer-assisted. The search uses a quotient of the opening and control game. We give its specification and an independent checker. Our graph has smaller chromatic number than the six-colour example in \cite{D}, which additionally has $\chi=\colg$. Our intermediate constructions \cite{mid,previous} use satellites shared within a group of three cycles. In subsequent graphs we used satellites indexed by pairs of groups \cite{pair} and then by line complements in the Fano plane \cite{fano}. In both cases the root preceded the last satellite. Our 107-vertex example \cite{last} reversed these moves and used pairs within two classes of cycles. The 99-vertex construction \cite{n99} used eight broad satellites and a reserve vertex. Its covering lemma addresses a late choice of a fresh satellite. We now use three broad satellites and no reserve. We choose one during the control game, record its colour, and keep track of the number of untouched regions it still serves. This changes the hypotheses of the earlier local lower bound. We claim neither minimum order nor priority.
+
+\section{The graph}
+Take disjoint independent sets $U,A,B$ of sizes $4,3,3$ and a vertex $b$. Take nine units indexed by $0,\ldots,8$. Each unit contains a six-cycle (its core) and a private root adjacent to all six vertices. A satellite serving a unit is adjacent to positions 1 through 5 of the cycle, in cyclic order starting at 0. Use two types of satellites.
+\begin{enumerate}
+\item Split the indices into $\{0,1,2,3\}$ and $\{4,5,6,7,8\}$. For each pair in the same class use a satellite serving just those two units. There are sixteen such pair satellites.
+\item Use three broad satellites. Each serves all units except those in one of the following sets, in order.
+\[
+ \{0,1,2\},\{3,4,5\},\{6,7,8\}.
+\]
+
+\end{enumerate}
+
+Let $S_0,I_0,C_0$ denote all satellites, roots and core vertices. Set
+$W=S_0\cup I_0\cup B\cup\{b\}$.
+Join $U$ to $W$, $A$ to $S_0\cup\{b\}$ and $B\cup\{b\}$ to $C_0$, completely in each case. There are no other edges. The graph is connected. Since $|W|=19+9+3+1=32$, the order and size are
+\[
+ 11+9\cdot7+16+3=93,
+\]
+\[
+ 9\cdot12+16\cdot10+3\cdot30+4\cdot32+3\cdot20+4\cdot54=762.
+\]
+Give $U,A$ and even cycle positions colour 0, $W$ colour 1 and odd positions colour 2. This is proper, and a vertex of $B$ and a cycle edge form a triangle. Hence $\chi(G)=3$.
+
+\section{Alice with six colours}
+We detail the adaptation of the small-palette defence of \cite{D}. Alice colours a vertex of $U$ with 0. There are 92 blanks left. A fresh colour is one not yet used anywhere on the graph.
+
+Colours on $U$ are protected. They never occur on $W$. Every blank core vertex has all protected colours available except those used by its at most two cycle neighbours. Both $U$ and $A$ always admit 0. Each vertex in $W$ has neighbourhood contained in $N(b)$, so once $b$ is coloured its colour is a permanent choice there.
+\subsection{Three protected colours}
+Once three colours are protected, no core vertex can ever be blocked. If $b$ is blank at entry we require that at most four colours be excluded there. The next Bob move can add at most one, so Alice colours $b$ immediately if necessary. Neighbourhood inclusion keeps $W$ playable throughout. All remaining moves in this region are safe.
+
+\subsection{Two protected colours}
+Here exactly $U$ and $b$ have been played, with colours $\{0,p\}$ on $U$ and $f$ on $b$, and Bob moves. The other three colours form $R$. A colour in $R$ is assigned when used on $A$ or $B$. Before each Bob turn, if $r$ colours are unassigned, require at least $r$ blanks in \emph{each} of $A,B$, and no unassigned colour on a core or satellite. Every started cycle either has a third colour permanently available against its exterior, or contains an antipodal pair coloured $0,p$. In the former case the three colours available against the exterior suffice by degree. In the latter case, label the pair $0,3$ with respective colours $0,p$. Each other position is adjacent to one of this pair and can never receive the wrong one of $0,p$ for its parity. Thus the colour prescribed by parity remains available at every blank, even if other colours are used.
+\begin{enumerate}
+\item On an unassigned core colour Alice copies it to $A$. On an unassigned satellite colour she copies it to $B$. The opposite kind of vertex has not used it. Neither $b$ nor $U$ interferes.
+\item If Bob uses a slot of $A$ or $B$ without lowering a positive $r$, Alice assigns an unassigned colour in the other set. Both rules preserve the separate slot bounds, including when one is tight. If Bob assigns a colour himself the bounds already hold.
+\item When Bob uses 0 or $p$ in an untouched cycle, Alice puts the other at the antipodal vertex. They are nonadjacent. Both protected colours were available at every position before the move, so no block precedes the reply.
+\end{enumerate}
+The triggers are disjoint. A colour of $R$ used in a core must be assigned on $A$ by the end of the reply, since prior assignment on $B$ would prevent its use there. Thus no satellite can take it. The root of its unit and every vertex of $B$ see the played vertex, hence cannot use its colour either. This gives the third colour against the entire exterior. Root moves need no assignment. In an untouched core even the first nonprotected move cannot remove either protected colour.
+
+On a free reply with $r>0$ Alice assigns one more colour on $A$ or $B$. She chooses the opposite set if Bob just used a control slot in one of them. If Bob played on a satellite she uses $B$, and otherwise she may use $A$. The bound on free slots ensures availability. An unassigned colour was absent from both cores and satellites before his move. When $r=0$, the odd number of blanks after Bob's move cannot consist of untouched six-vertex cores alone. Alice uses a permanent choice outside them or a legal move in a started cycle. This proves the two-colour defence.
+
+\subsection{Entry}
+If Bob first uses 0 on $U$, Alice takes another $U$ with fresh $p$. If Bob takes the last, Alice colours $b$ freshly and uses the appropriate defence. Otherwise Alice uses a fresh colour on the last $U$. If Bob instead begins on $U$ with a nonzero colour, Alice immediately adds a fresh colour on $U$. These three-colour entries have at most one core move and, whenever $b$ is blank, at most four exclusions.
+
+If Bob starts off $U$, Alice plays nonzero $p$ on $U$, copying his colour if nonzero and outside $W$, and choosing freshly otherwise. At a blank $b$ only $0,p$ are excluded. After Bob's second turn at least one $U$ remains. Alice takes it with a fresh $q$. At most five colours including 0 have been used, at most four are excluded at a blank $b$, and there are three protected colours. In particular the two early Bob moves may lie anywhere in the same core. The maximum degree within the core dispenses with the special opening cases for complete bipartite cores. Before entry at most five colours have appeared, ruling out a premature block.
+
+This proves Alice's win. We next supply the lower bound by checking the smaller palettes explicitly.
+
+\section{Bob's endgame}
+\begin{lemma}\label{leaf}
+Suppose Alice is to move on a blank six-cycle. Positions 1 through 5 have at most the two colours $x,y$. Position 0 has at most $x,y$ and one or two extra colours. Assume that in every proper extension admitting a full proper completion one fixed extra colour $v$ is unobstructed from outside at 0, and $x,y$ are unobstructed from outside everywhere. Then Bob wins. Here the extra colours form a nonempty set disjoint from $\{x,y\}$.
+\end{lemma}
+\begin{proof}
+A position admitting no proper completion is already lost for Alice. In particular we may take $x\ne y$. Suppose Alice plays one of $x,y$ at position $i$. Choose a direction $\epsilon\in\{1,-1\}$ with $i+\epsilon\ne0$ modulo six. Bob uses the other colour at $i+2\epsilon$, blocking $i+\epsilon$.
+
+If Alice uses an extra colour at 0, Bob plays $x$ at 3. He now threatens to play $y$ at 1 or 5 to block 2 or 4, respectively. Alice can affect at most one pair. If she first moves outside the cycle, Bob plays $v$ at 0. Any first move by Alice on the residual five-vertex path has a vertex at distance two on the path, where Bob can use the opposite colour. A further outside move permits the centre strategy. Bob never needs to play the other extra colour. This argument permits arbitrary exterior play subject to the stated completion condition.
+\end{proof}
+
+\section{A finite control game}
+Take $|P|\in\{3,4,5,7\}$. Use $U',A',B',F,C,S$ for sets of colours recorded on $U,A,B,\{b\}$, cores and satellites. All six sets are exact. Write $D=B'\cup F$. The counters $(u,a,d,h)$ give the remaining slots in $U,A,B,\{b\}$, initially $(4,3,3,1)$. Counters $t,g,w$ start at zero. Assign each pair satellite to the smaller of its two indices. A region consists of a unit and the pair satellites assigned to it. These nine regions are disjoint. Let $r$ count regions touched and let $e$ count occupied broad satellites. Let $R$ record colours used at least twice on cores. Bob can colour at most one broad satellite in the control game. The flag $g$ is zero before that action and then takes one of the two values specified below. We record the colour $q$ of that particular satellite. Write $w$ for the number of broad satellites played by Alice. Let $t$ count all moves outside the controls except Bob's broad move. Thus
+\[
+ e=w+{\bf 1}_{g\ne0},\qquad r\le t-w.
+\]
+All colour sets start empty.
+
+\subsection{Rules and simulation}
+For each row of the table subtract the indicated exclusions from $P$. A move of the indicated kind adds its colour to the corresponding set. A control move needs a blank slot and consumes one.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Kind & Recorded exclusions & Bob's additional restriction\\
+\midrule
+$U$ & $D\cup S$ & copy $U'$\\
+$A$ & $F\cup S$ & none\\
+$B$ & $U'\cup C$ & none\\
+$b$ & $U'\cup A'\cup C$ & none\\
+core & $D$ & use an untouched region\\
+satellite & $U'\cup A'$ & see the rule below\\
+\bottomrule
+\end{tabular}
+\end{center}
+Alice may spend a turn on a root without affecting a colour set. For a satellite move she may select the ordinary case or, if $e<3$, the broad case. Each increments $t$ and the latter also increments $w$.
+
+This overestimates Alice's options. Every prescribed Bob control move is legal. An existing colour on $U$ is forbidden on every vertex of $W$, including roots, whose colours we do not record. For $A,B,b$ the exclusions are exact. An empty recorded list at a blank $U,B$ or $b$ certifies a real block.
+
+A prescribed Bob core move requires $t<7$. He uses position 0 of a cycle in an untouched region and increments $t$. Its only coloured neighbours can be in $B$ or at $b$. Position 0 avoids every satellite, including a broad satellite.
+
+For an ordinary satellite move Bob requires $t<6$. Among at least three untouched regions two belong to the same class. Their pair satellite is blank and sees no coloured core vertex. This move increments $t$.
+
+\begin{lemma}\label{reuse}
+Suppose $g=0$, $w<3$ and $q$ is absent from $U'\cup A'$. Require $q\notin C$ or both $q\notin R$ and $w=0$. Bob can play a broad satellite of colour $q$. Set $g=1$ if $w=0$ and $t>0$ at this move, and $g=2$ otherwise. Let $M$ be the union of the touched region indices and the three indices omitted by this satellite. Then throughout subsequent control play
+\[
+ |M|+w\le t+\begin{cases}2& g=1,\\3&g=2.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+If the colour occurs on a core, its unique occurrence lies in a touched region. Choose the satellite omitting that region. All three satellites are free. Otherwise any free broad satellite is legal. In case $g=1$, omit a touched region if one exists. This is possible because the three omitted triples partition the nine indices. When $g=1$ the union has size at most $r+2$ if any region was touched, and size three otherwise, in which case $t\ge1$ suffices. In case $g=2$ use $r+3$. Neither $t$ nor $w$ changes on this move. Subsequent ordinary moves outside the controls increase $t$ by one and affect at most one new region. A subsequent broad move increases both $t$ and $w$, and a control move changes neither. This proves the invariant.
+\end{proof}
+
+\subsection{Exit conditions}
+At an unblocked Bob turn with $t<7$ there are two immediate sufficient tests. If $|P\setminus D|\le1$, an untouched cycle cannot be completed. If a blank in $B$ or at $b$ has just one legal colour and that colour lies outside $D$, Bob uses that colour in an untouched core, blocking the control.
+
+For the remaining exit test require $h=0$. The following conditions are sufficient. Choose $v,q,x,y,p$ in $P$, with $\{v,q\}$ disjoint from $\{x,y\}$, and $p$ outside both. Equalities $v=q$ or $x=y$ are allowed.
+\begin{enumerate}
+\item Both $v,q$ are absent from $D\cup U'\cup A'$. If $v\ne q$, require $q$ to be the colour recorded in Lemma~\ref{reuse} and $t-w\le4$ for $g=1$ or $t-w\le3$ for $g=2$.
+\item Each of $v,q,x,y$ is outside $D$ and, if $d>0$, we require $v\in U'\cup C$. Require $p\notin U'$ and, if $u>0$, $p\in D\cup S$. Finally,
+\[
+ P\subseteq D\cup\{p,q,v,x,y\}.
+\]
+\end{enumerate}
+The colour of $b$ can serve as $p$ when no further deletion is needed. The conditions on $d,u$ guarantee that $v$ stays off $B$ and $p$ stays off $U$.
+
+When $q=v$, at least three regions are untouched. When $q\ne v$, Lemma~\ref{reuse} gives $|M|\le6$, leaving at least three untouched regions served by the recorded satellite. In either case choose two eligible regions from the same class. Bob plays $v$ on their pair satellite. Alice's next move can touch the root or core of at most one of the two. In the other unit Bob plays $p$ at the root. These moves are legal by the exclusions above. Earlier satellites may affect the cycle even when its region was untouched.
+
+On that cycle the root and $D$ leave at most $x,y,q,v$, and positions 1 through 5 have at most $x,y$. In every full proper completion the adjacent positions 1 and 2 must use both $x$ and $y$. Thus a vertex in $B$, or any satellite seeing this path, cannot remove either colour while completion remains possible. The root uses $p$, and $b$ was already coloured. No satellite sees position 0, where $v$ remains unobstructed from outside. A later move on $B$ could remove $q$ when $q\ne v$, which Lemma~\ref{leaf} allows. This proves the endgame even if Alice has played another satellite of the chosen cycle.
+
+\subsection{Certificate and reproducibility}
+For each colour record one integer by adding the weights $1,2,4,8,16,64$ for membership in $U',A',B',F,C,S$, respectively. Add $128$ for membership in $R$. Add $256$ for the colour of the broad satellite played by Bob, if any. A key consists of the seven counters $u,a,d,h,t,g,w$ followed by the $|P|$ integers sorted in nondecreasing order. Permuting colour names preserves every test and transition. Ties can be resolved by any fixed ordering of the palette, since choosing tied occurrences gives the same sorted successor. Nonrecorded differences are immaterial by the simulation argument.
+
+\begin{lemma}[finite certificate]
+From the empty state Bob can force a block or an exit in the control game.
+\end{lemma}
+\begin{proof}
+For $j\in\{3,4,5,7\}$ we used \texttt{exact}$j$\texttt{.txt}. Each row appends to a key an action code $1,2,4,8,16,32,128$ for $U,A,B,b$, core, pair satellite, broad satellite, respectively, and a zero-based index into the sorted colour list. The following recursion specifies the entire check.
+\begin{enumerate}
+\item Accept an already certified block. At an Alice node check the set-preserving move and every permitted row and colour in the table under the recording convention, including both ways of charging a satellite move. Require all children to pass.
+\item At a Bob node already checked up to permutation, reuse its result. For a key absent from the file require a direct exit or an endgame exit for some admissible tuple. Otherwise check the indicated move against the table, the copying restriction, counters and satellite capacity, and check its child.
+\end{enumerate}
+There are no cycles since $11-u-a-d-h+t+g$ increases strictly per move. For clarity, the search key also includes the player to move. The independent implementation \texttt{check.py} checks the following counts. Calls include repetitions on entering Bob turns. Rows and endgame exits count distinct keys. Direct exits combine the two immediate sufficient tests. Blocks count distinct blocked Bob keys and immediate returns at Alice nodes.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+Palette & Calls & Rows & Endgames & Direct exits & Blocks\\
+\midrule
+3&14956&1627&2280&1077&100\\
+4&120000&10549&16794&4014&473\\
+5&649537&46440&92842&6442&609\\
+7&1561921&76928&218145&108&377\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every row is reached. The check uses exact sets and integers. The C++ program that discovered the strategies is dispensable for verification. The seven-colour replay uses 34,929 distinct two-colour satellite exits. In 8,627 of these $g=1$ and $t-w=4$, where the extra unit saved in Lemma~\ref{reuse} matters.
+\end{proof}
+
+\noindent The triangle rules out one and two colours. Together with the four certificates and Alice's strategy this proves the theorem. The certificates are specific to the stated parameters. The construction does not determine the smallest possible order.
+
+\section{Formal verification of the fixed graph}
+The file \texttt{Lean/Main.lean} proves \texttt{Zhu.witness} in Lean 4.24.0.
+Vertices are the elements of $\mathrm{Fin}\,93$. In order, indices 0 to 10 represent
+$U,A,B,b$. The next nine blocks contain a root followed by its six cycle positions. Indices 74 to 89 list the pair satellites in lexicographic order. The three broad satellites follow in the specified order.
+The adjacency predicate defines the graph.
+The proof also checks its equality with the supplied edge list.
+
+A board is a function assigning an optional element of $\mathrm{Fin}\,k$ to each vertex.
+The inductive predicate \texttt{Wins} requires a full board, one winning continuation
+at an Alice turn, or a nonempty set of legal moves with every continuation winning
+at a Bob turn. A blocked vertex never regains a colour, so a winning position in
+this inductive definition cannot be blocked. Conversely \texttt{BobWins} stops
+at a blocked vertex. Induction on the number of remaining blanks converts failure
+of \texttt{Wins} into a strategy in \texttt{BobWins}.
+
+On the Alice side a bounded opening check permits Bob all moves consistent with
+the recorded necessary conditions. It restricts Alice's replies to $U,b$ and
+continues until $b$ is coloured. The invariants for the rest of the game are
+proved inductively. On the Bob side the code verifies a decreasing rank on
+successive Bob decisions and checks explicit colours for the final descent.
+Every actual Alice move has a projection and each certified Bob action has a legal
+realisation. Thus no assumption of optimality of the search program is needed.
+
+Run \texttt{python verify.py} from the 93-vertex directory with Lean 4.24.0 available.
+The distribution includes the independent Python checker.
+Finite decisions use \texttt{native\_decide}, which adds trust in the Lean compiler
+and native evaluation. The declarations reported by \texttt{\#print axioms}
+are recorded in the repository. The formal statement concerns this graph only.
+
+The supplementary module \texttt{Zhu.Audit} checks the first-block rule on the same graph. On every proper partial colouring, Alice can force completion under that rule if and only if she can force completion under the original recursive predicate. Bob's first-block win is the complement. The resulting theorem \texttt{Zhu.Audit.checked} explicitly refutes both one-step monotonicity and the assertion that all palette sizes above the least winning size are winning.
+
+\begin{thebibliography}{99}
+\bibitem{Gu} A. Gu, \emph{The graph colouring game is not monotone in the number of colours}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25152417}{doi:10.5281/zenodo.25152417}. See also the \href{https://github.com/PalomarArchive/FireflySentinel--wp-open-math-problem-llm-experiment--d9ecccaab5b3/tree/1e2125380378bbc64f20a7c2848604f490f4463f/colouring-game/lean}{archived Lean sources}.
+\bibitem{Z} X. Zhu, The game coloring number of planar graphs, \emph{J. Combin. Theory Ser. B} 75 (1999), 245--258, Question 1. \href{https://doi.org/10.1006/jctb.1998.1878}{doi:10.1006/jctb.1998.1878}.
+\bibitem{H} L. Hollom, On monotonicity in Maker--Breaker graph colouring games, \emph{Discrete Appl. Math.} 347 (2024), 131--138. \href{https://arxiv.org/abs/2308.03528}{arXiv:2308.03528}.
+\bibitem{D} \href{https://itsdavis.com/}{Cinna Davis project}, OpenAI Codex and contributors, \href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/}{Arbitrarily long losing intervals in the vertex coloring game}, 12 December 2026, online proof.
+\bibitem{DA} Same project, \href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/}{Source and verification record for the vertex coloring game}, accessed 24 December 2026.
+\bibitem{I} Contributors to \href{https://github.com/1337isnot1337/solved-conjectures/issues/1567}{solved-conjectures issue 1567}, research discussion, December 2026.
+\bibitem{L} Same repository, \href{https://github.com/1337isnot1337/solved-conjectures/blob/af9c80442050108fde85ea1dd690002cde93acb0/research/zhu-coloring-game/groups.md}{bipartite list construction}, research notes at revision af9c804.
+\bibitem{local} Unpublished 2311-vertex construction and generator \texttt{zhu\_2311.py}, supplied privately to this project. Authorship and public bibliographic details have not been established.
+\bibitem{prev} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/def218f315a9bf4a3bfe9cf2b36f53728750855d}{A single-board counterexample to palette monotonicity in the vertex colouring game}, 229-vertex research draft and Lean sources, revision def218f.
+\bibitem{mid} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/6caa409d2017a0e1c87dda32aa0fb5c7b4f52eb4/187}{Shared satellites and a 187-vertex reversal in the vertex colouring game}, research draft and Lean sources, revision 6caa409.
+\bibitem{previous} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/7fd0f9b8a72989e596bffedc43445793bfca81d1/179}{Shared satellites and a 179-vertex reversal in the vertex colouring game}, revision 7fd0f9b.
+\bibitem{pair} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/ea01bcae67abacb58a96bb6abe4824bc3f8c81ed/137}{Cross-group satellites and a 137-vertex reversal in the vertex colouring game}, research draft and Lean sources, revision ea01bca.
+\bibitem{fano} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/44f2a5e68bf9a74fd6f508f351ef993185777b4f/123}{Fano plane complements and a 123-vertex reversal in the vertex colouring game}, research draft and Lean sources, revision 44f2a5e.
+\bibitem{last} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/b99dd5b581d502d8a5977e4db9989b333028ef88/107}{A last root move and a 107-vertex reversal in the vertex colouring game}, revision b99dd5b.
+\bibitem{n99} This project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/e06aa2ec3870ed2eaac86b33ef4ab17a8caa5b63/99}{A 99-vertex reversal in the vertex colouring game}, revision e06aa2e.
+\end{thebibliography}
+\end{document}

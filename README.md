@@ -1,5 +1,9 @@
 # Palette monotonicity in the vertex colouring game
 
+**Six versus seven on 93 vertices.** A connected graph with 762 edges, chromatic number three and game chromatic number six. Bob can reuse an early satellite move in the final attack, saving six vertices over the 99-vertex graph.
+
+[Construction](93/README.md) · [Paper](93/witness.pdf) · [中文报告](93/REPORT.zh-CN.md) · [Lean theorem](93/Lean/Main.lean) · [Verification](93/verification.txt)
+
 **Five versus six on 121 and 125 vertices.** Both connected graphs have game chromatic number five. The 125-vertex graph also has chromatic number five. Bob can leave two colours available until Alice replies to his first satellite move. He then forces all three odd positions of a six-cycle to need the same colour. A reserve vertex keeps a fifth ordinary region available for the two-satellite attacks.
 
 [Construction](split/README.md) · [Paper](split/split.pdf) · [中文报告](split/REPORT.zh-CN.md) · [121-vertex result](split/Five/Audit.lean) · [125-vertex theorem](split/Join/Main.lean) · [Verification](split/verification.txt)
