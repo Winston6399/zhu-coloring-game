@@ -4,6 +4,10 @@
 
 [Ten-cycle construction](ten/README.md) · [Paper](ten/wide.pdf) · [中文报告](ten/REPORT.zh-CN.md) · [129-vertex theorem](ten/Five/Audit.lean) · [133-vertex theorem](ten/Join/Main.lean) · [Covering theorem](ten/Bound.lean) · [Verification log](ten/verification.txt)
 
+**A sharp bound for the 129-vertex design.** With the twenty second-step pairs fixed, two coverage conditions force at least thirty first-step supports, even if each may be an arbitrary subset of the ten units. The unique minimum family consists of twenty triples and ten complements of singletons. The bound applies only under those coverage conditions.
+
+[Proof and scope](joint/README.md) · [中文证明](joint/proof.zh.md) · [Lean classification](joint/Four.lean) · [Independent finite check](joint/verify4.py)
+
 **Five versus six on 141 and 145 vertices.** Both connected graphs have game chromatic number five and lose with six colours. Their chromatic numbers are three and five, respectively. Bob narrows his choice from a triple to a pair and then to one of eleven cycles. The paper proves a sharp bound under two restricted construction rules.
 
 [Earlier construction](triples/README.md) · [Paper](triples/triples.pdf) · [中文报告](triples/REPORT.zh-CN.md) · [141-vertex theorem](triples/Five/Audit.lean) · [145-vertex theorem](triples/Join/Main.lean) · [Verification log](triples/verification.txt)
