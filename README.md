@@ -1,5 +1,9 @@
 # Palette monotonicity in the vertex colouring game
 
+**A direct bridge on 109 vertices.** Joining the five-clique to a control saves two vertices. The resulting connected graph has 808 edges and both chromatic numbers equal to five. Alice wins with five colours and Bob wins with six. The new six-colour policy distinguishes a prohibition on one control from a prohibition on all three.
+
+[Construction](109/README.md) · [Paper](109/control.pdf) · [中文报告](109/REPORT.zh-CN.md) · [Lean theorem](109/Five/Audit.lean) · [Verification](109/verification.txt)
+
 **Five versus six with both chromatic numbers equal to five.** A connected graph on 111 vertices and 815 edges improves the 125-vertex bound in this repository. A single bridge attaches a five-clique. Alice protects the endpoint while maintaining the two-colour defence on the cycles.
 
 [Construction](111/README.md) · [Paper](111/bridge.pdf) · [中文报告](111/REPORT.zh-CN.md) · [Lean theorem](111/Five/Audit.lean) · [Verification](111/verification.txt)

@@ -88,3 +88,9 @@ We revisited the [Davis proof](https://itsdavis.com/solved-conjectures/results/z
 The [111-vertex construction](111/README.md) adapts the [105-vertex graph](105/README.md). It reuses the three policy tables. A five-clique, protection of its bridge endpoint and a revised opening allow both chromatic numbers to equal five, as in our [125-vertex example](split/README.md).
 
 We revisited the [Davis proof](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/) and [audit](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/). Further searches included English and Chinese terms for the colouring game and monotonicity, Zhu, Davis, Gu, five versus six and 111 vertices. We found no matching graph in the results reviewed. The comparison with Gu relies on the December 22 record above. This search establishes neither priority nor minimality.
+
+## A direct bridge on 24 December 2026
+
+The [109-vertex construction](109/README.md) transfers the [bridge](111/README.md) to control 8. It uses the [105-vertex endgame](105/README.md) and regenerates the policies with one additional flag per colour. Both bridge papers share text and proofs. The direct attachment and revised certification account for the change in order.
+
+In addition to the source checks for the 111-vertex graph, we searched for 109 vertices, five versus six, monotonicity in the colouring game and the names Zhu, Gu and Davis, including Chinese queries. The [Davis audit](https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/audit/) was among the results. We found no matching example in the material reviewed. This does not establish priority or minimality.
