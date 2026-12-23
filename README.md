@@ -1,5 +1,9 @@
 # Palette monotonicity in the vertex colouring game
 
+**Below one hundred vertices.** A connected graph on 99 vertices and 984 edges has chromatic number three and game chromatic number six. Alice wins with six colours and Bob wins with seven. We need only one extra colour to survive at the distinguished cycle position. An earlier transition in one branch reduces the required broad satellites from fourteen to eight. Eight is optimal for the two new local covering tests.
+
+[99-vertex result](99/README.md) · [Paper](99/witness.pdf) · [中文报告](99/REPORT.zh-CN.md) · [Lean theorem](99/Lean/Main.lean) · [First-block rule](99/Lean/Audit.lean) · [Covering bound](99/Lean/Cover.lean) · [Verification log](99/verification.txt)
+
 **Equal chromatic and game chromatic numbers at five.** On a connected graph with 161 vertices and 1,260 edges, both parameters equal five, yet Bob wins with six colours. Identifying a vertex of a five-clique with the opening vertex preserves Alice's five-colour strategy. A new certificate handles all six-colour openings, including those inside the clique.
 
 [Construction and reproduction](exact/README.md) · [Paper](exact/exact.pdf) · [中文报告](exact/REPORT.zh-CN.md) · [Lean theorem](exact/Join/Main.lean) · [Verification log](exact/verification.txt)
@@ -38,7 +42,7 @@ The five-colour obstruction now covers arbitrary sizes of U, A and B and all cho
 
 [187-vertex result](187/README.md) · [Paper](187/witness.pdf) · [中文报告](187/REPORT.zh-CN.md) · [Lean theorem](187/Lean/Main.lean) · [Verification log](187/verification.txt)
 
-Run `python 107/verify.py` with Lean 4.24.0 for the 107-vertex proof. Earlier versions have their own verification scripts. The files at the repository root document the previous 229-vertex result. The [obstruction theorem](obstructions/README.md) treats a separate family of unsuccessful five-colour reductions.
+Run `python 99/verify.py` for the 99-vertex proof and `python 107/verify.py` with Lean 4.24.0 for the 107-vertex proof. Earlier versions have their own verification scripts. The files at the repository root document the previous 229-vertex result. The [obstruction theorem](obstructions/README.md) treats a separate family of unsuccessful five-colour reductions.
 
 ## Earlier 229-vertex reversal
 
@@ -96,4 +100,4 @@ Replace 5 by 3 or 4 for the other small palettes. The shipped certificates are t
 
 ## A structural obstruction
 
-A five-colour reduction leads to a family on which Bob wins with both five and six colours. The [research note](obstructions/README.md) and [Chinese report](obstructions/REPORT.zh-CN.md) give the general theorem, a 99-vertex instance and a separate Lean verification procedure. The 99-vertex graph is an instance of the obstruction.
+A five-colour reduction leads to a family on which Bob wins with both five and six colours. The [research note](obstructions/README.md) and [Chinese report](obstructions/REPORT.zh-CN.md) give the general theorem, a 99-vertex instance and a separate Lean verification procedure. That graph differs from the [99-vertex reversal](99/README.md).
