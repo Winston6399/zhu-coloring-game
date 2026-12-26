@@ -1,11 +1,27 @@
-97 vertices, 859 edges, connected, clique and colouring of size 5, 420 cases OK
-99 vertices, 869 edges, connected, clique and colouring of size 5, 420 cases OK
+97 / 97 vertices, 859 edges, connected, clique and colouring of size 5, 420 cases OK
+99 / 99 vertices, 869 edges, connected, clique and colouring of size 5, 420 cases OK
+shared1-97 / 97 vertices, 883 edges, connected, clique and colouring of size 5, 420 cases OK
+shared2-99 / 99 vertices, 917 edges, connected, clique and colouring of size 5, 420 cases OK
+28 row prices {174: 28} column maximum 156
+unordered triples by residual size {11: 5040, 12: 11760, 13: 11620, 14: 15120, 15: 5040, 16: 6790, 17: 2520, 18: 560, 19: 1120, 22: 70}
+types by (residual size, largest excess) {(13, -66): 22, (12, -12): 10} nonempty subsets 221152
 ------ depth 6
 V----- depth 4
-policy 8539 reachable Bob states 72873 reply arcs 122047
-exits [('after', 338), ('blocked', 6023), ('edge', 801), ('last', 13918), ('path', 14770), ('ring', 28822)]
-actions [('C', 5801), ('Q', 765), ('R', 292), ('X', 1004), ('Y', 216), ('Z', 461)]
+policy
+policy 7203 reachable Bob states 61183 reply arcs 104694
+exits [('after', 321), ('blocked', 5956), ('edge', 723), ('last', 11599), ('path', 13079), ('ring', 22623)]
+actions [('C', 4706), ('Q', 626), ('R', 323), ('X', 496), ('Y', 836), ('Z', 216)]
+armed
+policy 11279 reachable Bob states 119006 reply arcs 189152
+exits [('T-path', 895), ('T-ring', 6739), ('after', 445), ('blocked', 11422), ('edge', 16567), ('last', 21153), ('path', 17019), ('ring', 33932)]
+actions [('C', 6432), ('Q', 1262), ('R', 445), ('X', 637), ('Y', 1005), ('Z', 228), ('s', 1270)]
 Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Local
+'Zhu.Local.rowBound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Tally
+Checking Rigidity
+Checking Cases
+'Zhu.Local.safeRep' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
 Checking Graph
 Checking Cycle
 Checking Game
@@ -13,10 +29,12 @@ Checking Control
 Checking Geometry
 Checking Masks
 Checking Ink
+Checking Extras
 Checking Model
 Checking Sim
 Checking Arc
 Checking Fresh
+Checking Pair
 Checking Select
 Checking Trap
 Checking TrapEnd
@@ -29,6 +47,16 @@ Checking Main
  Lean.trustCompiler,
  Quot.sound]
 Checking Examples
+'Zhu.Examples.rejectedOnce' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Zhu.Examples.rejectedTwice' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
 'Zhu.Examples.rejected97' depends on axioms: [propext,
  Classical.choice,
  Lean.ofReduceBool,
@@ -41,4 +69,11 @@ Checking Examples
  Quot.sound]
 Checking Bob
 'Zhu.bobFive' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
-19 Lean modules checked
+Checking Slots
+Checking Profiles
+Checking Permute
+Checking Classify
+'Zhu.Local.mandatory' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Exclusion
+'Zhu.Local.exclusion' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+30 Lean modules checked

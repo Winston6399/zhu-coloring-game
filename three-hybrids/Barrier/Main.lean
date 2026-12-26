@@ -27,8 +27,8 @@ theorem lifting (fr : Forces z) (sim : Sim s z) : ¬Wins true s := by
         obtain ⟨q,hq,u⟩ := alice_move ot mv
         exact ih q hq u r
 
-theorem init (g : Layout) : Sim (g:=g) (fun _ => none) (start 5) := by
-  refine ⟨fun _ => 0,List.finRange 5,by native_decide,memfin,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+theorem init (g : Layout) : Sim (g:=g) (fun _ => none) (start 5 g.armed) := by
+  refine ⟨fun _ => 0,List.finRange 5,by native_decide,memfin,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,rfl,?_,?_,?_,?_⟩
   · rfl
   · simp only [start,room,Option.isNone_none,Bool.and_true];native_decide
   · simp only [start,room,Option.isNone_none,Bool.and_true];native_decide
@@ -39,6 +39,9 @@ theorem init (g : Layout) : Sim (g:=g) (fun _ => none) (start 5) := by
   · simp [Proper]
   · simp [has]
   · simp
+  · simp [start]
+  · simp [has]
+  · simp
   · simp [has]
 
 theorem obstruction (g : Layout) : ¬Alice g 5 := by
@@ -47,7 +50,7 @@ theorem obstruction (g : Layout) : ¬Alice g 5 := by
   | finish f => exact f (.core 0) rfl
   | alice m wt =>
     obtain ⟨z,h,u⟩ := alice_move (init g) m
-    exact lifting (initial _ h) u wt
+    exact lifting (initial _ _ h) u wt
 
 #print axioms obstruction
 end Zhu.Control

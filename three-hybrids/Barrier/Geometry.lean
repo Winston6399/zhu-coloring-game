@@ -3,14 +3,16 @@ import Barrier.Control
 namespace Zhu.Control
 variable {g : Layout}
 def bare (x : Core) := if role x == 4096 then 0 else role x
-def pick (p : Foot) : Nat := if covers p 2 = false then 1568 else if covers p 1 = false then 2592 else 3104
+def pick (p : Foot) : Nat := if p = 7 then 3616 else
+  if covers p 2 = false then 9760 else if covers p 1 = false then 10784 else 11296
 def label : V g → Nat
   | .out _ => 0
   | .core x => if role x == 32 then pick (g.foot (gp x)) else bare x
+def IsS (x : V g) := kind x = 0 ∧ ∀ y, kind y = 1 ∨ kind y = 2 → adj y x
 def fits (b : Bool) (r : Nat) (x : V g) : Prop :=
   (b = false ∧ r = label x) ∨
   (b = true ∧ ((r = 8 ∧ kind x = 8) ∨ (∃ j, r = bit j ∧ x = site g j) ∨
-    (r = 32 ∧ ∃ a, x = ringV g a 0) ∨ (r = 4096 ∧ ∃ a, x = root g a)))
+    (r = 8224 ∧ ∃ a, x = ringV g a 0) ∨ (r = 4096 ∧ ∃ a, x = root g a) ∨ (r = 16384 ∧ IsS x)))
 
 theorem label_ok (x : V g) : label x ∈ kinds ∧ aliceMask (label x) = avoid (kind x) ∧
     (∀ j, j ∈ [1,2,4,8,16] → (label x = j ↔ kind x = j)) ∧

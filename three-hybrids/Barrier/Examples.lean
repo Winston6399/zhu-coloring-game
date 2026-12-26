@@ -5,16 +5,34 @@ namespace Zhu.Examples
 def supports : List Nat := [190,126,189,125,219,231,215,183,119,159,95]
 def pairs : List Nat := [3,5,9,6,10,12,48,80,144,96,160,192,0]
 def footprint (a : Group) : Foot := [4,4,2,6,1,5,3,3][a.val]?.getD 0
-def sample (k : Nat) : Layout where
-  n := 28+k
-  foot := footprint
-  wide := by native_decide
-  links := fun i => if i.val < 11+k then 3 else if i.val < 24+k then 5 else 16
+def graphData (M : Group → Foot) (S : List Nat) (k : Nat) (on : Bool) : Data where
+  n := S.length+k+17
+  foot := M
+  armed := on
+  links := fun i => if i.val < S.length+k then 3 else if i.val < S.length+k+13 then 5 else 16
   path := fun i a =>
-    if i.val < 11+k then
-      if (supports[i.val]?.getD 0).testBit a.val then 1 else 0
-    else if (pairs[i.val-(11+k)]?.getD 0).testBit a.val then 2 else 0
-  other := fun i j => i.val >= 24+k && j.val >= 24+k
+    if i.val < S.length+k then
+      if (S[i.val]?.getD 0).testBit a.val then 1 else 0
+    else if (pairs[i.val-(S.length+k)]?.getD 0).testBit a.val then 2 else 0
+  other := fun i j => i.val >= S.length+k+13 && j.val >= S.length+k+13
+  charge := fun i =>
+    if i.val < S.length+k then
+      (List.finRange 8).find? fun a => M a != 7 && !(S[i.val]?.getD 0).testBit a.val
+    else (List.finRange 8).find? fun a => (pairs[i.val-(S.length+k)]?.getD 0).testBit a.val
+def sample (k : Nat) : Layout where
+  toData := graphData footprint supports k false
+  checked := by
+    refine ⟨by change spread footprint;native_decide,?_,by simp [graphData]⟩
+    intro a h
+    exact False.elim ((show ∀ a, footprint a ≠ 7 by native_decide) a h)
+def once : Layout where
+  toData := graphData (fun a => [7,3,5,1,2,2,4,4][a.val]?.getD 0)
+    [252,250,249,246,238,235,222,219,190,189,126,125] 0 true
+  checked := by native_decide
+def twice : Layout where
+  toData := graphData (fun a => [7,7,1,1,2,2,4,4][a.val]?.getD 0)
+    [252,250,249,246,245,238,237,222,221,190,189,126,125] 1 true
+  checked := by native_decide
 def encode {g : Layout} : V g → Nat
   | .core x => x.val
   | .out y => 68+y.val
@@ -36,6 +54,11 @@ def readEdges (s : String) : List (Nat × Nat) :=
     | _ => (0,0)
 def ed97 := readEdges (include_str "../97.edges")
 def ed99 := readEdges (include_str "../99.edges")
+def once97 := readEdges (include_str "../shared1-97.edges")
+def twice99 := readEdges (include_str "../shared2-99.edges")
+theorem sharedFiles :
+    edges once = once97 ∧ once97.length = 883 ∧
+    edges twice = twice99 ∧ twice99.length = 917 := by native_decide
 theorem files :
     edges (sample 1) = ed97 ∧ ed97.length = 859 ∧
     edges (sample 3) = ed99 ∧ ed99.length = 869 := by native_decide
@@ -65,10 +88,10 @@ theorem upper {g} (e : proper g) : colouring g 5 := by
   refine ⟨col g,fun x y h => ?_⟩
   have z := List.all_eq_true.mp (List.all_eq_true.mp e x (complete g x)) y (complete g y)
   simpa [h] using z
-def cl (k : Nat) (i : Fin 5) : V (sample k) :=
-  if i = 0 then .core 8 else .out ⟨23+k+i.val,by change _ < 28+k;omega⟩
-theorem lower (k : Nat) (q : ∀ i j, i ≠ j → adj (cl k i) (cl k j)) :
-    ¬colouring (sample k) 4 := by
+def cl (g : Layout) (h : 5 ≤ g.n) (i : Fin 5) : V g :=
+  if i = 0 then .core 8 else .out ⟨g.n-5+i.val,by omega⟩
+theorem lower (g : Layout) (k : 5 ≤ g.n) (q : ∀ i j, i ≠ j → adj (cl g k i) (cl g k j)) :
+    ¬colouring g 4 := by
   rintro ⟨f,h⟩
   have ne (i j) (e : i ≠ j) := h _ _ (q i j e)
   set_option synthInstance.maxSize 2000 in
@@ -81,10 +104,18 @@ def rejected (n : Nat) (g : Layout) :=
   (vs g).map encode = List.range n ∧ connected g ∧ colouring g 5 ∧ ¬colouring g 4 ∧ ¬Alice g 5
 theorem rejected97 : rejected 97 (sample 1) :=
   ⟨by native_decide,near_connected (by native_decide),upper (by native_decide),
-    lower _ (by native_decide),Control.obstruction _⟩
+    lower _ (by decide) (by native_decide),Control.obstruction _⟩
 theorem rejected99 : rejected 99 (sample 3) :=
   ⟨by native_decide,near_connected (by native_decide),upper (by native_decide),
-    lower _ (by native_decide),Control.obstruction _⟩
+    lower _ (by decide) (by native_decide),Control.obstruction _⟩
+theorem rejectedOnce : rejected 97 once :=
+  ⟨by native_decide,near_connected (by native_decide),upper (by native_decide),
+    lower _ (by decide) (by native_decide),Control.obstruction _⟩
+theorem rejectedTwice : rejected 99 twice :=
+  ⟨by native_decide,near_connected (by native_decide),upper (by native_decide),
+    lower _ (by decide) (by native_decide),Control.obstruction _⟩
+#print axioms rejectedOnce
+#print axioms rejectedTwice
 #print axioms rejected97
 #print axioms rejected99
 end Zhu.Examples

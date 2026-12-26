@@ -3,24 +3,47 @@ namespace Zhu
 abbrev Core := Fin 68
 abbrev Group := Fin 8
 abbrev Hy := Fin 3
-abbrev Foot := Fin 7
+abbrev Foot := Fin 8
 def bit (j : Hy) := 64 * 2^j.val
 def covers (p : Foot) (j : Hy) := p.val.testBit j.val
+def span (i j : Hy) : Nat := if i ≠ j ∧ (i = 0 ∨ j = 0) then 6 else 4
 def spread (f : Group → Foot) : Prop :=
-  ∀ i j : Hy, (if i = j then 4 else 6) ≤
+  ∀ i j : Hy, span i j ≤
     ((List.finRange 8).filter fun a => covers (f a) i || covers (f a) j).length
 instance (f : Group → Foot) : Decidable (spread f) := by unfold spread; infer_instance
 
--- A footprint in 0..6 deliberately excludes triple intersections.
--- Outside vertices may connect to U,A,E,b and to either standard path
--- pattern, the whole path, or no path vertices, separately for each unit.
-structure Layout where
+-- Each auxiliary satellite can be charged to at most one unit. Charges
+-- do not add graph edges. Stock is needed only in the second certificate.
+def same (a b : Group) := a ≠ b ∧ (a.val < 4 ↔ b.val < 4)
+instance (a b) : Decidable (same a b) := by unfold same;infer_instance
+structure Data where
   n : Nat
   foot : Group → Foot
-  wide : spread foot
+  armed : Bool
   links : Fin n → Nat
   path : Fin n → Group → Fin 4
   other : Fin n → Fin n → Bool
+  charge : Fin n → Option Group
+def alone (d : Data) (i : Fin d.n) :=
+  ∀ j, d.other i j = false ∧ d.other j i = false
+instance (d i) : Decidable (alone d i) := by unfold alone;infer_instance
+def sSlot (d : Data) (a j : Group) (i : Fin d.n) : Prop :=
+  d.charge i = some j ∧ d.links i = 3 ∧ alone d i ∧
+    ∀ b, d.path i b = if b = a ∨ b = j then 0 else 1
+def tSlot (d : Data) (a b : Group) (i : Fin d.n) : Prop :=
+  (d.charge i = some a ∨ d.charge i = some b) ∧ d.links i = 5 ∧ alone d i ∧
+    ∀ j, d.path i j = if j = a ∨ j = b then 2 else 0
+instance (d a j i) : Decidable (sSlot d a j i) := by unfold sSlot;infer_instance
+instance (d a b i) : Decidable (tSlot d a b i) := by unfold tSlot;infer_instance
+def indices (d : Data) (a : Group) :=
+  (List.finRange 8).filter fun j => decide (∃ i, sSlot d a j i)
+def accepted (d : Data) :=
+  spread d.foot ∧ (∀ a, d.foot a = 7 → d.armed = true ∧ 4 ≤ (indices d a).length) ∧
+    (d.armed = true → ∀ a b, same a b → ∃ i, tSlot d a b i)
+instance (d) : Decidable (accepted d) := by unfold accepted;infer_instance
+structure Layout extends Data where
+  checked : accepted toData
+theorem Layout.wide (g : Layout) : spread g.foot := g.checked.1
 
 inductive V (g : Layout)
   | core (x : Core)
@@ -78,7 +101,7 @@ theorem loopless (x : V g) : adj x x = false := by cases x <;> simp [adj,edge]
 def root (g : Layout) (a : Group) : V g := .core (base a)
 def ringV (g : Layout) (a : Group) (i : Fin 6) : V g := .core (pt a i)
 def unit : V g → Option Group
-  | .out _ => none
+  | .out x => g.charge x
   | .core x => if x.val < 12 then none else some (gp x)
 def site (g : Layout) (j : Hy) : V g := .core (mid j)
 end Zhu

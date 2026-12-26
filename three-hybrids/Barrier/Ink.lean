@@ -2,7 +2,7 @@ import Barrier.Geometry
 import Barrier.Masks
 namespace Zhu.Control
 variable {g : Layout}
-def add (b : Bool) (r : Nat) (d : Bool) := if !b && has r 32 && d then 3616 else r
+def add (b : Bool) (r : Nat) (d : Bool) := if !b && has r 32 && d then 11808 else r
 def valid (x : Core) (p : Foot) (b : Bool) (r : Nat) (d : Bool) :=
   (add b r d &&& 511 = bare x &&& 511) ∧
   (has (add b r d) 4096 → role x = 4096) ∧
@@ -22,9 +22,9 @@ theorem validCore {x : Core} {b r y} (h : valid x (g.foot (gp x)) b r (has y 32)
   · intro j a e; rw [core_site] at e; exact h.2.2.1 j a e
   · intro a l; simp [unit] at l; exact h.2.2.2.1 l.1
 theorem good {x : V g} {b r} (fit : fits b r x) (y) : Valid x b r y := by
-  rcases fit with ⟨rfl,rfl⟩|⟨rfl,⟨rfl,e⟩|⟨j,rfl,rfl⟩|⟨rfl,a,rfl⟩|⟨rfl,a,rfl⟩⟩
+  rcases fit with ⟨rfl,rfl⟩|⟨rfl,⟨rfl,e⟩|⟨j,rfl,rfl⟩|⟨rfl,a,rfl⟩|⟨rfl,a,rfl⟩|⟨rfl,h,k⟩⟩
   · cases x with
-    | out x => simp [Valid,label,ink,kind,tag,unit,has]
+    | out x => simp [Valid,label,ink,kind,tag,cost,has]
     | core x =>
       exact validCore ((show ∀ x p d, valid x p false (if role x == 32 then pick p else bare x) d by
         native_decide) _ _ _)
@@ -32,8 +32,49 @@ theorem good {x : V g} {b r} (fit : fits b r x) (y) : Valid x b r y := by
     | out x => contradiction
     | core x => exact validCore ((show ∀ x p d, role x = 8 → valid x p true 8 d by native_decide) _ _ _ e)
   · exact validCore ((show ∀ j p d, valid (mid j) p true (bit j) d by native_decide) _ _ _)
-  · exact validCore ((show ∀ a p d, valid (pt a 0) p true 32 d by native_decide) _ _ _)
+  · exact validCore ((show ∀ a p d, valid (pt a 0) p true 8224 d by native_decide) _ _ _)
   · exact validCore ((show ∀ a p d, valid (base a) p true 4096 d by native_decide) _ _ _)
+
+  · simp [Valid,ink,h,tag,cost,has]
+
+theorem specialLabel {x : V g} (a : label x = 3616) :
+    (∃ i, unit x = some i ∧ g.foot i = 7) ∧ g.armed := by
+  cases x with
+  | out x => contradiction
+  | core x =>
+    have h : ∀ x p, (if role x == 32 then pick p else bare x) = 3616 →
+        12 ≤ x.val ∧ p = 7 := by native_decide
+    obtain ⟨u,t⟩ := h x (g.foot (gp x)) a
+    exact ⟨⟨_,by simp [unit,Nat.not_lt.mpr u],t⟩,(g.checked.2.1 _ t).1⟩
+
+def Special (x : V g) := ∃ i, unit x = some i ∧ g.foot i = 7
+theorem bonusFacts {x : V g} {b r} (fit : fits b r x) (y) :
+    (has (ink b r y) 16384 → b = true ∧ r = 16384 ∧ IsS x) ∧
+    (r = 3616 → Special x) ∧
+    (kind x = 32 → has (ink b r y) 8192 = false → Special x ∧ has y 32 = false) := by
+  rcases fit with ⟨rfl,rfl⟩|⟨rfl,⟨rfl,e⟩|⟨j,rfl,rfl⟩|⟨rfl,a,rfl⟩|⟨rfl,a,rfl⟩|⟨rfl,h⟩⟩
+  · have e := (label_ok x).1
+    refine ⟨?_,fun q => (specialLabel q).1,?_⟩
+    · exact (fun k => False.elim ((show ∀ a ∈ kinds, ∀ d, ¬ has (add false a d) 16384
+          by native_decide) (label x) e (has y 32) k))
+    · intro k ne
+      have m : ∀ r ∈ kinds, ∀ d, has r 32 → has (add false r d) 8192 = false →
+            r = 3616 ∧ d = false := by native_decide
+      have ht : has (label x) 32 := by
+        cases x with
+        | out x => contradiction
+        | core x =>
+          simp only [kind] at k
+          simp [label,k,show ∀ p, has (pick p) 32 by native_decide]
+      obtain ⟨q,t⟩ := m _ e (has y 32) ht ne
+      exact ⟨(specialLabel q).1,t⟩
+  · simp [ink,has,e]
+  · have t : ∀ j, has (bit j) 16384 = false ∧ bit j ≠ 3616 ∧ role (mid j) ≠ 32 := by native_decide
+    simp [ink,(t j).1,(t j).2.1,site,kind,(t j).2.2]
+  · simp [ink,has]
+  · have t : ∀ a, role (base a) ≠ 32 := by native_decide
+    simp [ink,has,root,kind,t a]
+  · simp [ink,has,h.1,h]
 
 def low (m : Nat) := 511 &&& m = m
 theorem clip {x y m : Nat} (q : low m) (e : x &&& 511 = y &&& 511) : has x m = has y m := by

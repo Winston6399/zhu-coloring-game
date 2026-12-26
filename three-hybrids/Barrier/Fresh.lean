@@ -20,12 +20,12 @@ theorem Model.seenSite (o : Model s z f l) (c) (i : Hy) (v : has (f c) (bit i)) 
 
 theorem Model.hit (o : Model s z f l) {v} (q : reach z (f v)) :
     ∃ a, Clean s a ∧ ∃ j, covers (g.foot a) j ∧ s (site g j) = some v := by
-  simp only [reach,List.any_eq_true,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq,bne_iff_ne] at q
+  simp only [reach,List.any_eq_true,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq,beq_iff_eq] at q
   obtain ⟨i,_,hi,u⟩ := q
-  have ex : ∃ j, has (f v) (bit j) ∧ z.t < (if i = j then 4 else 6) := by
+  have ex : ∃ j, has (f v) (bit j) ∧ z.t < span i j := by
     rcases u with u|⟨u,j,_,e,q⟩
-    · exact ⟨i,hi,by simpa using u⟩
-    exact ⟨j,q,by rw [if_neg (Ne.symm e)];exact u⟩
+    · exact ⟨i,hi,by simpa [span] using u⟩
+    exact ⟨j,q,by rw [e];exact u⟩
   obtain ⟨j,hj,b⟩ := ex
   have lt := Nat.lt_of_lt_of_le b (g.wide i j)
   obtain ⟨a,ha,ca⟩ := o.space.fresh _ (List.filter_sublist.nodup (by native_decide : (List.finRange 8).Nodup)) lt
@@ -48,6 +48,58 @@ theorem marked (o : Model s z f l) {v} (c : has (f v) 32) (e : Ext s t) (p : Pro
   intro h
   exact p y x v (d_block y x d k) h (e _ _ u)
 
+def freeDS (f : C → Nat) (l : List C) := l.filter ((fun x => !has x 16408) ∘ f)
+theorem pressure (o : Model s z f l) (lt : z.t < 7) :
+    ∃ a, Clean s a ∧ ∀ t, Ext s t → Full t → Proper t →
+      ∃ i j, i ∈ freeDS f l ∧ j ∈ freeDS f l ∧ i ≠ j ∧
+        t (root g a) ≠ some i ∧ t (root g a) ≠ some j := by
+  obtain ⟨a,_,k⟩ := o.space.fresh [1,2,3,4,5,6,7] (by decide) lt
+  refine ⟨a,k,?_⟩
+  intro t e ft pt
+  have get (i : Fin 6) (h : i ≠ 0) (u : i ≠ 2) :
+      ∃ v ∈ freeDS f l, t (R g a i) = some v ∧ t (root g a) ≠ some v := by
+    obtain ⟨v,p⟩ := Option.ne_none_iff_exists'.mp (ft (R g a i))
+    refine ⟨v,List.mem_filter.mpr ⟨o.cover v,?_⟩,p,pt _ _ _ (r_edge g a i) p⟩
+    have lg : Legal s (R g a i) v := ⟨k _ ((location g a).2 i),fun y q w => pt _ _ _ q p (e _ _ w)⟩
+    have ns : has (f v) 16384 = false := by
+      apply Bool.eq_false_iff.mpr;intro q
+      obtain ⟨y,_,d,safe⟩ := o.sat v q
+      exact pt _ _ _ (safe a k i h u) p (e _ _ d)
+    change (!has (f v) (24 ||| 16384)) = true
+    rw [has_join,ns,o.free (selfExt s) lg];rfl
+  obtain ⟨i,p,q,r⟩ := get 3 (by decide) (by decide)
+  obtain ⟨j,v,w,u⟩ := get 4 (by decide) (by decide)
+  have ne : i ≠ j := by
+    intro d;subst j;exact pt _ _ _ ((ring_adj g a 3 4).mpr (.inl rfl)) q w
+  exact ⟨i,j,p,v,ne,r,u⟩
+
+theorem crush (o : Model s z f l) (lt : z.t < 7)
+    (z0 : (freeDS f l).length ≤ 1) (b) : ¬Wins b s := by
+  intro w
+  obtain ⟨t,e,ft,pt⟩ := completion w o.ok
+  obtain ⟨_,_,q⟩ := pressure o lt
+  obtain ⟨i,j,p,v,ne,_⟩ := q t e ft pt
+  have le := z0
+  cases h : freeDS f l with
+  | nil => rw [h] at p;contradiction
+  | cons c cs =>
+    rw [h,List.length_cons] at le
+    have sub : cs = [] := List.length_eq_zero_iff.mp (by omega)
+    simp [h,sub] at p v;grind
+
+theorem dsEdge (o : Model s z f l) (lt : z.t < 7) {p x} (h : [p,x].Perm (freeDS f l))
+    (n : has (f p) 1 = false) : ¬Wins true s := by
+  obtain ⟨a,k,q⟩ := pressure o lt
+  have m := rLegal o k n
+  intro w
+  have z := (show Move s (put s (root g a) p) from ⟨_,_,m,rfl⟩)
+  obtain ⟨t,e,ft,pt⟩ := completion (BobStep w m) (proper_move o.ok z)
+  obtain ⟨i,j,hi,hj,ne,u,v⟩ := q t (trans (extends_move z) e) ft pt
+  have fixed : t (root g a) = some p := e _ _ (by simp [put])
+  have ii := h.symm.subset hi
+  have jj := h.symm.subset hj
+  simp at ii jj;grind
+
 theorem block (sim : Sim s z) (h : blocked z) (b) : ¬ Wins b s := by
   obtain ⟨f,l,o⟩ := sim
   have bad (j : Nat) (v : 0 < room s j) (a : empty z (avoid j)) : ¬Wins b s := by
@@ -61,10 +113,11 @@ theorem block (sim : Sim s z) (h : blocked z) (b) : ¬ Wins b s := by
     rw [o.cs,List.all_map] at a
     exact Bool.false_ne_true (q.symm.trans (List.all_eq_true.mp a c (o.cover c)))
   simp only [blocked,Bool.or_eq_true,Bool.and_eq_true,decide_eq_true_eq,o.u,o.d,o.h] at h
-  rcases h with (⟨v,a⟩|⟨v,a⟩)|⟨v,a⟩
+  rcases h with ((⟨v,a⟩|⟨v,a⟩)|⟨v,a⟩)|⟨v,a⟩
   · exact bad 1 v a
   · exact bad 8 v a
   · exact bad 16 v a
+  · rw [o.cs,List.filter_map,List.length_map] at a; exact crush o v a b
 
 theorem last (o : Model s z f l) (lt : z.t < 8) (j : Nat) (jv : j = 8 ∨ j = 16)
     (n : 0 < room s j) (u : finish z (avoid j)) : ¬ Wins true s := by

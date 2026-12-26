@@ -4,9 +4,9 @@
 
 [Construction](103/README.md) · [Paper](103/clique.pdf) · [中文报告](103/REPORT.zh-CN.md) · [Game proof](103/Five/Audit.lean) · [Local bounds](103/Eight22.lean) · [Verification](103/verification.txt)
 
-**Three hybrid satellites, 27 December 2026.** Bob wins with five colours on a 68-vertex core and all its allowed extensions. This rules out the proposed 97- and 99-vertex candidates based on the eleven-support solution below. The result applies to an entire family with the specified incidences. The positive 99-vertex example elsewhere in this repository has a different graph.
+**Counting and a global obstruction, 27 December 2026.** For three hybrid supports of size four, eleven ordinary supports are optimal for the 420 tests. When the hybrids have a common unit, even a budget of fourteen forces every prescribed complement. Putting these bounds together with a new five-colour strategy for Bob excludes the 97- and 99-vertex proposals throughout this eight-unit template. The positive 99-vertex example below uses a different construction.
 
-[Theorem and reproduction](three-hybrids/README.md) · [Research note](three-hybrids/obstruction.pdf) · [中文报告](three-hybrids/REPORT.zh-CN.md) · [Lean proof](three-hybrids/Barrier/Bob.lean)
+[Theorem and reproduction](three-hybrids/README.md) · [Research note](three-hybrids/obstruction.pdf) · [中文报告](three-hybrids/REPORT.zh-CN.md) · [Lean proof](three-hybrids/Barrier/Exclusion.lean)
 
 **Local covering bounds on eight units, 27 December 2026.** With zero, one or two hybrid supports, the minimum ordinary support counts are 28, 21 and 15 for the 216 balanced patterns. For all 420 patterns the counts are 28, 22 and 16. Three hybrids and eleven ordinary supports suffice for the full test. These results concern a single local step. The graph records above and below are unchanged.
 
