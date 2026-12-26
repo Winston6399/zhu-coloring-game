@@ -4,11 +4,11 @@
 
 [Construction](103/README.md) · [Paper](103/clique.pdf) · [中文报告](103/REPORT.zh-CN.md) · [Game proof](103/Five/Audit.lean) · [Local bounds](103/Eight22.lean) · [Verification](103/verification.txt)
 
-**Counting and a global obstruction, 27 December 2026.** For three hybrid supports of size four, eleven ordinary supports are optimal for the 420 tests. When the hybrids have a common unit, even a budget of fourteen forces every prescribed complement. Putting these bounds together with a new five-colour strategy for Bob excludes the 97- and 99-vertex proposals throughout this eight-unit template. The positive 99-vertex example below uses a different construction.
+**Three hybrids on eight units, 27 December 2026.** Eleven ordinary supports are optimal for the 420 local tests, even with no restriction on the three hybrid sizes. Twelve ordinary supports still force three four-element hybrids. Thirteen permit a triple of sizes 3, 3 and 2. In the specified graph template, every passing 97-vertex proposal loses for Alice with five colours. So does every passing 99-vertex proposal in which each hybrid has size at least four. The game for smaller hybrids at order 99 remains open in this study.
 
-[Theorem and reproduction](three-hybrids/README.md) · [Research note](three-hybrids/obstruction.pdf) · [中文报告](three-hybrids/REPORT.zh-CN.md) · [Lean proof](three-hybrids/Barrier/Exclusion.lean)
+[Model and proofs](three-hybrids/README.md) · [Research note](three-hybrids/obstruction.pdf) · [中文报告](three-hybrids/REPORT.zh-CN.md) · [Lean for order 97](three-hybrids/Barrier/Unrestricted.lean) · [Lean for order 99](three-hybrids/Barrier/General.lean)
 
-**Local covering bounds on eight units, 27 December 2026.** With zero, one or two hybrid supports, the minimum ordinary support counts are 28, 21 and 15 for the 216 balanced patterns. For all 420 patterns the counts are 28, 22 and 16. Three hybrids and eleven ordinary supports suffice for the full test. These results concern a single local step. The graph records above and below are unchanged.
+**Local covering bounds on eight units, 27 December 2026.** With zero, one or two hybrid supports, the minimum ordinary support counts are 28, 21 and 15 for the 216 balanced patterns. For all 420 patterns the counts are 28, 22 and 16. For three hybrids, the [new sharp minimum](three-hybrids/README.md) for the full test is eleven. These results concern a single local step. The graph records above and below are unchanged.
 
 [Definition and checks](hybrid-cover/README.md) · [Research note](hybrid-cover/covering.pdf) · [中文报告](hybrid-cover/REPORT.zh-CN.md) · [Lean certificates](hybrid-cover/HybridPair.lean)
 

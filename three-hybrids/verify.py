@@ -9,7 +9,7 @@ def verify_lean():
     with tempfile.TemporaryDirectory() as name:
         d=Path(name)
         (d/'Barrier').mkdir()
-        for path in list(root.glob('*.edges'))+[root/'policy.txt',root/'armed.txt']:
+        for path in list(root.glob('*.edges'))+[root/'policy.txt',root/'armed.txt',root/'dual.txt']:
             shutil.copyfile(path,d/path.name)
         for path in (root/'Barrier').glob('*.lean'):
             shutil.copyfile(path,d/'Barrier'/path.name)
@@ -24,7 +24,7 @@ def verify_lean():
             subprocess.run([lean,'-j3','-DwarningAsError=true','-o','Barrier/'+unit+'.olean',
                             'Barrier/'+unit+'.lean'],cwd=d,env=dict(os.environ,LEAN_PATH=str(d)),check=True)
             done.add(unit)
-        build('Exclusion')
+        build('General')
         assert done=={p.stem for p in (d/'Barrier').glob('*.lean')}
         print(len(done),'Lean modules checked')
 if __name__=='__main__':
@@ -33,6 +33,6 @@ if __name__=='__main__':
     parser.add_argument('--only',choices=['python','lean'])
     mode=parser.parse_args().only
     if mode!='lean':
-        for name in ['graphs.py','coverage.py','replay.py']:
+        for name in ['graphs.py','coverage.py','check_dual.py','replay.py']:
             subprocess.run([sys.executable,'-B',name],cwd=root,check=True)
     if mode!='python': verify_lean()

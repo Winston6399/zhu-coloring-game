@@ -15,8 +15,9 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A proposed compression of a five-versus-six palette reversal uses three hybrid vertices, each supported on four of eight units. For any fixed triple of such supports the minimum number of ordinary supports in the local selection problem is exactly the number of pairs meeting all three. The overall minimum is eleven. When the hybrids have a common unit, a budget of fourteen already forces the presence of every complementary support associated with these pairs. We use this rigidity to prove that every graph in the resulting template that passes all 420 tests within budget loses the five-colour game for Alice. Four connected graphs of chromatic number five illustrate the obstruction at orders 97 and 99. The proof combines integer inequalities, two strategy certificates, Lean proofs of the reduction to the full game and independent finite checks.
+Three hybrid satellites are proposed to compress a five-versus-six palette reversal on eight units. We prove that the associated selection problem requires exactly eleven ordinary supports when the three hybrids are free to vary over all subsets. With at most twelve ordinary supports every hybrid must have size four. This size restriction is sharp. For fixed four-sets we determine the unique minimum family and prove rigidity when up to two extra supports are available. We then prove a five-colour win for Bob on every graph of the template passing all 420 selection tests at order 97. At order 99 the same conclusion holds if all three hybrid supports have size at least four. The proofs combine integer inequalities, finite game certificates, independent checks and a Lean formalization.
 \end{abstract}
+
 \section{Motivation and statement}
 Alice moves first. Each move assigns a palette colour to a previously blank vertex, respecting all coloured neighbours. Alice must complete a proper colouring. Bob wins if she cannot. A blank vertex with no legal colour remains uncolourable. Continuing until no legal move remains therefore gives the same outcome. Zhu's question concerns monotonicity in the palette size \cite{zhu,hollom}. Davis and collaborators give losing intervals starting above any prescribed game chromatic number at least six \cite{davis}. We study a proposed reduction of the five-versus-six construction of \cite{project}. Our result is a restriction on that approach.
 
@@ -25,7 +26,7 @@ Take independent sets $U,Q$ of sizes four and two, respectively, and three furth
 Three further vertices $M_0,M_1,M_2$ are called hybrids. Each sees $U\cup\{A,E\}$. For $a\in H_j$, the hybrid $M_j$ also sees positions $1$ through $5$ of $C_a$. These are all the core edges. Split the units into the two classes $X=\{0,1,2,3\}$ and $Y=\{4,5,6,7\}$. An ordinary satellite of type $S$ sees $U,A$ and positions $1,3,4,5$ on its support. A satellite of type $T$ sees $U,E$ and positions $1,2,3,5$ on its support. There are no other edges at these satellites.
 
 \paragraph{The template.}
-The $H_i$ are four-sets, with repetition allowed. Take an arbitrary list $\mathcal S$ of ordinary $S$ supports, one $T$ for each of the twelve pairs within classes, and one empty $T$. Add $k\ge0$ more empty $S$ vertices. Finally join four new vertices to $b$ and to one another. The order is $85+|\mathcal S|+k$.
+The $H_i$ are arbitrary subsets of the eight units, with repetition allowed. Take an arbitrary list $\mathcal S$ of ordinary $S$ supports, one $T$ for each of the twelve pairs within classes, and one empty $T$. Add $k\ge0$ more empty $S$ vertices. Finally join four new vertices to $b$ and to one another. The order is $85+|\mathcal S|+k$.
 
 A test consists of an intact four-set $I$ and a disjoint forbidden pair $P$. A successful support must avoid $P$. A hybrid must meet $I$ in at least two units. For an ordinary $S$ support, deleting any one intact unit must still leave two supported intact units in a single class. Thus, writing $a=|I\cap S\cap X|$ and $d=|I\cap S\cap Y|$, success means
 \[
@@ -34,7 +35,12 @@ A test consists of an intact four-set $I$ and a disjoint forbidden pair $P$. A s
 Here $x_+=\max(0,x)$. A test passes if at least one hybrid or $S$ support succeeds. These are the 420 tests of \cite{cover}. They impose no condition on the course of the game.
 
 \begin{theorem}\label{exclusion}
-If $|\mathcal S|\le14$ and every test passes, then $|\mathcal S|\ge11$ and Bob wins the five-colour game on the template for every $k$. In particular this excludes all such proposals at orders 97 and 99.
+Suppose every test passes. Then $|\mathcal S|\ge11$. Bob wins the five-colour game for every $k$ if either
+\begin{enumerate}
+\item $|\mathcal S|\le12$, with no restriction on the hybrids, or
+\item $|\mathcal S|\le14$ and $\min_i |H_i|\ge4$.
+\end{enumerate}
+Thus order 97 is excluded in this template. At order 99, any successful reversal passing the tests must have a hybrid on at most three units.
 \end{theorem}
 The colour reversal sought here requires Alice to win with five colours and lose with six. The theorem settles only the five-colour outcome on this specified template. It gives no lower bound for general reversals.
 
@@ -44,7 +50,7 @@ Put $R=\{P:|P|=2,\ P\cap H_i\ne\varnothing\text{ for every }i\}$ and $r=|R|$. Wr
 For any fixed three four-sets the minimum number of ordinary supports is $r$. At equality the unique family up to ordering consists of the complements $\bar P$ for $P\in R$. The minimum over the three four-sets is eleven. If the three have a common unit, all these complements are mandatory even when up to fourteen ordinary supports are allowed.
 \end{theorem}
 \begin{proof}
-For $P\notin R$, the intact four-set and any avoiding hybrid are four-subsets of six units and meet in at least two. For $P\in R$, $\bar P$ succeeds for every $I$. This proves attainability.
+Here the hybrids have size four. For $P\notin R$, the intact four-set and any avoiding hybrid are four-subsets of six units and meet in at least two. For $P\in R$, $\bar P$ succeeds for every $I$. This proves attainability.
 
 For a covering family, let $L$ be the pairs in $R$ missing their own complement and put $m=|L|$. For each such pair only short supports can help, namely supports of size at most five that could succeed for some intact set. There are 134 of these, including eight three-sets contained in one class. Let $Z$ be the complement of a short support $S$. Assign price zero unless $P\subseteq Z$. Otherwise use the following table, indexed by the two class counts of $Z$ in decreasing order.
 \begin{center}
@@ -80,6 +86,29 @@ For an independent upper bound without sorting, Lean checks the strict inequalit
  q=\begin{cases}54&m=1,\\72&2\le m\le3,\\100&m\ge4.\end{cases}
 \]
 Each chosen support contributes at most $q$ plus its excess. Both tests rule out the missing set. This proves the claim.
+\end{proof}
+
+\section{Allowing arbitrary hybrid sizes}
+\begin{theorem}\label{sharp}
+For three arbitrary hybrid supports the least possible number of ordinary supports is eleven. Every solution with at most twelve ordinary supports has $|H_0|=|H_1|=|H_2|=4$. With thirteen ordinary supports sizes $3,3,2$ are possible.
+\end{theorem}
+\begin{proof}
+First consider a triple containing a support of size at most three. For the selection problem, replace any hybrid larger than four by any four of its elements. Each test it previously served is still served, by the four-subsets-of-six argument. Replace any hybrid of size zero or one by a two-set, since it served no test. We now have three sizes from $\{2,3,4\}$, at least one strictly less than four.
+
+We check a system of weighted inequalities for each of the 1,679 types under the same symmetries as before. Repetitions are included. To reproduce the count, let the two classes independently range over multisets of four three-bit words, retain the required sizes, then identify signatures. To check completeness in Lean, a putative counterexample is chosen with lexicographically least mask triple. Swapping hybrid names, transposing two units within a class, or exchanging the two classes cannot decrease it. These necessary conditions reduce the enumeration. The proof checks that every surviving normal form has a certificate.
+
+Each certificate gives nonnegative integer multipliers for two kinds of valid inequalities on the list $\mathcal S$.
+\begin{enumerate}
+\item For a test $(I,P)$ not served by any hybrid, charge one to each successful ordinary support. The sum is at least one.
+\item For $P\in R$, charge 174 to $\bar P$ and the preceding table prices to short supports. Other charges are zero. The sum is at least 174. If $\bar P$ does not occur, the proof of the row bound in Theorem~\ref{local} applies since no hybrid avoids $P$.
+\end{enumerate}
+Let $B$ bound the weighted charge on any one ordinary support, and $D_0$ be the sum of the weighted right sides. The file \texttt{dual.txt} has 33,548 nonzero terms. Each of its 1,679 records passes $D_0>12B$ and the bound $B$ on all 256 possible supports. Only three records use the second kind of inequality. Summing gives $12B<D_0\le B|\mathcal S|$. The search used linear programming. The proof uses only the resulting integer data.
+
+Now suppose every hybrid has size at least four. The lower bound $|\mathcal S|\ge r$ from Theorem~\ref{local} remains valid, since its proof uses only pairs meeting all hybrids. A support of size $s$ avoids $\binom{8-s}{2}$ pairs. Thus a hybrid of size at least five would imply $r\ge28-3-6-6=13$. This proves the size restriction. Theorem~\ref{local} gives eleven and its witness. For sharpness of the size restriction use hybrid masks $19,100,136$ and the thirteen ordinary masks
+\[
+15,61,94,121,122,167,181,190,199,214,221,235,240 .
+\]
+Direct substitution passes all 420 tests. We assert no winning strategy on the graph arising from this last list.
 \end{proof}
 
 \section{A second-player theorem}
@@ -165,7 +194,11 @@ The checked table gives a valid decision or an exit after each Alice opening. By
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{exclusion}]
-When $r\le14$, at least two pairwise hybrid unions have size at least six, as checked in the classification. Rotate the indices so that these two unions use $H_0$. If there is a common unit $a$, every pair $\{a,j\}$ with $j\notin H_0$ lies in $R$. Theorem~\ref{local} supplies the four corresponding $S$ vertices. Each pair has only one common endpoint, so the assignments are consistent. Theorem~\ref{main} applies in both cases. The formal statement \texttt{Zhu.Local.exclusion} includes the constructed board, its order and both game predicates.
+Theorem~\ref{sharp} gives the numerical lower bound and reduces the first case to three four-sets. For these, $r\le14$ guarantees that at least two pairwise unions have size at least six, as checked in the classification. Rotate the indices so that these two unions use $H_0$. If there is a common unit $a$, every pair $\{a,j\}$ with $j\notin H_0$ lies in $R$. Theorem~\ref{local} supplies the four corresponding $S$ vertices. Each pair has only one common endpoint, so the assignments are consistent. Theorem~\ref{main} applies.
+
+For the second case it remains to treat sizes greater than four. The count of avoided pairs leaves only sizes $4,4,5$ up to rotation. Indeed, two five-sets or one six-set would leave at least fifteen pairs in $R$. Any two hybrid supports with union of size at most five would both avoid at least three of the same pairs. This decreases the upper bound $6+6+3$ for the total number of distinct avoided pairs by at least three, a contradiction. Write the five-set last. For each common unit $a$ separately, shrink this five-set to a four-set containing $a$. The selection tests still pass. Theorem~\ref{local} now forces the required complements for that $a$ in the original list of ordinary supports. No change is made to the game graph. Again Theorem~\ref{main} applies.
+
+The formal statements \texttt{Zhu.Local.unrestricted} and \texttt{Zhu.Local.atLeastFour} use generated graphs, with at most a rotation of the hybrid names. In particular, their conclusions include both the absence of an Alice win and the existence of a Bob win from the empty board.
 \end{proof}
 
 \section{Four rejected candidates}
@@ -184,7 +217,7 @@ $15,51,195$ & 2 & 13 & 1 & 99 & 917\\
 \end{center}
 
 \paragraph{Reproduction.}
-Run \texttt{python verify.py} with Lean 4.24.0 and Python 3.10 or newer. The Lean proof uses \texttt{native\_decide}, trusting the compiler and runtime. The two tables have 7,203 and 11,279 decisions. The independent replay reaches 61,183 and 119,006 distinct second-player states including exits. The Python programs also check the examples and the local bounds. The graph-level simulation is proved in Lean. This project used OpenAI Codex for research, code and exposition. We claim neither external review nor global priority.
+Run \texttt{python verify.py} with Lean 4.24.0 and Python 3.10 or newer. The Lean proof uses \texttt{native\_decide}, trusting the compiler and runtime. The two tables have 7,203 and 11,279 decisions. The independent replay reaches 61,183 and 119,006 distinct second-player states including exits. The Python programs also check the examples, the local bounds and the integer certificates. The two search programs are optional. The graph-level simulation is proved in Lean. This project used OpenAI Codex for research, code and exposition. We claim neither external review nor global priority.
 \begin{thebibliography}{9}\small
 \bibitem{zhu} X. Zhu, \href{https://doi.org/10.1006/jctb.1998.1878}{The game coloring number of planar graphs}, J. Combin. Theory Ser. B 75 (1999), 245--258, Question 1.
 \bibitem{hollom} L. Hollom, \href{https://arxiv.org/abs/2308.03528}{On monotonicity in Maker--Breaker graph colouring games}, Discrete Appl. Math. 347 (2024), 131--138.

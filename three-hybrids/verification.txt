@@ -5,6 +5,8 @@ shared2-99 / 99 vertices, 917 edges, connected, clique and colouring of size 5, 
 28 row prices {174: 28} column maximum 156
 unordered triples by residual size {11: 5040, 12: 11760, 13: 11620, 14: 15120, 15: 5040, 16: 6790, 17: 2520, 18: 560, 19: 1120, 22: 70}
 types by (residual size, largest excess) {(13, -66): 22, (12, -12): 10} nonempty subsets 221152
+mixed-size orbits 1679 tickets 33548 using aggregated prices 3
+4,4,5 triples within pair bound 41160 mixed 13-support witness passes
 ------ depth 6
 V----- depth 4
 policy
@@ -76,4 +78,30 @@ Checking Classify
 'Zhu.Local.mandatory' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
 Checking Exclusion
 'Zhu.Local.exclusion' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
-30 Lean modules checked
+Checking Mixed
+Checking Trim
+Checking Weights
+Checking Bills
+'Zhu.Local.byRecord' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Small
+'Zhu.Local.noLight' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Unrestricted
+'Zhu.Local.unrestricted' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Zhu.Local.sharpEleven' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Zhu.Local.attainableMixed' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+Checking Broad
+Checking General
+'Zhu.Local.atLeastFour' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+38 Lean modules checked
