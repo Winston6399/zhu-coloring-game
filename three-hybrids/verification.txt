@@ -1,0 +1,44 @@
+97 vertices, 859 edges, connected, clique and colouring of size 5, 420 cases OK
+99 vertices, 869 edges, connected, clique and colouring of size 5, 420 cases OK
+------ depth 6
+V----- depth 4
+policy 8539 reachable Bob states 72873 reply arcs 122047
+exits [('after', 338), ('blocked', 6023), ('edge', 801), ('last', 13918), ('path', 14770), ('ring', 28822)]
+actions [('C', 5801), ('Q', 765), ('R', 292), ('X', 1004), ('Y', 216), ('Z', 461)]
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Graph
+Checking Cycle
+Checking Game
+Checking Control
+Checking Geometry
+Checking Masks
+Checking Ink
+Checking Model
+Checking Sim
+Checking Arc
+Checking Fresh
+Checking Select
+Checking Trap
+Checking TrapEnd
+Checking Finish
+Checking Cert
+Checking Main
+'Zhu.Control.obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Examples
+'Zhu.Examples.rejected97' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Zhu.Examples.rejected99' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Bob
+'Zhu.bobFive' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+19 Lean modules checked

@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,lmodern,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}
+\newcommand{\pathset}{\{1,2,3,4,5\}}
+\title{A five-colour obstruction for three hybrid satellites\\[3pt]\large A certified second-player strategy in the vertex colouring game}
+\author{Zhu colouring game project}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a 68-vertex core on which the second player wins with five colours, even after adding an arbitrary number of vertices with specified attachments. The obstruction applies to a proposed compression of a palette reversal construction. Two connected graphs of chromatic number five, on 97 and 99 vertices, meet all 420 requirements of a local covering problem but lose the five-colour game. A certificate with 8,539 decisions is checked in Lean, together with the passage to the full game. A separate set-based program checks the decisions and the endgames.
+\end{abstract}
+
+\section{Motivation and statement}
+Alice moves first. Each move assigns a palette colour to a previously blank vertex, respecting all coloured neighbours. Alice must complete a proper colouring. Bob wins if she cannot. A blank vertex with no legal colour remains uncolourable. Continuing until no legal move remains therefore gives the same outcome. Zhu's question concerns monotonicity in the palette size \cite{zhu,hollom}. Davis and collaborators give losing intervals starting above any prescribed game chromatic number at least six \cite{davis}. We study a proposed reduction of the five-versus-six construction of \cite{project}. Our result is a restriction on that approach.
+
+Take independent sets $U,Q$ of sizes four and two, respectively, and three further vertices $A,E,b$. Join every vertex of $U$ to $Q\cup\{b\}$, and join $b$ to $A,E$. For each $a\in\{0,\ldots,7\}$ take a root $r_a$ and a cycle $C_a$ with positions $0,\ldots,5$ in cyclic order. Join $r_a$ to $U$ and all of $C_a$. Join every cycle vertex to $D=Q\cup\{b\}$.
+
+Three further vertices $M_0,M_1,M_2$ are called hybrids. Each sees $U\cup\{A,E\}$. For $a\in H_j$, the hybrid $M_j$ also sees positions $1$ through $5$ of $C_a$. These are all the core edges. Assume
+\[
+ |H_i|\ge4,\qquad |H_i\cup H_j|\ge6\quad(i\ne j),\qquad
+ H_0\cap H_1\cap H_2=\varnothing .
+\]
+An extra vertex may see any union of the classes $U,\{A\},\{E\},\{b\}$. Independently on each cycle it may see any of
+\[
+ \varnothing,\quad\{1,3,4,5\},\quad\{1,2,3,5\},\quad \pathset .
+\]
+It has no further core neighbours. Edges among the finitely many extra vertices are arbitrary.
+
+\begin{theorem}\label{main}
+Bob wins the five-colour game for every graph just defined.
+\end{theorem}
+\noindent This family permits any number of ordinary satellites of either type in the covering construction \cite{cover}. The theorem gives no universal lower bound on the order of palette reversals.
+
+\section{The endgames}
+Write $\D,\U,\C$ for the sets of colours already on $D,U$ and on cycle vertices, respectively. A unit is clean if its root and all six positions are blank. The budget $t$ bounds the number of units that are not clean.
+
+\begin{lemma}\label{ring}
+In the following local game Alice moves first and may always pass. On a six-cycle the colours $x,y$ are allowed everywhere and a third colour $v$ is allowed only at position zero. Bob, playing only on the cycle, can block a vertex both from the blank position and from the position with only zero coloured $v$.
+\end{lemma}
+\begin{proof}
+Let $L(r)$ be the set of legal successors of a position $r$ and $B(r)$ the predicate that a blank has no colour. Put $F_0^A=F_0^B=B$ and define
+\begin{align*}
+ F_{n+1}^A(r)&=B(r)\lor\bigwedge_{s\in L(r)\cup\{r\}} F_n^B(s),\\
+ F_{n+1}^B(r)&=B(r)\lor\bigvee_{s\in L(r)} F_n^A(s).
+\end{align*}
+Induction gives sufficiency for a forced block. Direct evaluation gives $F_6^A$ for the blank position and $F_4^A$ for the preset one. Both evaluations are checked in \texttt{Cycle.lean} and repeated in \texttt{replay.py}.
+\end{proof}
+
+The following exits are used on Bob's turn. All require $t<8$. An active colour $v$ lies outside $\D$ and appears on hybrids whose union of supports has size greater than $t$. The checker uses a lower bound of four for one hybrid and six for two or more. In particular a clean supported unit exists.
+
+\begin{enumerate}
+\item If $Q$ or $\{b\}$ has a vacancy and its only remaining colour, ignoring extra neighbours, lies outside $\D$, play that colour at position zero of a clean cycle. This blocks the vacancy.
+\item If the complement of $\D$ is $\{p,x\}$ with $p\notin\U$, play $p$ at a clean root. Only one colour is left for a cycle edge.
+\item If the complement is $\{v,x,y\}$ with $v$ active, play $v$ at position zero of a clean supported cycle. Its remaining path is restricted to $x,y$.
+\item If the complement is $\{v,p,x,y\}$ with $v$ active, $v\in\C$ and $p\notin\U$, play $p$ at the root of a clean supported cycle. Only position zero can use $v$ and the two base colours are $x,y$.
+\end{enumerate}
+In the last two cases suppose Alice retains a winning strategy. Every position along it extends to a complete proper colouring. The path on positions $1$ through $5$ must alternate $x,y$ in every such completion. Each exterior neighbour of a cycle vertex sees an edge of that path, so it can use neither base colour. In the fourth case the only external neighbours at zero are the root and $D$. The root is fixed and $v\in\C$ excludes $v$ from all of $D$. In the third case the preset already excludes $v$ from those neighbours. Thus the legal moves on blank positions coincide with those of Lemma~\ref{ring} throughout the purported strategy. An exterior Alice move is a pass. This proves the exits even if new colours are subsequently used on other vertices.
+
+\section{The certificate}
+A row stores the five vacancy counts in $U,A,E,Q,b$, the bound $t$, five sorted colour masks and a role and colour index for Bob. The mask bits are listed below.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Weights & Information for one colour\\
+\midrule
+$1,2,4,8,16$ & Occurrence on $U,A,E,Q,b$\\
+$32$ & Occurrence on a cycle\\
+$64,128,256$ & Occurrence on $M_0,M_1,M_2$\\
+$512,1024,2048$ & Possible cycle conflict at the corresponding hybrid\\
+$4096$ & Witnessed use on a root by Bob in the table\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first nine flags are exact. The next three may overestimate conflicts and are consulted only for Bob. The last flag implies a root witness and can underestimate the true set of root colours. The updates below preserve these directions.
+
+\begin{itemize}
+\item Alice may use a vacant control or hybrid unless excluded by recorded incidences. For a hybrid only $U,A,E$ are tested. For $b$ we ignore extra neighbours. A root or exterior move may be replaced by an unrecorded move costing one unit. Each cycle move costs one and must avoid $\D$. On the first cycle use of a colour the checker branches over all choices of two possible-conflict flags. At most two hybrids see that move by the empty triple intersection. On later uses all three flags are set.
+\item Bob may use a vacant vertex of $Q$ avoiding $\U\cup\C$, or a blank hybrid avoiding the colours of $U,A,E$ and the corresponding possible conflicts. He may use a clean root avoiding $\U$, or position zero of a clean cycle avoiding $\D$, at cost one each. These moves are legal in every represented position.
+\item A vacancy in $U,Q,b$ is immediately blocked if every colour has a recorded witness on a neighbour. Otherwise the checker may use one of the four exits above. After a nonterminal table move there must still be a clean unit, which rules out an unexamined completed graph.
+\end{itemize}
+
+A mask update takes a bitwise union followed by sorting. A permutation of the actual colours witnessing this sorting is carried in the simulation proof. Equal masks never require different legal choices by Bob. The checker tests all Alice replies, including duplicate columns, and verifies a strict decrease between successive table decisions of the sum of control vacancies plus 20, less $t$ and the number of occupied hybrids. The check starts from all Alice openings. It uses the entire parsed dictionary for lookup and validates the rows of that same dictionary. No correctness property of the search algorithm is assumed.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The checked table gives a valid decision or an exit after each Alice opening. By induction on the verified rank, every table decision excludes a winning Alice continuation. The terminal steps follow from the preceding endgames and the blocked-vertex test. The correspondence of moves gives the conclusion on the actual graph. Finite determinacy is proved by induction on the number of vertices still available. The formal statements are \texttt{Zhu.Control.obstruction} and \texttt{Zhu.bobFive}.
+\end{proof}
+
+\section{Two rejected candidates}
+Use a mask with its least significant bit indexing unit zero. Take $H_0,H_1,H_2$ with masks $240,204,43$. Add eleven vertices seeing $U,A$ and path positions $1,3,4,5$ on their indicated units, with masks
+\[
+190,126,189,125,219,231,215,183,119,159,95 .
+\]
+Add one or three more such vertices with mask zero. Add thirteen vertices seeing $U,E$ with positions $1,2,3,5$, one per pair within either half of the unit indices and one with mask zero. Finally add four neighbours of $b$ forming a clique with no other neighbours. The two graphs have orders 97 and 99, respectively, and 859 and 869 edges. All vertices have distance at most two from $b$. Colour $U,A,E$ alike, use a second colour on $D$, a third on roots and satellites, and alternate the remaining two on each cycle. The clique at $b$ extends this colouring and forces five colours.
+
+For every four-element intact set $I$ and disjoint forbidden pair $P$, some hybrid avoids $P$ and meets $I$ in at least two units, or some ordinary support of the first type avoids $P$ and retains a same-half pair of intact units after any single deletion. All $\binom84\binom42=420$ cases pass \cite{cover}. Together with Theorem~\ref{main}, this exhibits a gap between the local selection condition and the required global five-colour strategy. Neither graph is the earlier 99-vertex example of chromatic number three.
+
+\paragraph{Reproduction.}
+Run \texttt{python verify.py} from the accompanying directory with Lean 4.24.0 and Python 3.10 or newer. The Lean proof uses \texttt{native\_decide}, trusting the compiler and runtime. The independent set-based replay reaches 72,873 distinct second-player states including exits. It checks the finite table and examples. The general correspondence with the full game is proved in Lean. This project used OpenAI Codex for research, code and exposition. No priority, minimality or external review is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{zhu} X. Zhu, \href{https://doi.org/10.1006/jctb.1998.1878}{The game coloring number of planar graphs}, J. Combin. Theory Ser. B 75 (1999), 245--258, Question 1.
+\bibitem{hollom} L. Hollom, \href{https://arxiv.org/abs/2308.03528}{On monotonicity in Maker--Breaker graph colouring games}, Discrete Appl. Math. 347 (2024), 131--138.
+\bibitem{davis} C. Davis, OpenAI Codex and contributors, \href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/}{Arbitrarily long losing intervals in the vertex coloring game}, 12 December 2026. See also the \href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/formalization/}{formalization record}.
+\bibitem{project} Zhu colouring game project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/b9d83e043569fb0abe2ca970757dc6570531e12a/103}{Five versus six on 103 vertices}, December 2026.
+\bibitem{cover} Zhu colouring game project, \href{https://github.com/Winston6399/zhu-coloring-game/tree/88e615f5a4595eb342cd13ecccd9ca59f44071f4/hybrid-cover}{Hybrid supports in the eight-unit model}, December 2026.
+\end{thebibliography}
+\end{document}
