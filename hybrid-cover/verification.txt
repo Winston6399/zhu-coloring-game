@@ -1,0 +1,32 @@
+27 December 2026, Singapore time
+
+$ python verify.py
+All 256 hybrid masks and 65536 pairs of masks passed.
+lower certificates 0+0=24, 1+0=24, 1+1=45/2, 2+0=22, 2+1=21, 2+2=22, 3+0=21, 3+1=43/2, 3+2=47/2, 3+3=24, 4+0=22, 4+1=23, 4+2=24, 4+3=24, 4+4=24
+21 ordinary supports plus M=19 cover all 216 patterns.
+max capacities 9 63
+102 orbit signatures verified, both lower certificates checked.
+One direct block, full layer, lower bound 22 verified.
+Zero direct blocks, rounding inequality and all-six witness checked.
+19 13 15 misses (balanced, all): 0 27
+35 21 15 misses (balanced, all): 0 26
+15 240 16 misses (balanced, all): 0 0
+15 15 22 misses (balanced, all): 0 0
+Three direct blocks with eleven ordinary blocks cover all 420 patterns.
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Hybrid21.lean
+'Hybrid21.lower21' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Hybrid21.sharp21' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+Checking Orbit.lean
+Checking Ordinary.lean
+'Pair8.lower28' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Pair8.sharp28' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+Checking HybridPair.lean
+'Pair8.singleWide' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Pair8.attain22' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'Pair8.attain11' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'Pair8.lower15' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Pair8.lower16' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Pair8.sharp15' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'Pair8.sharp16' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+All four modules rebuilt.

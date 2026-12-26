@@ -4,6 +4,10 @@
 
 [Construction](103/README.md) · [Paper](103/clique.pdf) · [中文报告](103/REPORT.zh-CN.md) · [Game proof](103/Five/Audit.lean) · [Local bounds](103/Eight22.lean) · [Verification](103/verification.txt)
 
+**Local covering bounds on eight units, 27 December 2026.** With zero, one or two hybrid supports, the minimum ordinary support counts are 28, 21 and 15 for the 216 balanced patterns. For all 420 patterns the counts are 28, 22 and 16. Three hybrids and eleven ordinary supports suffice for the full test. These results concern a single local step. The graph records above and below are unchanged.
+
+[Definition and checks](hybrid-cover/README.md) · [Research note](hybrid-cover/covering.pdf) · [中文报告](hybrid-cover/REPORT.zh-CN.md) · [Lean certificates](hybrid-cover/HybridPair.lean)
+
 **Five versus six on 99 vertices.** A connected graph with 732 edges has chromatic number three and game chromatic number five. A second connected graph on 105 vertices and 746 edges has both chromatic numbers equal to five. On both graphs Alice wins with five colours and Bob wins with six. The same control policies work on both graphs, with separate Lean proofs.
 
 [Construction and verification](compact/README.md) · [Paper](compact/palette.pdf) · [中文报告](compact/REPORT.zh-CN.md) · [99 vertices](compact/H99/Five/Audit.lean) · [105 vertices](compact/G105/Five/Audit.lean)

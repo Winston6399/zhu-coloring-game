@@ -1,0 +1,200 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdftitle={Hybrid supports in an eight-unit covering problem}]{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\title{Hybrid supports in an eight-unit covering problem\\arising from the vertex colouring game}
+\author{Research note for independent review}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider two classes of four units, four intact units and two forbidden
+units. An ordinary support needs to retain an intact pair in one class
+after one further deletion. A hybrid support only needs two intact units.
+Both must avoid the forbidden pair. We find the minimum number of ordinary
+supports in the presence of zero, one or two hybrid supports. For two
+intact units per class the minima are $28,21,15$. For all distributions
+of the four intact units they are $28,22,16$. The lower bounds have
+finite certificates checked in Lean. The problem models one local
+selection step. Reachability and winning strategies require separate arguments.
+\end{abstract}
+
+\section{The covering problem}
+Put $X=\{0,1,2,3\}$, $Y=\{4,5,6,7\}$ and $V=X\cup Y$.
+A pattern $(I,P)$ consists of disjoint subsets of $V$ of sizes four and two
+respectively. There are $\binom84\binom42=420$ patterns. In the balanced
+case $|I\cap X|=|I\cap Y|=2$, giving $6^3=216$ patterns.
+A support is any subset of $V$. A support meeting $P$ is ineligible.
+An eligible \emph{ordinary} support $S$ covers a pattern when for every
+$j\in V$ at least one of
+$(S\cap I\cap X)\setminus\{j\}$ and $(S\cap I\cap Y)\setminus\{j\}$
+has at least two elements. In a balanced pattern this amounts to
+$I\subseteq S$. An eligible \emph{hybrid} support $M$ covers the pattern
+when $|I\cap M|\ge2$. All supports are chosen before the pattern is known.
+Each pattern requires just one covering support. Lists may have repetitions.
+
+\begin{theorem}
+With $h$ hybrid supports available the following minima for the number
+of ordinary supports hold. Each entry is optimised over the hybrid supports.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Pattern family & $h=0$ & $h=1$ & $h=2$\\
+\midrule
+Balanced & 28 & 21 & 15\\
+All & 28 & 22 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\paragraph{Motivation.}
+Zhu's question and Hollom's related question concern the dependence
+of the outcome on the palette size~\cite{Z,H}. Davis gives losing
+intervals starting above winning palettes of size at least six~\cite{D}.
+Our previous five-versus-six construction~\cite{C} has nine units.
+Its eight-unit model fixed a colour and studied balanced patterns
+with one forbidden point in each class, or with both in $X$ also allowed.
+Those two restricted ordinary covering numbers are 16 and 22.
+Here both pure cases are included and the hybrid supports may be chosen freely.
+A forbidden point represents an occurrence of the chosen colour.
+We ignore occupation of the satellites, other control constraints and
+any choice between candidate colours.
+
+\enlargethispage{1.1\baselineskip}
+\section{Upper bounds}
+Encode $S$ by $\sum_{i\in S}2^i$. Without hybrids take all 28 complements
+of pairs. The complement of $P$ contains $I$, and after one deletion
+three intact points remain in two classes. For the full family take
+$M=X$ when $h=1$ and take $X,Y$ when $h=2$.
+A forbidden pair in the opposite class leaves at least two intact points
+in the hybrid's class. Keep the complements only of the remaining
+forbidden pairs. This gives 22 and 16 ordinary supports.
+
+\newpage
+For the balanced case take the following masks. Each row can be checked
+directly on the 216 patterns.
+\begin{center}
+\small
+\begin{tabular}{cl}
+\toprule
+Hybrid masks & Ordinary masks\\
+\midrule
+19 & $250,199,249,103,238,61,173,107,109,245,167,$\\
+   & $157,252,190,126,222,93,171,205,203,246$\\
+\addlinespace
+19, 13 & $203,126,246,167,222,245,107,103,190,171,252,249,250,199,238$\\
+35, 21 & $249,126,238,246,91,252,199,155,109,250,222,173,190,205,203$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two 15-support families miss 27 and 26 patterns respectively in the full family.
+
+\section{A counting proof without hybrids}
+Call $P$ mixed if it meets both classes and pure otherwise.
+There are 144 mixed balanced patterns. A fixed pure $P$ gives six balanced
+patterns, obtained by choosing an intact pair in the other class.
+For an ordinary support $S$ let $c_P(S)$ count the six patterns it covers.
+Define $f_P(S)$ to be 0 for no coverage, 3 for full coverage and 1 otherwise.
+
+\paragraph{Pure-pair inequality.}
+In any ordinary cover of the six patterns we have $\sum_S f_P(S)\ge3$.
+Indeed, a useful support takes exactly the two points outside $P$ in
+its class. Unless it covers all six, its intersection with the other class
+is proper. Any two proper subsets of that class miss some pair.
+Take a point omitted by each, adding another point if the omissions coincide.
+This also rules out coverage by a single proper subset.
+
+Set $a_P(S)=\lceil(9f_P(S)+c_P(S))/2\rceil$.
+Since $\sum_S c_P(S)\ge6$, the sum of the integer charges $a_P$
+is at least $\lceil(27+6)/2\rceil=17$ for each pure pair.
+Let $m(S)$ count mixed balanced patterns covered by $S$. Then
+\[
+  2m(S)+\sum_{P\ {\rm pure}}a_P(S)\le18.
+\]
+Indeed, with class sizes $x,y$ the mixed count is
+$\binom x2(4-x)\binom y2(4-y)$. For a pure pair on the first side,
+a contribution requires $x=2$ and the complementary forbidden pair.
+For $y=2,3,4$ its charge is respectively $5,6,17$.
+Exchanging sides gives the other contributions. Thus the nonzero totals
+for $(2,2),(2,3),(2,4),(3,3)$ up to exchange are $18,18,17,18$.
+Every list of $n$ ordinary supports covering the balanced family satisfies
+$18n\ge 2\cdot144+12\cdot17=492$, which gives $n\ge28$.
+
+\section{Certificates with hybrids}
+Fix the hybrid supports and remove the patterns they cover. For each
+remaining pattern $r$ the ordinary supports must satisfy
+$\sum_S [S\text{ covers }r]\ge1$. Whenever all six balanced patterns
+of a pure pair remain, include the pure-pair inequality as well.
+Index these inequalities by $j$ with coefficients $A_j(S)$ and
+right sides $b_j$. A certificate gives nonnegative integer weights $w_j$
+and a capacity $D$ satisfying
+\[
+  \sum_j w_j A_j(S)\le D\quad(S\subseteq V),\qquad
+  \sum_j w_j b_j>(L-1)D.
+\]
+Summing the first inequality over a cover proves that at least $L$
+ordinary supports are required. A rational linear program was used to find
+weights. Only the displayed integer inequalities are needed to check them.
+
+\newpage
+\paragraph{Reduction and verification.}
+A hybrid of size less than two can be replaced by any pair. One of size
+greater than four can be shrunk to four of its points. Whenever the original
+hybrid avoids $P$, the smaller one does too, and among six points outside $P$
+only two lie outside $I$. Thus these replacements preserve coverage.
+For two hybrids of sizes two through four there are 102 representatives
+under permutations within classes, exchange of classes and exchange of
+hybrids. Within each class one can sort the four membership types in the
+two hybrids. The unordered pair of class histograms, up to simultaneous
+exchange of the hybrid labels, is a complete invariant.
+
+For the balanced case with one hybrid the file \texttt{Hybrid21.lean}
+checks all 256 choices directly. For two hybrids the file
+\texttt{Orbit.lean} proves that relabelling preserves coverage and implements
+the reduction. The file \texttt{HybridPair.lean} checks all representatives
+and the coefficients for all 256 ordinary supports. For the full family,
+99 of the balanced certificates already give $L=16$. Three are replaced
+by stronger certificates. The single-hybrid case uses two equal hybrids.
+Five of the seven reduced equal-pair certificates give $L=22$ directly
+and two are replaced. The ordinary counting proof is in
+\texttt{Ordinary.lean}. The files use Lean 4.24.0 and
+\texttt{native\_decide}, trusting the compiler and runtime.
+Independent Python checks work with sets and class histograms.
+
+\section{Implications and limits}
+The proposed eight-unit layout has nine controls, eight seven-vertex units,
+thirteen satellites of the other type and four new clique vertices.
+This fixes $9+56+13+4=82$ vertices. With two hybrids, the balanced
+test permits $82+2+15=99$ vertices. The full test requires at least
+$82+2+16=100$. The existing parity argument for Alice requires odd order.
+These figures are conditional on the specified test and layout.
+
+With three hybrids there is already a full cover using eleven ordinary
+supports. Choose hybrids with complements
+$\{0,1,2,3\},\{0,1,4,5\},\{2,4,6,7\}$. These complements contain
+17 distinct pairs. If $P$ is one of them, its hybrid is eligible and
+has at least two intact points. For each remaining pair take its complement
+as an ordinary support. Optimality for three hybrids remains open here.
+No claim is made that these local covers yield a winning strategy or
+that Alice can force every pattern. The graph results of~\cite{C}
+remain unchanged.
+
+\paragraph{Scope and credit.}
+The work was developed with OpenAI Codex. This note extends the repository's
+previous local tests. It makes no claim of global priority, minimum order
+of a graph or independent peer review.
+\begin{thebibliography}{4}
+\bibitem{Z} X.~Zhu, \href{https://doi.org/10.1006/jctb.1998.1878}{The game coloring number of planar graphs},
+J.~Combin. Theory Ser.~B 75 (1999), 245--258, Question~1.
+\bibitem{H} L.~Hollom, \href{https://arxiv.org/abs/2308.03528}{On monotonicity in Maker--Breaker graph colouring games},
+Discrete Applied Mathematics 347 (2024), 131--138.
+\bibitem{D} C.~Davis, OpenAI Codex and contributors,
+\href{https://itsdavis.com/solved-conjectures/results/zhu-coloring-game/reversal/}{Arbitrarily long losing intervals in the vertex coloring game},
+12 December 2026.
+\bibitem{C} \href{https://github.com/Winston6399/zhu-coloring-game/tree/b9d83e043569fb0abe2ca970757dc6570531e12a/103}{A clique at the common control in the vertex colouring game},
+research draft and Lean proofs, 24 December 2026, especially the eight-unit model.
+\end{thebibliography}
+\end{document}
